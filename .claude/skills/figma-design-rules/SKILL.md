@@ -67,6 +67,8 @@ description: Figma MCP(use_figma 등)로 화면·컴포넌트·변수를 만들�
 
 ### 이름 (BEM 대응)
 
+> 디자인 명세에 **이름 대응 규칙**(기존 Figma 이름 → 코드 이름)이 확정되어 있으면 그 규칙이 이 절과 아래 Variant 속성 이름 규칙보다 우선한다. 이때 새 컴포넌트·variant도 기존 Figma 이름 방식에 맞춘다. 기존 이름을 이 절 형식으로 일괄 변경하지 않는다.
+
 ```text
 {분류}/{BEM 클래스명}
 예) layout/sidebar · layout/sidebar__toggle · modal/modal__header · form/radio-card

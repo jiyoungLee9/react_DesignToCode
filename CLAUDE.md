@@ -21,7 +21,7 @@
 | 프로젝트 정보 (목적·범위·기술·디자인·반응형·접근성 기준·결정 표) | `01.doc/프로젝트정보.md` (**작성 예정**) |
 | WBS (현재) | `01.doc/WBS.md` (**작성 예정**) |
 | 작업로그 | `01.doc/작업로그/YYYY-MM-DD.md` |
-| 디자인 명세 (Figma 파일·page·변수·컴포넌트·공통값, `figma-design-rules`의 프로젝트 값) | `01.doc/디자인명세.md` (초안, 결정 D1~D6 대기) |
+| 디자인 명세 (Figma 파일·page·변수·컴포넌트·공통값, `figma-design-rules`의 프로젝트 값) | `01.doc/디자인명세.md` (초안, 결정 D2~D6 대기) |
 | 검사 기준 (KWCAG 2.2 33항목·반응형·웹표준 검사·심각도·리포트 형식, 리뷰어·교차검증 공용) | `01.doc/검사기준.md` |
 | 코드 규칙 (시맨틱·컴포넌트·SCSS·BEM·반응형·접근성 패턴·Figma MCP 보정, 구현·리뷰어 공용) | `01.doc/코드규칙.md` |
 | 리뷰 리포트 | `01.doc/reviews/review-report-YYYYMMDD.md` (스크린샷 `01.doc/reviews/screens/`는 git 제외) |
