@@ -1,0 +1,12 @@
+// 전역 스타일 (최소본). 초기화·CSS 변수(Figma 변수 대응)·Pretendard 글꼴은 공통 스타일 작업 때 정리한다.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}

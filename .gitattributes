@@ -1,0 +1,2 @@
+# 줄바꿈을 LF로 고정 (Windows git의 CRLF 변환 때문에 Prettier 검사가 실패하지 않게)
+* text=auto eol=lf

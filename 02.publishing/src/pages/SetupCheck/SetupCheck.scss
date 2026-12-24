@@ -1,0 +1,27 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+
+// Sass 동작 확인용: @use, 중첩, Sass 변수 미디어쿼리 (임시 스타일)
+.setup-check {
+  padding: 40px;
+
+  &__title {
+    margin: 0 0 12px;
+    font-size: 24px;
+  }
+
+  &__text {
+    margin: 0;
+
+    &--warning {
+      color: #b42318;
+    }
+  }
+
+  @media (max-width: bp.$mobile-max) {
+    padding: 20px;
+
+    &__title {
+      font-size: 20px;
+    }
+  }
+}
