@@ -1,0 +1,8 @@
+.not-found {
+  // 클릭 영역 44×44 이상
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

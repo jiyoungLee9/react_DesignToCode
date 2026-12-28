@@ -18,7 +18,7 @@ argument-hint: '[주소 또는 컴포넌트 이름 ...]'
 구현 소스 폴더에서 실행한다. 실패해도 멈추지 않고 결과를 그대로 전달한다.
 
 1. `npm run check`, `npm run build`, `npm run test:a11y`
-2. `npm run review:collect -- <주소 ...>`(앞의 `/`는 뺀다. 예: `accounts`) → 증거 폴더에 점검 폭 스크린샷, 렌더링 HTML, 접근성 트리, `summary.json`(axe·넘침·Tab 순서·클릭 영역·콘솔 오류)
+2. `npm run review:collect -- <주소 ...>`(앞의 `/`는 뺀다. 예: `accounts`) → 증거 폴더에 점검 폭 스크린샷, 초점 상태(`-focus.png`)·확대 200%(`-zoom200.png`) 스크린샷, 렌더링 HTML, 접근성 트리, `summary.json`(axe·넘침·Tab 순서·클릭 영역·콘솔 오류)
 3. 대상에 해당하는 Figma 화면이 있으면 스크린샷을 같은 폴더에 `figma-<이름>-<폭>.png`로 저장한다. 못 하면 리포트에 적는다.
 
 ## 3. 리뷰어 실행

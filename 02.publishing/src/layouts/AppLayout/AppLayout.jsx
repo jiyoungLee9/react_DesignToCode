@@ -25,13 +25,19 @@ export default function AppLayout() {
       </a>
       <header className="app-layout__header">
         <div className="app-layout__bar">
-          <Link to="/accounts" aria-label="데모은행 홈">
+          <Link to="/accounts" className="app-layout__link" aria-label="데모은행 홈">
             데모은행
           </Link>
           <nav className="app-layout__nav" aria-label="주 메뉴">
-            <NavLink to="/accounts">내 계좌</NavLink>
-            <NavLink to="/transactions">거래내역</NavLink>
-            <NavLink to="/products">상품 찾기</NavLink>
+            <NavLink to="/accounts" className="app-layout__link">
+              내 계좌
+            </NavLink>
+            <NavLink to="/transactions" className="app-layout__link">
+              거래내역
+            </NavLink>
+            <NavLink to="/products" className="app-layout__link">
+              상품 찾기
+            </NavLink>
           </nav>
         </div>
       </header>

@@ -35,7 +35,7 @@
 | 1.1 | CSS 변수·전역 스타일 | `src/styles/` 변수 파일(Figma 변수 1:1, 767 이하 Mobile 값), reset, Pretendard woff2 파일 + `@font-face`(npm 패키지 미사용), 굵기 숫자 변환(디자인명세 6절). 다크 모드 없음 | 0.3 | 완료 | Figma 변수 164개와 CSS 변수 이름·값 일치, `check` 통과 | — | — | 2026-12-28 / 2026-12-28 |
 | 1.2 | 공통 layout | GNB·Footer 자리, 건너뛰기 링크, `main`, react-router 3개 경로 | 1.1 | 완료 | 건너뛰기 링크가 첫 초점, `test:a11y`의 건너뛰기 링크 검사 활성화·통과 | — | — | 2026-12-28 / 2026-12-28 |
 | 1.3 | 리뷰 Agent·`/ui-review` | `standards-reviewer`·`a11y-reviewer`·`responsive-reviewer`, `/ui-review`, 증거 수집 스크립트 | 1.1 | 진행 | 첫 컴포넌트(2.2 Button)에 실행해 리포트 형식대로 결과가 나옴 | 담당자 검토 | — | 2026-12-28 / |
-| 2.1 | foundation | Icon(SVG 35개), Logo, Avatar | 1.1, D-07 | 미진행 | 7절 완료 판단 항목 | 담당자 결과 확인 | — | |
+| 2.1 | foundation | Icon(SVG 35개), Logo, Avatar | 1.1 | 미진행 | 7절 완료 판단 항목 | 담당자 결과 확인 | — | |
 | 2.2 | action | Button, IconButton, Chip | 2.1, 1.3 | 미진행 | 7절 + 클릭 영역 44, focus ring | 담당자 결과 확인 | — | |
 | 2.3 | form | TextField, Select·Option, SearchField | 2.2 | 미진행 | 7절 + 오류·읽기 전용 상태, 레이블 연결 | 담당자 결과 확인 | — | |
 | 2.4 | feedback | Badge, Notice, Dialog, TableState | 2.2 | 미진행 | 7절 + Dialog 초점 가두기·복귀·Esc | 담당자 결과 확인 | — | |
@@ -79,7 +79,6 @@
 
 | 결정 | 막는 작업 |
 | --- | --- |
-| D-07 Avatar 장식 여부 | 2.1 |
 | D-05 react-datepicker | 3.2 |
 | D-02 상품 카드 2열 폭 | 3.3 |
 | D-01 지원 브라우저 | 4.3 |
