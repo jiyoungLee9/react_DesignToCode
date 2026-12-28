@@ -1,3 +1,4 @@
+@use '../../../styles/abstracts/breakpoints' as bp;
 @use '../../../styles/abstracts/typography' as type;
 
 .component-doc {
@@ -26,6 +27,16 @@
     font-family: Consolas, Menlo, var(--font-family-base), monospace;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  // 표가 화면보다 넓어질 수 있는 폭에서만 보인다
+  &__hint {
+    display: none;
+    color: var(--color-text-secondary);
+
+    @media (max-width: bp.$mobile-max) {
+      display: block;
+    }
   }
 
   &__scroll {

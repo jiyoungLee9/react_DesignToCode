@@ -58,7 +58,7 @@
 | `/log-decision` | 프로젝트 전용 Skill | 제안·결정·결과를 작업로그에 기록 | 사용 중 |
 | `figma-design-rules` | 범용 Skill | Figma 작성·수정 | 사용 중 |
 | `figma-to-code` | 범용 Skill | Figma MCP 결과(참고 코드)를 코드규칙에 맞게 보정 (같은 보정이 반복될 때만) | 필요 판단 전 (먼저 Figma 공식 `figma-design-to-code` + 코드규칙) |
-| `standards-reviewer`·`a11y-reviewer`·`responsive-reviewer`, `/ui-review` | 범용 Agent·Skill | 구현 후 1차 리뷰 (읽기 전용, 검사 기준은 공용 md). `/review`는 Claude Code 내장 코드 리뷰의 별칭이라 쓰지 않음 | 시험 중 (첫 컴포넌트 리뷰 후 확정) |
+| `standards-reviewer`·`a11y-reviewer`·`responsive-reviewer`, `/ui-review` | 범용 Agent·Skill | 구현 후 1차 리뷰 (읽기 전용, 검사 기준은 공용 md). `/review`는 Claude Code 내장 코드 리뷰의 별칭이라 쓰지 않음 | 사용 중 |
 | 교차검증 | 다른 모델 (특정 안 함, 읽기 전용) | `/ui-review` 후 필요할 때 반응형·웹접근성·시맨틱 | 첫 리뷰 때 검증 자료·프롬프트 템플릿 작성 예정 |
 
 ## 절대 금지

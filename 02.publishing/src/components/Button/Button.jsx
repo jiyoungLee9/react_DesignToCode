@@ -24,9 +24,7 @@ export default function Button({
     <>
       {loading && <Icon name="loader" size={iconSize} className="button__spinner" />}
       {leadingIcon && <Icon name={leadingIcon} size={iconSize} />}
-      <span className={loading ? 'button__label button__label--loading' : 'button__label'}>
-        {children}
-      </span>
+      <span>{children}</span>
       {loading && <span className="visually-hidden">처리 중</span>}
       {trailingIcon && <Icon name={trailingIcon} size={iconSize} />}
     </>

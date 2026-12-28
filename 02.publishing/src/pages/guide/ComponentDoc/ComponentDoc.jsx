@@ -21,6 +21,7 @@ export default function ComponentDoc({ name, description, code, props, notes, ch
       </pre>
 
       <h3 className="component-doc__heading">props</h3>
+      <p className="component-doc__hint">표를 옆으로 밀면 나머지 내용을 볼 수 있습니다.</p>
       {/* 좁은 화면에서는 표만 가로로 스크롤한다. 키보드로도 스크롤되도록 초점을 받는다 */}
       <div
         className="component-doc__scroll"

@@ -103,10 +103,6 @@ $hover: ':hover:not(:disabled, [aria-disabled="true"])';
     cursor: default;
   }
 
-  &__label--loading {
-    opacity: 0.6;
-  }
-
   &__spinner {
     animation: button-spin 1s linear infinite;
 

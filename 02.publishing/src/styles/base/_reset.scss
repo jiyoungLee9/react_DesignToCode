@@ -94,6 +94,11 @@ button {
   }
 }
 
+// 브라우저가 code에 따로 주는 monospace를 없애고 부모 글꼴을 따른다
+code {
+  font: inherit;
+}
+
 table {
   border-collapse: collapse;
   border-spacing: 0;
