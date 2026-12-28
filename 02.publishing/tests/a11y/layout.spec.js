@@ -10,6 +10,7 @@ const pages = [
   { path: '/accounts', name: '내 계좌' },
   { path: '/transactions', name: '거래내역' },
   { path: '/products', name: '상품 찾기' },
+  { path: '/guide/foundation', name: '기초 컴포넌트 예제' },
   { path: '/none', name: '없는 페이지' },
 ];
 

@@ -4,6 +4,7 @@ import MyAccounts from './pages/MyAccounts/MyAccounts.jsx';
 import NotFound from './pages/NotFound/NotFound.jsx';
 import ProductFinder from './pages/ProductFinder/ProductFinder.jsx';
 import TransactionHistory from './pages/TransactionHistory/TransactionHistory.jsx';
+import FoundationGuide from './pages/guide/FoundationGuide/FoundationGuide.jsx';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/accounts" element={<MyAccounts />} />
         <Route path="/transactions" element={<TransactionHistory />} />
         <Route path="/products" element={<ProductFinder />} />
+        <Route path="/guide/foundation" element={<FoundationGuide />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

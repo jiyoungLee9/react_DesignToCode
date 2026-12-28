@@ -1,0 +1,43 @@
+@use '../../styles/abstracts/typography' as type;
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+
+  &--m {
+    @include type.text-style('body-l-semibold');
+
+    width: var(--size-avatar-m);
+    height: var(--size-avatar-m);
+  }
+
+  &--l {
+    @include type.text-style('heading-h4');
+
+    width: var(--size-avatar-l);
+    height: var(--size-avatar-l);
+  }
+
+  &--brand {
+    background-color: var(--color-bg-brand);
+    color: var(--color-text-inverse);
+  }
+
+  &--green {
+    background-color: var(--color-bg-success-subtle);
+    color: var(--color-text-success);
+  }
+
+  &--navy {
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  &--neutral {
+    background-color: var(--color-bg-muted);
+    color: var(--color-text-secondary);
+  }
+}
