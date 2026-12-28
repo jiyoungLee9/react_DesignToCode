@@ -4,7 +4,12 @@ import './Logo.scss';
 export default function Logo({ tone = 'default', className, ...rest }) {
   return (
     <span {...rest} className={['logo', `logo--${tone}`, className].filter(Boolean).join(' ')}>
-      <span className="logo__mark" aria-hidden="true" />
+      <span
+        className={['logo__mark', tone === 'inverse' && 'logo__mark--inverse']
+          .filter(Boolean)
+          .join(' ')}
+        aria-hidden="true"
+      />
       <span className="logo__wordmark">데모은행</span>
     </span>
   );

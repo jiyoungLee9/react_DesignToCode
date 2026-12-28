@@ -25,6 +25,11 @@
       border: 3px solid currentcolor;
       border-radius: var(--radius-full);
     }
+
+    &--inverse {
+      background-color: var(--color-bg-surface);
+      color: var(--color-text-brand);
+    }
   }
 
   &__wordmark {
@@ -35,10 +40,5 @@
 
   &--inverse {
     color: var(--color-text-inverse);
-  }
-
-  &--inverse &__mark {
-    background-color: var(--color-bg-surface);
-    color: var(--color-text-brand);
   }
 }
