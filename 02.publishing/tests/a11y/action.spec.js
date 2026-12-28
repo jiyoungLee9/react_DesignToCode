@@ -46,6 +46,25 @@ test('Chip — 키보드로 선택하면 상태가 바뀌고 폭은 그대로', 
   expect((await week.boundingBox()).width).toBe(width);
 });
 
+test('불러오는 중인 제출 버튼은 폼을 다시 제출하지 않음', async ({ page }) => {
+  const button = page.locator('button[aria-disabled="true"]').first();
+  await button.evaluate((el) => {
+    const form = el.ownerDocument.createElement('form');
+    const input = el.ownerDocument.createElement('input');
+    form.dataset.submits = '0';
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      form.dataset.submits = String(Number(form.dataset.submits) + 1);
+    });
+    el.parentElement.append(form);
+    form.append(input, el);
+    el.type = 'submit';
+  });
+  await button.click({ force: true });
+  await page.locator('form input').press('Enter');
+  await expect(page.locator('form')).toHaveAttribute('data-submits', '0');
+});
+
 // KWCAG 6.1.3. 보이는 크기 밖(중심에서 21px)을 눌러도 같은 버튼이 눌리는지 본다
 for (const width of [360, 1280]) {
   test(`클릭 영역 44×44 이상 — 폭 ${width}`, async ({ page }) => {

@@ -1,0 +1,138 @@
+@use '../../styles/abstracts/control';
+@use '../../styles/abstracts/typography' as type;
+
+.select {
+  position: relative;
+  display: block;
+  color: var(--color-icon-secondary);
+
+  &__control {
+    @include type.text-style('body-m-regular');
+    @include control.control;
+
+    height: var(--size-control-m);
+    padding: 0 calc(var(--spacing-12) + var(--size-icon-m) + var(--spacing-8)) 0 var(--spacing-12);
+    border-radius: var(--radius-sm);
+    appearance: none;
+    cursor: pointer;
+
+    // 아직 고르지 않아 안내 문구가 보일 때
+    &:has(.select__placeholder:checked):not(:disabled) {
+      color: var(--color-text-tertiary);
+    }
+
+    // 일부 브라우저가 비활성 select를 흐리게 만드는 것을 막는다
+    &:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    top: 50%;
+    right: var(--spacing-12);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  &__control:disabled + &__icon {
+    color: var(--color-icon-disabled);
+  }
+}
+
+// 펼친 목록까지 꾸밀 수 있는 브라우저에만 적용한다. 나머지는 브라우저 기본 목록이 열린다
+@supports (appearance: base-select) {
+  .select {
+    &__control:open + &__icon {
+      color: var(--color-icon-brand);
+      rotate: 180deg;
+    }
+
+    &__control {
+      align-items: center;
+
+      // 긴 값이 화살표와 겹치지 않게 안쪽 여백 앞에서 자른다
+      overflow: clip;
+      overflow-clip-margin: content-box;
+      appearance: base-select;
+      white-space: nowrap;
+
+      &::picker-icon {
+        display: none;
+      }
+
+      &:open {
+        @include control.thick-border(var(--color-border-brand));
+      }
+
+      &::picker(select) {
+        appearance: base-select;
+        width: anchor-size(width);
+        margin-block: var(--spacing-6);
+        padding: var(--spacing-4) 0;
+        border: var(--border-width-thin) solid var(--color-border-default);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-bg-surface);
+        box-shadow: var(--shadow-floating);
+      }
+    }
+
+    &__option {
+      @include type.text-style('body-m-regular');
+
+      display: flex;
+      gap: var(--spacing-8);
+      align-items: center;
+      min-height: var(--size-control-m);
+      padding: var(--spacing-8) var(--spacing-12);
+      color: var(--color-text-primary);
+      white-space: normal;
+
+      // 고르지 않은 항목에는 체크 자리를 남기지 않는다
+      &:not(:checked)::checkmark {
+        display: none;
+      }
+
+      &::checkmark {
+        content: '';
+        flex-shrink: 0;
+        order: 1;
+        width: var(--size-icon-m);
+        height: var(--size-icon-m);
+        margin-left: auto;
+        background-color: var(--color-icon-brand);
+        mask: url('../../assets/icons/check.svg') center / contain no-repeat;
+
+        // 고대비 모드에서는 배경색이 사라지므로 글자색으로 그린다
+        @media (forced-colors: active) {
+          background-color: canvastext;
+          forced-color-adjust: none;
+        }
+      }
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--color-bg-subtle);
+      }
+
+      // 바깥 focus ring은 목록에 잘리므로 안쪽에 그린다
+      &:focus-visible {
+        outline-offset: -3px;
+        box-shadow: inset 0 0 0 var(--border-width-thick) var(--color-border-brand);
+      }
+
+      &:checked {
+        @include type.text-style('body-m-semibold');
+
+        background-color: var(--color-bg-brand-subtle);
+        color: var(--color-text-brand);
+      }
+
+      &:disabled {
+        background-color: var(--color-bg-surface);
+        color: var(--color-text-disabled);
+      }
+    }
+  }
+}

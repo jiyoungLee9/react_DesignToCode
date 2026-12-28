@@ -36,7 +36,7 @@
 | 1.2 | 공통 layout | GNB·Footer 자리, 건너뛰기 링크, `main`, react-router 3개 경로 | 1.1 | 완료 | 건너뛰기 링크가 첫 초점, `test:a11y`의 건너뛰기 링크 검사 활성화·통과 | — | — | 2026-12-28 / 2026-12-28 |
 | 1.3 | 리뷰 Agent·`/ui-review` | `standards-reviewer`·`a11y-reviewer`·`responsive-reviewer`, `/ui-review`, 증거 수집 스크립트 | 1.1 | 완료 | 첫 컴포넌트(2.2 Button)에 실행해 리포트 형식대로 결과가 나옴 | — | — | 2026-12-28 / 2026-12-28 |
 | 2.1 | foundation | Icon(SVG 35개), Logo, Avatar | 1.1 | 완료 | 7절 완료 판단 항목 | — | — | 2026-12-28 / 2026-12-28 |
-| 2.2 | action | Button, IconButton, Chip, 컴포넌트 가이드 틀(`/guide`), 개발자 전달 가이드 뼈대 | 2.1, 1.3 | 진행 | 7절 + 클릭 영역 44, focus ring | 담당자 결과 확인 | — | 2026-12-28 / |
+| 2.2 | action | Button, IconButton, Chip, 컴포넌트 가이드 틀(`/guide`), 개발자 전달 가이드 뼈대 | 2.1, 1.3 | 완료 | 7절 + 클릭 영역 44, focus ring | — | — | 2026-12-28 / 2026-12-28 |
 | 2.3 | form | TextField, Select·Option, SearchField | 2.2 | 미진행 | 7절 + 오류·읽기 전용 상태, 레이블 연결 | 담당자 결과 확인 | — | |
 | 2.4 | feedback | Badge, Notice, Dialog, TableState | 2.2 | 미진행 | 7절 + Dialog 초점 가두기·복귀·Esc | 담당자 결과 확인 | — | |
 | 2.5 | data | Table(머리글·셀·업무 셀·메타), Pagination·PageItem, KeyValue, AccountRow, ProductCard, TransactionRow | 2.3, 2.4 | 미진행 | 7절 + 표 마크업(`caption`·`th scope`), 표 BEM 블록 결정(디자인명세 5-2 ❔) | 담당자 결과 확인 | — | |

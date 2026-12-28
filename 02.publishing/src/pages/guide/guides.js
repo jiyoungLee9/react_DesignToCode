@@ -2,4 +2,5 @@
 export const guides = [
   { path: '/guide/foundation', name: '기초', components: 'Icon, Logo, Avatar' },
   { path: '/guide/action', name: '동작', components: 'Button, IconButton, Chip' },
+  { path: '/guide/form', name: '입력', components: 'TextField, Select, SearchField' },
 ];

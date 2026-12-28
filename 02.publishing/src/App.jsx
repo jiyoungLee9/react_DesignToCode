@@ -7,6 +7,7 @@ import NotFound from './pages/NotFound/NotFound.jsx';
 import ProductFinder from './pages/ProductFinder/ProductFinder.jsx';
 import TransactionHistory from './pages/TransactionHistory/TransactionHistory.jsx';
 import ActionGuide from './pages/guide/ActionGuide/ActionGuide.jsx';
+import FormGuide from './pages/guide/FormGuide/FormGuide.jsx';
 import FoundationGuide from './pages/guide/FoundationGuide/FoundationGuide.jsx';
 import GuideHome from './pages/guide/GuideHome/GuideHome.jsx';
 
@@ -26,6 +27,7 @@ export default function App() {
           <Route index element={<GuideHome />} />
           <Route path="foundation" element={<FoundationGuide />} />
           <Route path="action" element={<ActionGuide />} />
+          <Route path="form" element={<FormGuide />} />
         </Route>
       </Route>
     </Routes>
