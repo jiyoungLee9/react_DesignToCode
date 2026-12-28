@@ -1,0 +1,25 @@
+@use '../../../styles/abstracts/typography' as type;
+
+.example {
+  display: grid;
+  gap: var(--spacing-12);
+
+  &__title {
+    @include type.text-style('body-m-semibold');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-20);
+    align-items: center;
+  }
+
+  &__item {
+    display: flex;
+    gap: var(--spacing-8);
+    align-items: center;
+  }
+}

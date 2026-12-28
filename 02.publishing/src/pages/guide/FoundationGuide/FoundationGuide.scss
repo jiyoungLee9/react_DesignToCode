@@ -1,24 +1,4 @@
-@use '../../../styles/abstracts/typography' as type;
-
 .foundation-guide {
-  @include type.text-style('body-s-regular');
-
-  display: grid;
-  gap: var(--spacing-40);
-
-  &__title {
-    @include type.text-style('heading-h1');
-  }
-
-  &__section {
-    display: grid;
-    gap: var(--spacing-20);
-  }
-
-  &__heading {
-    @include type.text-style('heading-h3');
-  }
-
   &__icons {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
@@ -32,14 +12,7 @@
     text-align: center;
   }
 
-  &__row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-20);
-    align-items: center;
-  }
-
-  &__item {
+  &__sample {
     display: flex;
     gap: var(--spacing-8);
     align-items: center;

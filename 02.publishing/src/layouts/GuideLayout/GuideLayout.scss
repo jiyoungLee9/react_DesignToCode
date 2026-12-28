@@ -1,0 +1,71 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/layout';
+@use '../../styles/abstracts/typography' as type;
+
+.guide-layout {
+  &__header {
+    border-bottom: var(--border-width-thin) solid var(--color-border-default);
+    background-color: var(--color-bg-subtle);
+  }
+
+  &__bar {
+    @include layout.content-width;
+    @include type.text-style('body-m-medium');
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-24);
+    align-items: center;
+    min-height: var(--layout-gnb-height);
+  }
+
+  &__nav {
+    flex: 1;
+
+    // 분류가 늘어도 메뉴가 세로로 꺾이지 않게 한 줄을 모두 쓴다
+    @media (max-width: bp.$mobile-max) {
+      flex-basis: 100%;
+    }
+  }
+
+  &__screens {
+    margin-left: auto;
+  }
+
+  &__menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-16);
+  }
+
+  // 클릭 영역 44×44 이상
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+
+    &--home {
+      @include type.text-style('body-l-semibold');
+    }
+
+    &[aria-current='page'] {
+      color: var(--color-text-brand);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+
+  &__main {
+    @include layout.content-width;
+
+    padding-block: var(--spacing-24) var(--spacing-80);
+
+    // 조작 요소가 아니라 초점 도착 위치이므로 링을 그리지 않는다
+    &:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+}

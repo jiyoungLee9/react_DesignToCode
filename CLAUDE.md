@@ -24,6 +24,7 @@
 | 디자인 명세 (Figma 파일·page·변수·컴포넌트·공통값, `figma-design-rules`의 프로젝트 값) | `01.doc/디자인명세.md` (초안, 결정 모두 반영, 담당자 검토 대기) |
 | 검사 기준 (KWCAG 2.2 33항목·반응형·웹표준 검사·심각도·리포트 형식, 리뷰어·교차검증 공용) | `01.doc/검사기준.md` |
 | 코드 규칙 (시맨틱·컴포넌트·SCSS·BEM·반응형·접근성 패턴·Figma MCP 보정, 구현·리뷰어 공용) | `01.doc/코드규칙.md` |
+| 개발자 전달 가이드 (실행·구성·꼭 지킬 규칙·연결할 곳·제약. props는 가이드 화면 `/guide`) | `01.doc/개발자전달가이드.md` (작성 중) |
 | 리뷰 리포트 | `01.doc/reviews/review-report-YYYYMMDD.md` (스크린샷 `01.doc/reviews/screens/`는 git 제외) |
 | 환경구성가이드 (OS·Node·패키지·MCP·재현 절차) | `01.doc/환경구성가이드.md` |
 | 구현 소스 | `02.publishing/` |

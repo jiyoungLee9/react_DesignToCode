@@ -1,0 +1,57 @@
+@use '../../../styles/abstracts/typography' as type;
+
+.component-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-16);
+  padding-top: var(--spacing-24);
+  border-top: var(--border-width-thin) solid var(--color-border-strong);
+
+  &__title {
+    @include type.text-style('heading-h2');
+  }
+
+  &__heading {
+    @include type.text-style('heading-h4');
+
+    margin-top: var(--spacing-8);
+  }
+
+  // 코드는 줄바꿈해서 가로 스크롤을 만들지 않는다
+  &__code {
+    margin: 0;
+    padding: var(--spacing-16);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-subtle);
+    font-family: Consolas, Menlo, var(--font-family-base), monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__scroll {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    min-width: 560px;
+    text-align: left;
+  }
+
+  &__cell {
+    padding: var(--spacing-8) var(--spacing-12);
+    border-bottom: var(--border-width-thin) solid var(--color-border-default);
+    vertical-align: top;
+
+    &--head {
+      background-color: var(--color-bg-subtle);
+    }
+  }
+
+  &__notes {
+    display: grid;
+    gap: var(--spacing-4);
+    padding-left: var(--spacing-20);
+    list-style-type: disc;
+  }
+}

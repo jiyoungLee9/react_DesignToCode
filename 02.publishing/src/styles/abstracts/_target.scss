@@ -1,0 +1,13 @@
+// 클릭 영역 44×44 이상. 보이는 크기는 그대로 두고 가상 요소로 넓힌다 (코드규칙 §6)
+@mixin hit-area {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}

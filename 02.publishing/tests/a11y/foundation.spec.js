@@ -17,13 +17,8 @@ test('아이콘 — SVG 파일이 모두 그려지고 스크린리더에서 숨�
 });
 
 test('로고·Avatar — 로고는 은행 이름만, Avatar는 옆 글자만 읽힘', async ({ page }) => {
-  await expect(page.getByRole('region', { name: '로고' })).toMatchAriaSnapshot(`
-    - region "로고":
-      - heading "로고" [level=2]
-      - text: 데모은행 데모은행
-  `);
-  await expect(page.getByRole('region', { name: 'Avatar' }).getByRole('listitem').first())
-    .toMatchAriaSnapshot(`
-    - listitem: brand m
-  `);
+  const firstExample = (name) =>
+    page.getByRole('region', { name, exact: true }).getByRole('listitem').first();
+  await expect(firstExample('Logo')).toMatchAriaSnapshot('- listitem: 데모은행');
+  await expect(firstExample('Avatar')).toMatchAriaSnapshot('- listitem: brand m');
 });

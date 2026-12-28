@@ -1,0 +1,63 @@
+@use '../../styles/abstracts/target';
+
+.icon-button {
+  @include target.hit-area;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--color-icon-primary);
+
+  &--m {
+    width: var(--size-control-m);
+    height: var(--size-control-m);
+  }
+
+  &--s {
+    width: var(--size-control-s);
+    height: var(--size-control-s);
+  }
+
+  &--ghost {
+    &:focus-visible {
+      background-color: var(--color-bg-surface);
+    }
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-bg-muted);
+    }
+  }
+
+  &--outline {
+    border: var(--border-width-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-surface);
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-bg-subtle);
+    }
+
+    &:disabled {
+      border-color: var(--color-border-default);
+    }
+  }
+
+  &--tonal {
+    background-color: var(--color-bg-brand-subtle);
+    color: var(--color-icon-brand);
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-bg-brand-subtle-hover);
+    }
+
+    &:disabled {
+      background-color: var(--color-bg-disabled);
+    }
+  }
+
+  &:disabled {
+    color: var(--color-icon-disabled);
+  }
+}
