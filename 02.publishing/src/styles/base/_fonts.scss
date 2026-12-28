@@ -1,0 +1,17 @@
+// Pretendard 1.3.9 자체 호스팅. 라이선스(OFL)는 assets/fonts/LICENSE.txt
+$weights: (
+  'Regular': 400,
+  'Medium': 500,
+  'SemiBold': 600,
+  'Bold': 700,
+);
+
+@each $name, $weight in $weights {
+  @font-face {
+    font-family: Pretendard;
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('../../assets/fonts/Pretendard-#{$name}.subset.woff2') format('woff2');
+  }
+}

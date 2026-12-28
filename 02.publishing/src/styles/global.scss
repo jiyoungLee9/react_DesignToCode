@@ -1,12 +1,6 @@
-// 전역 스타일 (최소본). 초기화·CSS 변수(Figma 변수 대응)·Pretendard 글꼴은 공통 스타일 작업 때 정리한다.
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-}
+// 전역 스타일. main.jsx에서 컴포넌트보다 먼저 한 번만 불러온다.
+@use 'tokens/figma';
+@use 'tokens/code';
+@use 'base/fonts';
+@use 'base/reset';
+@use 'base/utilities';

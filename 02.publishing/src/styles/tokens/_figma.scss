@@ -1,0 +1,208 @@
+@use '../abstracts/breakpoints' as bp;
+
+// Figma 변수와 1:1 (이름 = 변수 code syntax). Figma 값이 바뀌면 이 파일만 고친다 (작업규칙 §10).
+// Figma에 없는 코드 전용 변수는 _code.scss에 둔다.
+:root {
+  // Primitives — 컴포넌트에서 직접 쓰지 않고 아래 Color를 쓴다
+  --primitive-gray-0: #fff;
+  --primitive-gray-25: #f8f7fa;
+  --primitive-gray-50: #f5f4f8;
+  --primitive-gray-100: #e9e7ee;
+  --primitive-gray-200: #d9d6e0;
+  --primitive-gray-300: #bcb8c6;
+  --primitive-gray-400: #918d9c;
+  --primitive-gray-500: #6f6b7a;
+  --primitive-gray-600: #54505f;
+  --primitive-gray-700: #3b3746;
+  --primitive-gray-900: #1f1d26;
+  --primitive-violet-50: #f1eefd;
+  --primitive-violet-100: #e2dcfb;
+  --primitive-violet-400: #8b75e8;
+  --primitive-violet-500: #5b3fd6;
+  --primitive-violet-600: #4a31b8;
+  --primitive-violet-700: #392591;
+  --primitive-blue-50: #eef3ff;
+  --primitive-blue-500: #0a5bff;
+  --primitive-red-50: #fff0f1;
+  --primitive-red-500: #f04452;
+  --primitive-red-600: #d92b3a;
+  --primitive-red-700: #b8222f;
+  --primitive-green-50: #e8f8ee;
+  --primitive-green-500: #1db45a;
+  --primitive-green-600: #12873f;
+  --primitive-green-700: #0f7536;
+  --primitive-orange-50: #fff4e5;
+  --primitive-orange-500: #ff8a00;
+  --primitive-orange-600: #b85a00;
+  --primitive-orange-700: #9e4d00;
+  --primitive-teal-500: #2ec4c4;
+  --primitive-sky-400: #4fa3f0;
+  --primitive-lavender-400: #a68be8;
+  --primitive-coral-400: #e2797f;
+  --primitive-amber-400: #f5964a;
+  --primitive-alpha-black-50: rgb(31 29 38 / 50%);
+  --primitive-alpha-white-0: rgb(255 255 255 / 0%);
+
+  // Color — bg
+  --color-bg-canvas: var(--primitive-gray-50);
+  --color-bg-surface: var(--primitive-gray-0);
+  --color-bg-subtle: var(--primitive-gray-25);
+  --color-bg-muted: var(--primitive-gray-100);
+  --color-bg-muted-hover: var(--primitive-gray-200);
+  --color-bg-inverse: var(--primitive-gray-700);
+  --color-bg-inverse-strong: var(--primitive-gray-900);
+  --color-bg-brand: var(--primitive-violet-500);
+  --color-bg-brand-hover: var(--primitive-violet-600);
+  --color-bg-brand-pressed: var(--primitive-violet-700);
+  --color-bg-brand-subtle: var(--primitive-violet-50);
+  --color-bg-brand-subtle-hover: var(--primitive-violet-100);
+  --color-bg-accent-violet: var(--primitive-violet-500);
+  --color-bg-disabled: var(--primitive-gray-100);
+  --color-bg-danger-subtle: var(--primitive-red-50);
+  --color-bg-success-subtle: var(--primitive-green-50);
+  --color-bg-warning-subtle: var(--primitive-orange-50);
+  --color-bg-info-subtle: var(--primitive-blue-50);
+  --color-bg-danger: var(--primitive-red-600);
+  --color-bg-success: var(--primitive-green-600);
+  --color-bg-warning: var(--primitive-orange-600);
+  --color-bg-rise: var(--primitive-red-600);
+  --color-bg-fall: var(--primitive-blue-500);
+  --color-bg-overlay: var(--primitive-alpha-black-50);
+  --color-bg-transparent: var(--primitive-alpha-white-0);
+
+  // Color — text
+  --color-text-primary: var(--primitive-gray-900);
+  --color-text-secondary: var(--primitive-gray-600);
+  --color-text-tertiary: var(--primitive-gray-500);
+  --color-text-disabled: var(--primitive-gray-400);
+  --color-text-inverse: var(--primitive-gray-0);
+  --color-text-brand: var(--primitive-violet-500);
+  --color-text-danger: var(--primitive-red-600);
+  --color-text-success: var(--primitive-green-600);
+  --color-text-warning: var(--primitive-orange-600);
+  --color-text-rise: var(--primitive-red-600);
+  --color-text-fall: var(--primitive-blue-500);
+  --color-text-danger-strong: var(--primitive-red-700);
+  --color-text-rise-strong: var(--primitive-red-700);
+  --color-text-success-strong: var(--primitive-green-700);
+  --color-text-warning-strong: var(--primitive-orange-700);
+
+  // Color — border
+  --color-border-default: var(--primitive-gray-100);
+  --color-border-strong: var(--primitive-gray-200);
+  --color-border-input: var(--primitive-gray-400);
+  --color-border-input-hover: var(--primitive-gray-600);
+  --color-border-brand: var(--primitive-violet-500);
+  --color-border-focus: var(--primitive-violet-400);
+  --color-border-danger: var(--primitive-red-500);
+  --color-border-info: var(--primitive-blue-500);
+  --color-border-inverse: var(--primitive-gray-700);
+
+  // Color — icon
+  --color-icon-primary: var(--primitive-gray-900);
+  --color-icon-secondary: var(--primitive-gray-500);
+  --color-icon-disabled: var(--primitive-gray-300);
+  --color-icon-brand: var(--primitive-violet-500);
+  --color-icon-inverse: var(--primitive-gray-0);
+  --color-icon-danger: var(--primitive-red-500);
+  --color-icon-success: var(--primitive-green-500);
+  --color-icon-warning: var(--primitive-orange-500);
+  --color-icon-info: var(--primitive-blue-500);
+
+  // Color — data
+  --color-data-1: var(--primitive-teal-500);
+  --color-data-2: var(--primitive-lavender-400);
+  --color-data-3: var(--primitive-sky-400);
+  --color-data-4: var(--primitive-amber-400);
+  --color-data-5: var(--primitive-coral-400);
+
+  // Dimension (PC 값). 모바일에서 달라지는 값은 아래 미디어쿼리
+  --spacing-0: 0px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+
+  // Dimension — radius
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 999px;
+
+  // Dimension — border-width
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
+
+  // Dimension — size
+  --size-control-s: 32px;
+  --size-control-m: 40px;
+  --size-control-l: 48px;
+  --size-control-xl: 56px;
+  --size-icon-s: 16px;
+  --size-icon-m: 20px;
+  --size-icon-l: 24px;
+  --size-icon-xl: 32px;
+  --size-avatar-m: 40px;
+  --size-avatar-l: 48px;
+
+  // page-width는 Figma 프레임 폭이라 코드에서 폭으로 쓰지 않는다 (디자인명세 4-3)
+  --layout-page-width: 1440px;
+  --layout-content-width: 1200px;
+  --layout-gnb-height: 72px;
+  --layout-grid-gutter: 24px;
+
+  // Typography. 굵기는 Figma 글자 값(Regular 등)을 숫자로 옮김 (디자인명세 6절)
+  --font-family-base: 'Pretendard';
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  // Typography — size
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 28px;
+  --font-size-5xl: 32px;
+
+  // Typography — line-height
+  --font-line-height-xs: 16px;
+  --font-line-height-sm: 18px;
+  --font-line-height-md: 20px;
+  --font-line-height-lg: 24px;
+  --font-line-height-xl: 26px;
+  --font-line-height-2xl: 28px;
+  --font-line-height-3xl: 32px;
+  --font-line-height-4xl: 36px;
+  --font-line-height-5xl: 40px;
+
+  // Dimension Mobile 모드 (값이 다른 변수만)
+  @media (max-width: bp.$mobile-max) {
+    --size-control-s: 44px;
+    --size-control-m: 44px;
+    --size-control-xl: 48px;
+    --layout-page-width: 360px;
+    --layout-content-width: 328px;
+    --layout-gnb-height: 56px;
+    --layout-grid-gutter: 16px;
+  }
+}

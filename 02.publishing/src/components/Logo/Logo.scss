@@ -1,0 +1,44 @@
+@use '../../styles/abstracts/typography' as type;
+
+// 마크의 크기와 선 두께는 로고 그림이라 변수로 바꾸지 않는다 (디자인명세 4-7)
+.logo {
+  display: inline-flex;
+  gap: var(--spacing-8);
+  align-items: center;
+  color: var(--color-text-primary);
+
+  &__mark {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-full) var(--radius-full) var(--radius-full) var(--radius-xs);
+    background-color: var(--color-bg-brand);
+    color: var(--color-text-inverse);
+
+    // 동전: 안쪽 8 + 바깥쪽 선 3
+    &::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      border: 3px solid currentcolor;
+      border-radius: var(--radius-full);
+    }
+
+    &--inverse {
+      background-color: var(--color-bg-surface);
+      color: var(--color-text-brand);
+    }
+  }
+
+  &__wordmark {
+    @include type.text-style('heading-h4');
+
+    white-space: nowrap;
+  }
+
+  &--inverse {
+    color: var(--color-text-inverse);
+  }
+}

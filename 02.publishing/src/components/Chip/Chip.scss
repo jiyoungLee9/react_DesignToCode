@@ -1,0 +1,52 @@
+@use '../../styles/abstracts/target';
+@use '../../styles/abstracts/typography' as type;
+
+.chip {
+  @include target.hit-area;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+
+  &--m {
+    @include type.text-style('body-l-medium');
+
+    min-height: var(--size-control-m);
+    padding: 0 var(--spacing-20);
+  }
+
+  &--s {
+    @include type.text-style('body-m-medium');
+
+    min-height: var(--size-control-s);
+    padding: 0 var(--spacing-12);
+  }
+
+  &:hover {
+    background-color: var(--color-bg-muted);
+  }
+
+  // 테두리를 없애지 않고 투명하게 둔다. 없애면 선택할 때 폭이 2px 줄어 옆 칩이 움직인다
+  &[aria-pressed='true'] {
+    border-color: transparent;
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+
+    &:hover {
+      background-color: var(--color-bg-inverse-strong);
+    }
+  }
+
+  &:disabled,
+  &:disabled:hover {
+    border-color: transparent;
+    background-color: var(--color-bg-disabled);
+    color: var(--color-text-disabled);
+  }
+}

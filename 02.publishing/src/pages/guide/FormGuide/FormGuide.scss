@@ -1,0 +1,25 @@
+.form-guide {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: var(--spacing-24);
+    align-items: start;
+  }
+
+  &__form {
+    display: grid;
+    gap: var(--spacing-12);
+    max-width: 320px;
+    margin-top: var(--spacing-24);
+  }
+
+  &__submit {
+    justify-self: start;
+  }
+
+  &__search {
+    display: grid;
+    gap: var(--spacing-12);
+    max-width: 560px;
+  }
+}

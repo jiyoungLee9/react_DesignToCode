@@ -1,0 +1,26 @@
+.foundation-guide {
+  &__icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: var(--spacing-20) var(--spacing-8);
+  }
+
+  &__icon {
+    display: grid;
+    gap: var(--spacing-8);
+    justify-items: center;
+    text-align: center;
+  }
+
+  &__sample {
+    display: flex;
+    gap: var(--spacing-8);
+    align-items: center;
+  }
+
+  &__inverse {
+    padding: var(--spacing-16);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-inverse);
+  }
+}

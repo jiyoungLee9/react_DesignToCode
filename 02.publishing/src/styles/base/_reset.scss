@@ -1,0 +1,117 @@
+@use '../abstracts/typography' as type;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+}
+
+body {
+  @include type.text-style('body-l-regular');
+
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base), system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ul,
+ol,
+fieldset {
+  padding: 0;
+}
+
+// none 대신 빈 문자열: Safari + VoiceOver에서 목록 의미가 사라지지 않게 한다
+ul,
+ol {
+  list-style-type: '';
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+// 브라우저가 code에 따로 주는 monospace를 없애고 부모 글꼴을 따른다
+code {
+  font: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// 모든 초점 요소에 같은 링. 투명 outline은 box-shadow가 사라지는 고대비 모드에서 보인다
+:focus-visible {
+  outline: 3px solid transparent;
+  box-shadow: var(--focus-ring);
+}

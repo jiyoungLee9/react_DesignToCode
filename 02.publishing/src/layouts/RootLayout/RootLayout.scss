@@ -1,0 +1,19 @@
+@use '../../styles/abstracts/typography' as type;
+
+// 건너뛰기 링크: 평소에는 화면 밖, 초점을 받으면 왼쪽 위에 보인다
+.skip-link {
+  @include type.text-style('body-m-semibold');
+
+  position: absolute;
+  top: var(--spacing-8);
+  left: var(--spacing-8);
+  z-index: 100;
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-inverse);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}

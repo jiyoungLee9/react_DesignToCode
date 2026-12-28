@@ -1,0 +1,7 @@
+.action-guide {
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-20);
+  }
+}

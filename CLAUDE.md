@@ -18,12 +18,13 @@
 | 용도 | 위치 |
 | --- | --- |
 | 작업규칙 (절차·승인 범위·결정 기록 양식·GitHub·Figma 변경 반영) | `01.doc/PJT작업규칙.md` |
-| 프로젝트 정보 (목적·범위·기술·디자인·반응형·접근성 기준·결정 표) | `01.doc/프로젝트정보.md` (초안, 미정 D-01·D-02·D-03·D-05·D-07) |
+| 프로젝트 정보 (목적·범위·기술·디자인·반응형·접근성 기준·결정 표) | `01.doc/프로젝트정보.md` (초안, 미정 D-01·D-02·D-03·D-05) |
 | WBS (현재) | `01.doc/WBS.md` (v0.1 초안, 담당자 검토 대기) |
 | 작업로그 | `01.doc/작업로그/YYYY-MM-DD.md` |
 | 디자인 명세 (Figma 파일·page·변수·컴포넌트·공통값, `figma-design-rules`의 프로젝트 값) | `01.doc/디자인명세.md` (초안, 결정 모두 반영, 담당자 검토 대기) |
 | 검사 기준 (KWCAG 2.2 33항목·반응형·웹표준 검사·심각도·리포트 형식, 리뷰어·교차검증 공용) | `01.doc/검사기준.md` |
 | 코드 규칙 (시맨틱·컴포넌트·SCSS·BEM·반응형·접근성 패턴·Figma MCP 보정, 구현·리뷰어 공용) | `01.doc/코드규칙.md` |
+| 개발자 전달 가이드 (실행·구성·꼭 지킬 규칙·연결할 곳·제약. props는 가이드 화면 `/guide`) | `01.doc/개발자전달가이드.md` (작성 중) |
 | 리뷰 리포트 | `01.doc/reviews/review-report-YYYYMMDD.md` (스크린샷 `01.doc/reviews/screens/`는 git 제외) |
 | 환경구성가이드 (OS·Node·패키지·MCP·재현 절차) | `01.doc/환경구성가이드.md` |
 | 구현 소스 | `02.publishing/` |
@@ -37,7 +38,7 @@
 - 점검 폭: 360 · 767 · 768 · 1024 · 1280 · 1920 · 1920 초과 (1280은 점검 폭이며 전환 기준이 아님)
 - 접근성: **KWCAG 2.2** (33개 검사항목, 검사기준)
 - 지원 브라우저: 미정. 결정 전 자동 검증은 Chromium 기준임을 보고에 표시
-- 실행 (`02.publishing/`에서): `npm ci` 설치, `npm run dev` → http://localhost:5173/, `npm run build`(먼저 `clean`), `npm run preview`. 검사: `npm run check`(ESLint·Stylelint·html-validate·Prettier), `npm run test:a11y`(Playwright + axe, 점검 폭 7개, Chromium). Node 24.15.0 이상. 상세·문제 해결은 환경구성가이드
+- 실행 (`02.publishing/`에서): `npm ci` 설치, `npm run dev` → http://localhost:5173/, `npm run build`(먼저 `clean`), `npm run preview`. 검사: `npm run check`(ESLint·Stylelint·html-validate·Prettier), `npm run test:a11y`(Playwright + axe, 점검 폭 7개, Chromium). 리뷰 증거: `npm run review:collect -- <주소>`. Node 24.15.0 이상. 상세·문제 해결은 환경구성가이드
 - 패키지: npm, 정확한 버전 고정(`.npmrc`), react-router, `sass` 1.x(2.x는 Vite 지원 범위 밖). 경로에 한글이 있을 수 있어 Vite `emptyOutDir`는 끄고 `clean` 스크립트를 쓴다. 줄바꿈은 `.gitattributes`로 LF 고정
 
 ## Figma
@@ -57,8 +58,8 @@
 | `/log-decision` | 프로젝트 전용 Skill | 제안·결정·결과를 작업로그에 기록 | 사용 중 |
 | `figma-design-rules` | 범용 Skill | Figma 작성·수정 | 사용 중 |
 | `figma-to-code` | 범용 Skill | Figma MCP 결과(참고 코드)를 코드규칙에 맞게 보정 (같은 보정이 반복될 때만) | 필요 판단 전 (먼저 Figma 공식 `figma-design-to-code` + 코드규칙) |
-| `standards-reviewer`·`a11y-reviewer`·`responsive-reviewer`, `/review` | 범용 Agent·Command | 구현 후 1차 리뷰 (읽기 전용, 검사 기준은 공용 md) | 첫 컴포넌트 구현 때 작성 예정 |
-| 교차검증 | 다른 모델 (특정 안 함, 읽기 전용) | `/review` 후 필요할 때 반응형·웹접근성·시맨틱 | 첫 리뷰 때 검증 자료·프롬프트 템플릿 작성 예정 |
+| `standards-reviewer`·`a11y-reviewer`·`responsive-reviewer`, `/ui-review` | 범용 Agent·Skill | 구현 후 1차 리뷰 (읽기 전용, 검사 기준은 공용 md). `/review`는 Claude Code 내장 코드 리뷰의 별칭이라 쓰지 않음 | 사용 중 |
+| 교차검증 | 다른 모델 (특정 안 함, 읽기 전용) | `/ui-review` 후 필요할 때 반응형·웹접근성·시맨틱 | 첫 리뷰 때 검증 자료·프롬프트 템플릿 작성 예정 |
 
 ## 절대 금지
 

@@ -1,0 +1,12 @@
+@use '../../../styles/abstracts/typography' as type;
+
+.guide-page {
+  @include type.text-style('body-s-regular');
+
+  display: grid;
+  gap: var(--spacing-40);
+
+  &__title {
+    @include type.text-style('heading-h1');
+  }
+}

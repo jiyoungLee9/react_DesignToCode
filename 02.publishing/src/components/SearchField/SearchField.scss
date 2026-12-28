@@ -1,0 +1,35 @@
+@use '../../styles/abstracts/control';
+@use '../../styles/abstracts/typography' as type;
+
+.search-field {
+  position: relative;
+
+  &__input {
+    @include type.text-style('body-l-regular');
+    @include control.control;
+
+    height: var(--size-control-xl);
+    padding: 0 calc(var(--spacing-24) + var(--size-icon-l) + var(--spacing-12)) 0 var(--spacing-24);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-card);
+    appearance: none;
+
+    // 검색어가 있을 때
+    &:not(:placeholder-shown, :focus-visible, :disabled, [readonly], [aria-invalid='true']) {
+      @include control.thick-border(var(--color-border-brand), var(--shadow-card));
+    }
+
+    // Chromium·Safari의 지우기(X)는 키보드로 쓸 수 없고 Figma에도 없다
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  // 아이콘(24)이 오른쪽에서 24 떨어지도록 버튼의 남는 폭만큼 당긴다
+  &__button {
+    position: absolute;
+    top: 50%;
+    right: calc(var(--spacing-24) - (var(--size-control-m) - var(--size-icon-l)) / 2);
+    transform: translateY(-50%);
+  }
+}

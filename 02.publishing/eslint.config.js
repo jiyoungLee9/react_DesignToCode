@@ -28,4 +28,13 @@ export default defineConfig([
       globals: globals.node,
     },
   },
+  {
+    // page.evaluate 안의 코드는 브라우저에서 실행된다
+    files: ['scripts/**/*.js'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
 ]);

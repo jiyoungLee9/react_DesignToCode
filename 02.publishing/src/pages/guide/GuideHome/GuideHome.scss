@@ -1,0 +1,34 @@
+@use '../../../styles/abstracts/typography' as type;
+
+.guide-home {
+  &__section {
+    display: grid;
+    gap: var(--spacing-16);
+  }
+
+  &__title {
+    @include type.text-style('heading-h3');
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--spacing-16);
+  }
+
+  &__link {
+    display: grid;
+    gap: var(--spacing-4);
+    padding: var(--spacing-16);
+    border: var(--border-width-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+
+    &:hover {
+      background-color: var(--color-bg-subtle);
+    }
+  }
+
+  &__name {
+    @include type.text-style('body-l-semibold');
+  }
+}

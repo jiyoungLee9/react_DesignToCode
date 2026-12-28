@@ -1,0 +1,30 @@
+@use '../../styles/abstracts/typography' as type;
+
+.field {
+  position: relative;
+
+  &__label {
+    @include type.text-style('body-s-medium');
+
+    display: block;
+    margin-bottom: var(--spacing-6);
+    color: var(--color-text-secondary);
+  }
+
+  &__message {
+    @include type.text-style('caption-regular');
+
+    display: flex;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-6);
+    color: var(--color-text-tertiary);
+
+    &--error {
+      color: var(--color-text-danger);
+    }
+  }
+
+  &__message-icon {
+    color: var(--color-icon-danger);
+  }
+}

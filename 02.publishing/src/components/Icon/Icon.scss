@@ -1,0 +1,24 @@
+// 색은 부모의 글자색을 따른다. 부모에서 color: var(--color-icon-*)로 정한다.
+.icon {
+  flex-shrink: 0;
+
+  &--s {
+    width: var(--size-icon-s);
+    height: var(--size-icon-s);
+  }
+
+  &--m {
+    width: var(--size-icon-m);
+    height: var(--size-icon-m);
+  }
+
+  &--l {
+    width: var(--size-icon-l);
+    height: var(--size-icon-l);
+  }
+
+  &--xl {
+    width: var(--size-icon-xl);
+    height: var(--size-icon-xl);
+  }
+}

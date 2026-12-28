@@ -1,0 +1,13 @@
+@use 'breakpoints' as bp;
+
+// 콘텐츠 폭: PC는 최대 1200 + 좌우 여백 24, 767 이하는 화면 폭 + 좌우 여백 16
+@mixin content-width {
+  width: 100%;
+  max-width: calc(var(--layout-content-width) + var(--layout-grid-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--layout-grid-gutter);
+
+  @media (max-width: bp.$mobile-max) {
+    max-width: none;
+  }
+}
