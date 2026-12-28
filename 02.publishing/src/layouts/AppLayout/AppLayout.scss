@@ -1,0 +1,88 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+// 콘텐츠 폭: PC는 최대 1200 + 좌우 여백 24, 767 이하는 화면 폭 + 좌우 여백 16
+@mixin content-width {
+  width: 100%;
+  max-width: calc(var(--layout-content-width) + var(--layout-grid-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--layout-grid-gutter);
+
+  @media (max-width: bp.$mobile-max) {
+    max-width: none;
+  }
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  &__header {
+    border-bottom: var(--border-width-thin) solid var(--color-border-default);
+  }
+
+  &__bar {
+    @include content-width;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-24);
+    align-items: center;
+    min-height: var(--layout-gnb-height);
+  }
+
+  &__nav {
+    @include type.text-style('body-m-medium');
+
+    display: flex;
+    gap: var(--spacing-16);
+  }
+
+  &__main {
+    @include content-width;
+
+    flex: 1;
+    padding-block: var(--spacing-24) var(--spacing-80);
+
+    @media (max-width: bp.$mobile-max) {
+      padding-bottom: var(--spacing-40);
+    }
+
+    // 조작 요소가 아니라 초점 도착 위치이므로 링을 그리지 않는다
+    &:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+
+  &__footer {
+    border-top: var(--border-width-thin) solid var(--color-border-default);
+  }
+
+  &__copyright {
+    @include content-width;
+    @include type.text-style('caption-regular');
+
+    padding-block: var(--spacing-24);
+    color: var(--color-text-tertiary);
+  }
+}
+
+// 건너뛰기 링크: 평소에는 화면 밖, 초점을 받으면 왼쪽 위에 보인다
+.skip-link {
+  @include type.text-style('body-m-semibold');
+
+  position: absolute;
+  top: var(--spacing-8);
+  left: var(--spacing-8);
+  z-index: 100;
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-inverse);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}
