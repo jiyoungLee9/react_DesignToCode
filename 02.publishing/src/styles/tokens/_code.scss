@@ -1,0 +1,6 @@
+// 코드 전용 변수. Figma 변수가 아니라 효과 스타일을 옮긴 값이다 (디자인명세 4-6, 6절).
+:root {
+  --shadow-card: 0 4px 16px color-mix(in srgb, var(--primitive-gray-900) 6%, transparent);
+  --shadow-floating: 0 8px 24px color-mix(in srgb, var(--primitive-gray-900) 12%, transparent);
+  --focus-ring: 0 0 0 2px var(--color-bg-surface), 0 0 0 5px var(--color-border-focus);
+}

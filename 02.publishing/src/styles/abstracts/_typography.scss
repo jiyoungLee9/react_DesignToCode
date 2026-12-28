@@ -1,0 +1,40 @@
+@use 'sass:list';
+@use 'sass:map';
+
+// Figma 텍스트 스타일 19개 (디자인명세 4-5): 크기·행간 단계, 굵기, 자간
+$text-styles: (
+  'display-l': '5xl' 'bold' -0.01em,
+  'heading-h1': '4xl' 'bold' -0.01em,
+  'heading-h2': '3xl' 'bold' -0.01em,
+  'heading-h3': '2xl' 'bold' -0.01em,
+  'heading-h4': 'xl' 'semibold' -0.01em,
+  'body-l-regular': 'lg' 'regular' 0,
+  'body-l-medium': 'lg' 'medium' 0,
+  'body-l-semibold': 'lg' 'semibold' 0,
+  'body-m-regular': 'md' 'regular' 0,
+  'body-m-medium': 'md' 'medium' 0,
+  'body-m-semibold': 'md' 'semibold' 0,
+  'body-s-regular': 'sm' 'regular' 0,
+  'body-s-medium': 'sm' 'medium' 0,
+  'caption-regular': 'xs' 'regular' 0,
+  'caption-medium': 'xs' 'medium' 0,
+  'amount-xl': '5xl' 'bold' -0.01em,
+  'amount-l': '3xl' 'bold' -0.01em,
+  'amount-m': 'xl' 'bold' -0.01em,
+  'amount-s': 'lg' 'semibold' -0.01em,
+);
+
+@mixin text-style($name) {
+  @if not map.has-key($text-styles, $name) {
+    @error '텍스트 스타일 "#{$name}"이(가) 없습니다.';
+  }
+
+  $style: map.get($text-styles, $name);
+  $step: list.nth($style, 1);
+  $weight: list.nth($style, 2);
+
+  font-size: var(--font-size-#{$step});
+  font-weight: var(--font-weight-#{$weight});
+  line-height: var(--font-line-height-#{$step});
+  letter-spacing: list.nth($style, 3);
+}

@@ -32,7 +32,7 @@
 | 0.2 | MCP 연결 확인 | 작업로그 검증 기록, 환경구성가이드 4절 상태 | 0.1 | 진행 | Playwright·Chrome DevTools·Figma 호출 성공 | 담당자 결과 확인 | — | 2026-12-24 / |
 | 0.3 | 디자인 명세 | `01.doc/디자인명세.md`, Figma 수정(D2 Badge 대비·D3 focus ring·D4 IconButton 설명), Figma 버전 2개 | 0.2 | 진행 | Figma 조사 결과 정리, 결정 D1~D6 반영 | 담당자 결과 확인 (Figma Badge·focus ring 포함) | — | 2026-12-24 / |
 | 0.4 | 프로젝트 정보·WBS | `01.doc/프로젝트정보.md`, `01.doc/WBS.md` | 0.3 | 진행 | 목적·범위·결정 표·작업 순서 정리 | 담당자 검토 (WBS 범위·순서) | — | 2026-12-24 / |
-| 1.1 | CSS 변수·전역 스타일 | `src/styles/` 변수 파일(Figma 변수 1:1, 767 이하 Mobile 값), reset, Pretendard woff2 파일 + `@font-face`(npm 패키지 미사용), 굵기 숫자 변환(디자인명세 6절). 다크 모드 없음 | 0.3 | 미진행 | Figma 변수 164개와 CSS 변수 이름·값 일치, `check` 통과 | — | — | |
+| 1.1 | CSS 변수·전역 스타일 | `src/styles/` 변수 파일(Figma 변수 1:1, 767 이하 Mobile 값), reset, Pretendard woff2 파일 + `@font-face`(npm 패키지 미사용), 굵기 숫자 변환(디자인명세 6절). 다크 모드 없음 | 0.3 | 완료 | Figma 변수 164개와 CSS 변수 이름·값 일치, `check` 통과 | — | — | 2026-12-28 / 2026-12-28 |
 | 1.2 | 공통 layout | GNB·Footer 자리, 건너뛰기 링크, `main`, react-router 3개 경로 | 1.1 | 미진행 | 건너뛰기 링크가 첫 초점, `test:a11y`의 건너뛰기 링크 검사(현재 skip) 활성화·통과 | 담당자 결과 확인 | — | |
 | 1.3 | 리뷰 Agent·`/review` | `standards-reviewer`·`a11y-reviewer`·`responsive-reviewer`, `/review` | 1.1 | 미진행 | 첫 컴포넌트(2.2 Button)에 실행해 리포트 형식대로 결과가 나옴 | 담당자 검토 | — | |
 | 2.1 | foundation | Icon(SVG 35개), Logo, Avatar | 1.1, D-07 | 미진행 | 7절 완료 판단 항목 | 담당자 결과 확인 | — | |
