@@ -1,0 +1,76 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.balance-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16) var(--spacing-48);
+  align-items: center;
+  padding: var(--spacing-32);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-bg-brand-subtle);
+
+  @media (max-width: bp.$mobile-max) {
+    display: grid;
+    gap: var(--spacing-4);
+    align-items: stretch;
+    padding: var(--spacing-20);
+    border-radius: var(--radius-lg);
+  }
+
+  &__total {
+    display: grid;
+    flex: 1;
+    gap: var(--spacing-8);
+
+    @media (max-width: bp.$mobile-max) {
+      gap: var(--spacing-4);
+      margin-bottom: var(--spacing-8);
+    }
+  }
+
+  &__total-label {
+    @include type.text-style('body-l-medium');
+
+    color: var(--color-text-secondary);
+
+    @media (max-width: bp.$mobile-max) {
+      @include type.text-style('body-m-regular');
+    }
+  }
+
+  &__total-amount {
+    @include type.text-style('amount-xl');
+
+    @media (max-width: bp.$mobile-max) {
+      @include type.text-style('amount-l');
+    }
+  }
+
+  &__item {
+    display: grid;
+    gap: var(--spacing-4);
+    text-align: right;
+
+    @media (max-width: bp.$mobile-max) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--spacing-8);
+      justify-content: space-between;
+    }
+  }
+
+  &__label {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__amount {
+    @include type.text-style('amount-m');
+
+    @media (max-width: bp.$mobile-max) {
+      @include type.text-style('body-m-semibold');
+    }
+  }
+}

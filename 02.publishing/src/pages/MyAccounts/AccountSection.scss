@@ -1,0 +1,20 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+
+.account-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-16);
+
+  @media (max-width: bp.$mobile-max) {
+    gap: var(--spacing-4);
+  }
+
+  &__meta {
+    margin-bottom: var(--spacing-16);
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--spacing-4);
+  }
+}

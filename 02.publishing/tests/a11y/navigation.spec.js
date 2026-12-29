@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import missedTargets from './missedTargets.js';
 import AxeBuilder from '@axe-core/playwright';
 
 const mobile = { width: 360, height: 800 };
@@ -9,26 +10,6 @@ const expectNoViolations = async (page) => {
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
 };
-
-// KWCAG 6.1.3. 중심에서 21px 떨어진 곳을 눌러도 같은 요소가 눌리는지 본다
-const missedTargets = (locator) =>
-  locator.evaluate((root) =>
-    [...root.querySelectorAll('a, button')]
-      .filter((el) => el.checkVisibility())
-      .filter((el) => {
-        el.scrollIntoView({ block: 'center' });
-        const { x, y, width, height } = el.getBoundingClientRect();
-        return [-21, 21].some((dx) =>
-          [-21, 21].some(
-            (dy) =>
-              root.ownerDocument
-                .elementFromPoint(x + width / 2 + dx, y + height / 2 + dy)
-                ?.closest('a, button') !== el,
-          ),
-        );
-      })
-      .map((el) => el.outerHTML),
-  );
 
 test('GNB — 현재 화면은 page, 하위 화면은 true', async ({ page }) => {
   const item = (name) =>
@@ -252,12 +233,20 @@ test('창을 열어도 화면이 옆으로 밀리지 않음 — 스크롤바가 
   playwright,
   baseURL,
 }) => {
+  // 브라우저를 하나 더 켜므로 컴퓨터가 바쁘면 기본 제한 시간(30초)을 넘길 수 있다
+  test.slow();
   // headless는 스크롤바를 숨기므로 보이게 켠 브라우저로 잰다
   const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
-  for (const height of [900, 300]) {
+  for (const [height, scrolls] of [
+    [900, false],
+    [300, true],
+  ]) {
     const page = await browser.newPage({ viewport: { width: 1280, height }, baseURL });
-    await page.goto('/accounts');
+    await page.goto('/transfer');
     const logo = page.locator('.gnb__home');
+    await expect(logo).toBeVisible();
+    const root = page.locator('html');
+    expect(await root.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(scrolls);
     const before = (await logo.boundingBox()).x;
     await page.getByRole('button', { name: '검색' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();

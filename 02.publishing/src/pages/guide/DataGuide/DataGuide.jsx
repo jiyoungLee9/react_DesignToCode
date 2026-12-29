@@ -8,6 +8,7 @@ import Table from '../../../components/Table/Table.jsx';
 import TableMeta from '../../../components/TableMeta/TableMeta.jsx';
 import TransactionRow from '../../../components/TransactionRow/TransactionRow.jsx';
 import { formatNumber } from '../../../utils/format.js';
+import sortRows from '../../../utils/sortRows.js';
 import ComponentDoc from '../ComponentDoc/ComponentDoc.jsx';
 import GuidePage from '../GuidePage/GuidePage.jsx';
 import './DataGuide.scss';
@@ -155,19 +156,11 @@ const products = [
   },
 ];
 
-const compare = (a, b) => (typeof a === 'number' ? a - b : a.localeCompare(b, 'ko'));
-
 // 컴포넌트 예제: Table·TableMeta·Pagination·KeyValue·AccountRow·TransactionRow·ProductCard
 export default function DataGuide() {
   const [sort, setSort] = useState(null);
   const [page, setPage] = useState(1);
   const [favorites, setFavorites] = useState([]);
-
-  const sortedAccounts = sort
-    ? accounts.toSorted(
-        (a, b) => compare(a[sort.key], b[sort.key]) * (sort.direction === 'ascending' ? 1 : -1),
-      )
-    : accounts;
 
   const toggleFavorite = (id, next) =>
     setFavorites(next ? [...favorites, id] : favorites.filter((item) => item !== id));
@@ -184,7 +177,7 @@ export default function DataGuide() {
 ];
 
 <Table caption="입출금 계좌" summary="계좌명과 잔액을 보여 줍니다."
-  columns={columns} rows={rows} sort={sort} onSort={setSort} />`}
+  columns={columns} rows={sortRows(rows, sort)} sort={sort} onSort={setSort} />`}
         props={[
           ['caption', '글자', '필수', '표 제목. 화면에는 보이지 않고 스크린리더가 읽습니다.'],
           ['summary', '글자', '필수', '표의 구조나 읽는 방법. caption과 다른 문구로 씁니다.'],
@@ -200,7 +193,7 @@ export default function DataGuide() {
             'onSort',
             '함수',
             '없음',
-            '머리글을 누르면 다음 { key, direction }을 받습니다. sortable 열이 있으면 필수입니다. rows 순서는 부모가 바꿉니다.',
+            '머리글을 누르면 다음 { key, direction }을 받습니다. sortable 열이 있으면 필수입니다. rows 순서는 부모가 바꿉니다(utils/sortRows.js).',
           ],
           [
             'columns: key, label',
@@ -248,7 +241,7 @@ export default function DataGuide() {
           caption="입출금 계좌"
           summary="계좌마다 계좌번호, 신규일, 최근거래일, 잔액과 업무 버튼을 보여 줍니다. 머리글의 버튼으로 정렬합니다."
           columns={accountColumns}
-          rows={sortedAccounts}
+          rows={sortRows(accounts, sort)}
           sort={sort}
           onSort={setSort}
         />

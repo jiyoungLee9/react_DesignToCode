@@ -49,9 +49,9 @@ export default function SectionHeader({
         </Button>
       )}
       {onToggle && (
-        <div className="pc-only">
+        <div className="section-header__toggle pc-only">
           <IconButton
-            icon={expanded ? 'chevron-up' : 'chevron-down'}
+            icon={expanded ? 'minus' : 'plus'}
             label={`${title} 내용`}
             variant="outline"
             size="s"

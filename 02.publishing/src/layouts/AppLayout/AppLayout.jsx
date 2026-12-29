@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router';
 import Dialog from '../../components/Dialog/Dialog.jsx';
 import Footer from '../../components/Footer/Footer.jsx';
 import GNB from '../../components/GNB/GNB.jsx';
+import { footer, timeLeft } from '../../mock/bank.js';
 import { footerLinks, menu } from './menu.js';
 import './AppLayout.scss';
 
@@ -30,7 +31,7 @@ export default function AppLayout() {
       <GNB
         items={items}
         homeTo="/accounts"
-        timeLeft="10:00"
+        timeLeft={timeLeft}
         onSearch={() => showUnavailable('검색')}
         onExtend={() => showUnavailable('시간 연장')}
         onLogout={() => showUnavailable('로그아웃')}
@@ -38,13 +39,7 @@ export default function AppLayout() {
       <main id="main" className="app-layout__main" tabIndex={-1}>
         <Outlet context={{ showUnavailable }} />
       </main>
-      <Footer
-        links={footerLinks}
-        contact="고객센터 0000-0000 (가상)"
-        hours="평일 09:00~18:00 (은행 휴무일 제외)"
-        copyright="© DEMO BANK. 이 화면은 가상 데이터로 만든 시안입니다."
-        onTop={goTop}
-      />
+      <Footer links={footerLinks} {...footer} onTop={goTop} />
       <Dialog
         open={unavailable.open}
         type="alert"
