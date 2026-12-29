@@ -57,6 +57,10 @@
     }
   }
 
+  &[aria-pressed='true'] {
+    color: var(--color-icon-brand);
+  }
+
   &:disabled {
     color: var(--color-icon-disabled);
   }

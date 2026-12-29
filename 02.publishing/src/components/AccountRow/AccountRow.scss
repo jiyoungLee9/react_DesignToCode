@@ -1,0 +1,62 @@
+@use '../../styles/abstracts/typography' as type;
+
+.account-row {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-16);
+  align-items: center;
+  padding-block: var(--spacing-12);
+  border-bottom: var(--border-width-thin) solid var(--color-border-default);
+
+  &__info {
+    display: grid;
+    flex: 1;
+
+    // 띄어쓰기 없는 긴 이름도 칸 안에서 줄바꿈되게 한다
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-4);
+    min-width: 0;
+  }
+
+  &__name {
+    @include type.text-style('body-l-semibold');
+  }
+
+  // 클릭 영역과 focus ring을 줄 전체로 넓힌다
+  &__link {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xs);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: none;
+
+      &::after {
+        z-index: 1;
+        outline: 3px solid transparent;
+        box-shadow: var(--focus-ring);
+      }
+    }
+  }
+
+  &__number {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-tertiary);
+  }
+
+  &__amount {
+    @include type.text-style('amount-m');
+  }
+
+  // 넓힌 링크 위에 놓아 따로 눌리게 한다
+  &__action {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,133 @@
+@use '../../../styles/abstracts/breakpoints' as bp;
+@use '../../../styles/abstracts/typography' as type;
+
+.tokens-guide {
+  &__intro,
+  &__section,
+  &__group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-16);
+  }
+
+  &__section {
+    gap: var(--spacing-24);
+    padding-top: var(--spacing-24);
+    border-top: var(--border-width-thin) solid var(--color-border-strong);
+  }
+
+  &__title {
+    @include type.text-style('heading-h2');
+  }
+
+  &__heading {
+    @include type.text-style('heading-h4');
+  }
+
+  &__code {
+    margin: 0;
+    padding: var(--spacing-16);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-subtle);
+    font-family: Consolas, Menlo, var(--font-family-base), monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__name {
+    @include type.text-style('body-s-medium');
+
+    overflow-wrap: anywhere;
+  }
+
+  &__value {
+    color: var(--color-text-tertiary);
+    overflow-wrap: anywhere;
+  }
+
+  &__hint {
+    display: none;
+    color: var(--color-text-secondary);
+
+    @media (max-width: bp.$mobile-max) {
+      display: block;
+    }
+  }
+
+  &__colors {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--spacing-24) var(--spacing-16);
+
+    @media (max-width: bp.$mobile-max) {
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+  }
+
+  &__color,
+  &__shadow {
+    display: grid;
+    gap: var(--spacing-4);
+    align-content: start;
+  }
+
+  // 견본은 고대비 모드에서도 원래 색을 보여야 한다
+  &__swatch {
+    height: 56px;
+    margin-bottom: var(--spacing-4);
+    border: var(--border-width-thin) solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    forced-color-adjust: none;
+  }
+
+  &__texts {
+    display: grid;
+    gap: var(--spacing-20);
+  }
+
+  &__text {
+    display: grid;
+    gap: var(--spacing-4);
+  }
+
+  // _typography.scss의 텍스트 스타일마다 하나씩 만든다
+  @each $name, $style in type.$text-styles {
+    &__sample--#{$name} {
+      @include type.text-style($name);
+    }
+  }
+
+  &__shape {
+    display: block;
+    width: 64px;
+    height: 32px;
+    border: var(--border-width-thin) solid var(--color-border-brand);
+    background-color: var(--color-bg-brand-subtle);
+    forced-color-adjust: none;
+
+    // 간격은 길이만 보이게 한다
+    &--bar {
+      border: 0;
+      background-color: var(--color-bg-brand);
+    }
+
+    // 가장 큰 모서리(24)도 full과 구분되는 크기
+    &--corner {
+      height: 64px;
+    }
+  }
+
+  &__shadows {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: var(--spacing-32) var(--spacing-24);
+  }
+
+  &__panel {
+    height: 80px;
+    margin-bottom: var(--spacing-16);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-surface);
+    forced-color-adjust: none;
+  }
+}

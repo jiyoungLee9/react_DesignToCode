@@ -11,9 +11,15 @@ const pages = [
   { path: '/transactions', name: '거래내역' },
   { path: '/products', name: '상품 찾기' },
   { path: '/guide', name: '컴포넌트 가이드' },
+  { path: '/guide/tokens', name: '디자인 값' },
   { path: '/guide/foundation', name: '기초 컴포넌트 예제' },
   { path: '/guide/action', name: '동작 컴포넌트 예제' },
   { path: '/guide/form', name: '입력 컴포넌트 예제' },
+  { path: '/guide/feedback', name: '알림·상태 컴포넌트 예제' },
+  { path: '/guide/data', name: '데이터 컴포넌트 예제' },
+  { path: '/guide/layout', name: '화면 공통 컴포넌트 예제' },
+  // 준비 중 화면. /support·/privacy·/terms·/accessibility도 같은 컴포넌트라 하나만 본다
+  { path: '/transfer', name: '이체' },
   { path: '/none', name: '없는 페이지' },
 ];
 
@@ -59,8 +65,8 @@ test('첫 주소는 내 계좌로 가고, 첫 Tab은 건너뛰기 링크', async
 
 test('화면을 이동하면 제목이 바뀌고 본문에 초점, 뒤로 가기도 같음', async ({ page }) => {
   await page.goto('/accounts');
-  await page.getByRole('link', { name: '거래내역' }).click();
-  await expect(page).toHaveTitle('거래내역 - 데모은행');
+  await page.getByRole('link', { name: '상품' }).click();
+  await expect(page).toHaveTitle('상품 찾기 - 데모은행');
   await expect(page.locator('#main')).toBeFocused();
 
   await page.goBack();

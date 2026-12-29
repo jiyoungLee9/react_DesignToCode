@@ -13,6 +13,7 @@ const periods = ['1주일', '1개월', '3개월'];
 
 // 컴포넌트 예제: Button·IconButton·Chip
 export default function ActionGuide() {
+  const [favorite, setFavorite] = useState(false);
   const [loading, setLoading] = useState(false);
   const [count, setCount] = useState(0);
   const [period, setPeriod] = useState('1개월');
@@ -113,11 +114,18 @@ export default function ActionGuide() {
           ['icon', '아이콘 이름', '필수', '보이는 아이콘'],
           ['label', '글자', '필수', '스크린리더가 읽는 버튼 이름. 없으면 오류가 납니다.'],
           ['variant', 'ghost · outline · tonal', 'ghost', '모양'],
+          [
+            'pressed',
+            'true · false',
+            '없음',
+            '켜고 끄는 버튼일 때만 줍니다. 켜지면 아이콘을 채웁니다. heart·star처럼 채울 수 있는 아이콘에 씁니다.',
+          ],
           ['size', 'm · s', 'm', '40 · 32px. 767px 이하에서는 모두 44px입니다.'],
           ['그 밖', 'button 속성', '없음', 'disabled, onClick, aria-* 등을 그대로 전달합니다.'],
         ]}
         notes={[
           'label은 "아이콘"이 아니라 하는 일을 적습니다. 예: 검색, 이전 달',
+          'pressed를 쓰면 켜짐 여부를 스크린리더가 알립니다. 상태에 따라 label을 바꾸지 않고, aria-pressed는 직접 주지 않습니다.',
           '클릭 영역이 44×44px이라 s 크기는 서로 12px 이상 띄웁니다.',
         ]}
       >
@@ -137,6 +145,15 @@ export default function ActionGuide() {
             )}
           </Example>
         ))}
+        <Example title="눌러 보기 (pressed)">
+          <IconButton
+            icon="heart"
+            label="관심 상품"
+            variant="outline"
+            pressed={favorite}
+            onClick={() => setFavorite(!favorite)}
+          />
+        </Example>
       </ComponentDoc>
 
       <ComponentDoc

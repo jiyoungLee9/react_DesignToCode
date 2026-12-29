@@ -1,0 +1,61 @@
+@use '../../styles/abstracts/typography' as type;
+
+.notice {
+  display: flex;
+  gap: var(--spacing-12);
+  align-items: flex-start;
+  padding: var(--spacing-16) var(--spacing-20);
+  border-radius: var(--radius-md);
+
+  &--info {
+    background-color: var(--color-bg-info-subtle);
+    color: var(--color-icon-info);
+  }
+
+  &--neutral {
+    background-color: var(--color-bg-subtle);
+    color: var(--color-icon-secondary);
+  }
+
+  &--success {
+    background-color: var(--color-bg-success-subtle);
+    color: var(--color-icon-success);
+  }
+
+  &--warning {
+    background-color: var(--color-bg-warning-subtle);
+    color: var(--color-icon-warning);
+  }
+
+  &--error {
+    background-color: var(--color-bg-danger-subtle);
+    color: var(--color-icon-danger);
+  }
+
+  &__content {
+    @include type.text-style('body-s-regular');
+
+    display: grid;
+    flex: 1;
+    gap: var(--spacing-4);
+    min-width: 0;
+    color: var(--color-text-secondary);
+  }
+
+  &__title {
+    @include type.text-style('body-m-semibold');
+
+    color: var(--color-text-primary);
+  }
+
+  // 가운뎃점은 장식이라 스크린리더가 읽지 않게 대체 글자를 비운다
+  &__item {
+    display: flex;
+    gap: var(--spacing-4);
+
+    &::before {
+      content: '·';
+      content: '·' / '';
+    }
+  }
+}

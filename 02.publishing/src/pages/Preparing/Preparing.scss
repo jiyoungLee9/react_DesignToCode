@@ -1,0 +1,8 @@
+.preparing {
+  display: grid;
+  gap: var(--spacing-20);
+
+  &__link {
+    justify-self: start;
+  }
+}

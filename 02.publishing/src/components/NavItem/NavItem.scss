@@ -1,0 +1,32 @@
+@use '../../styles/abstracts/typography' as type;
+
+.nav-item {
+  @include type.text-style('body-l-semibold');
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: var(--layout-gnb-height);
+
+  // Figma 값은 16. 1280보다 좁은 PC에서는 메뉴가 본문 폭에 들어가게 줄인다
+  padding-inline: clamp(var(--spacing-8), 1.25vw, var(--spacing-16));
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  &[aria-current] {
+    color: var(--color-text-brand);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      border-bottom: var(--border-width-thick) solid var(--color-border-brand);
+    }
+  }
+}

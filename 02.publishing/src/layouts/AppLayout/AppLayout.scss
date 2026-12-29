@@ -1,41 +1,10 @@
 @use '../../styles/abstracts/breakpoints' as bp;
 @use '../../styles/abstracts/layout';
-@use '../../styles/abstracts/typography' as type;
 
 .app-layout {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-
-  &__header {
-    border-bottom: var(--border-width-thin) solid var(--color-border-default);
-  }
-
-  &__bar {
-    @include layout.content-width;
-
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--spacing-24);
-    align-items: center;
-    min-height: var(--layout-gnb-height);
-  }
-
-  &__nav {
-    @include type.text-style('body-m-medium');
-
-    display: flex;
-    gap: var(--spacing-16);
-  }
-
-  // 클릭 영역 44×44 이상
-  &__link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-  }
 
   &__main {
     @include layout.content-width;
@@ -52,17 +21,5 @@
       outline: none;
       box-shadow: none;
     }
-  }
-
-  &__footer {
-    border-top: var(--border-width-thin) solid var(--color-border-default);
-  }
-
-  &__copyright {
-    @include layout.content-width;
-    @include type.text-style('caption-regular');
-
-    padding-block: var(--spacing-24);
-    color: var(--color-text-tertiary);
   }
 }

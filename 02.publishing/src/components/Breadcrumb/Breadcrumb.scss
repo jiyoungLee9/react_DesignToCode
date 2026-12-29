@@ -1,0 +1,52 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/target';
+@use '../../styles/abstracts/typography' as type;
+
+.breadcrumb {
+  @include type.text-style('body-s-regular');
+
+  @media (max-width: bp.$mobile-max) {
+    display: none;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-6);
+  }
+
+  &__item {
+    display: flex;
+    gap: var(--spacing-6);
+    align-items: center;
+  }
+
+  &__separator {
+    color: var(--color-icon-disabled);
+  }
+
+  &__text {
+    color: var(--color-text-tertiary);
+  }
+
+  &__link {
+    @include target.hit-area;
+
+    color: var(--color-text-tertiary);
+
+    &--home {
+      color: var(--color-icon-secondary);
+    }
+
+    &:hover {
+      color: var(--color-text-primary);
+      text-decoration: underline;
+    }
+  }
+
+  &__current {
+    @include type.text-style('body-s-medium');
+
+    color: var(--color-text-primary);
+  }
+}

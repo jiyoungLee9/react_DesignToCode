@@ -1,0 +1,50 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.key-value {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  &--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @media (max-width: bp.$mobile-max) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__pair {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    border-bottom: var(--border-width-thin) solid var(--color-border-default);
+
+    // 2열에서 마지막 하나가 남으면 한 줄을 모두 쓴다
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: bp.$mobile-max) {
+      grid-template-columns: 120px minmax(0, 1fr);
+    }
+  }
+
+  &__label,
+  &__value {
+    padding: var(--spacing-12) var(--spacing-20);
+
+    @media (max-width: bp.$mobile-max) {
+      padding-inline: var(--spacing-12);
+    }
+  }
+
+  &__label {
+    @include type.text-style('body-m-medium');
+
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-secondary);
+  }
+
+  &__value {
+    @include type.text-style('body-m-regular');
+  }
+}

@@ -1,0 +1,53 @@
+@use '../../styles/abstracts/typography' as type;
+
+.mobile-menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+
+  // 높이가 낮은 화면에서 스크롤해도 닫기 버튼이 보이게 한다
+  &__header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    gap: var(--spacing-8);
+    align-items: center;
+    min-height: calc(var(--layout-gnb-height) + var(--border-width-thin));
+    padding: 0 var(--spacing-6) 0 var(--layout-grid-gutter);
+    border-bottom: var(--border-width-thin) solid var(--color-border-default);
+    background-color: var(--color-bg-surface);
+  }
+
+  &__title {
+    @include type.text-style('heading-h4');
+
+    flex: 1;
+  }
+
+  &__body {
+    display: grid;
+    gap: var(--spacing-24);
+    padding: var(--spacing-20) var(--layout-grid-gutter) var(--spacing-32);
+  }
+
+  &__session {
+    display: flex;
+    gap: var(--spacing-8);
+    align-items: center;
+    padding: var(--spacing-12) var(--spacing-12) var(--spacing-12) var(--spacing-16);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-brand-subtle);
+  }
+
+  &__timer {
+    @include type.text-style('body-m-semibold');
+
+    flex: 1;
+  }
+}

@@ -1,0 +1,37 @@
+@use '../../../styles/abstracts/breakpoints' as bp;
+@use '../../../styles/abstracts/typography' as type;
+
+.data-guide {
+  &__hint {
+    display: none;
+    color: var(--color-text-secondary);
+
+    @media (max-width: bp.$mobile-max) {
+      display: block;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--spacing-4);
+    max-width: 400px;
+  }
+
+  &__days {
+    display: grid;
+    gap: var(--spacing-16);
+  }
+
+  &__date {
+    @include type.text-style('body-m-medium');
+
+    color: var(--color-text-secondary);
+  }
+
+  // 상품 찾기 화면의 열 수는 D-02에서 정한다. 여기서는 폭에 맞춰 놓는다
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--layout-grid-gutter);
+  }
+}

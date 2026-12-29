@@ -20,6 +20,13 @@ export default function FoundationGuide() {
         props={[
           ['name', '아이콘 이름', '필수', '없는 이름이면 오류가 납니다.'],
           ['size', 's · m · l · xl', 'l', '16 · 20 · 24 · 32px. 선 굵기는 크기에 비례합니다.'],
+          ['spin', 'true · false', 'false', '불러오는 중 표시(loader)를 돌립니다.'],
+          [
+            'filled',
+            'true · false',
+            'false',
+            '안쪽을 채웁니다. heart·star처럼 닫힌 모양에만 씁니다.',
+          ],
         ]}
         notes={[
           '항상 장식입니다. 스크린리더가 읽지 않으므로 아이콘만 있는 버튼은 IconButton을 씁니다.',
@@ -42,6 +49,10 @@ export default function FoundationGuide() {
             </li>
           ))}
         </ul>
+        <Example title="filled">
+          <Icon name="heart" filled />
+          <Icon name="star" filled />
+        </Example>
       </ComponentDoc>
 
       <ComponentDoc

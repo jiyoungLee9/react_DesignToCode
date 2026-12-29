@@ -1,0 +1,50 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.section-header {
+  display: flex;
+  gap: var(--spacing-8);
+  align-items: center;
+  padding-block: var(--spacing-8);
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-6);
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  // 767 이하에서는 size와 관계없이 작은 제목을 쓴다 (Figma 모바일 화면)
+  &__title {
+    @include type.text-style('heading-h3');
+
+    min-width: 0;
+
+    @media (max-width: bp.$mobile-max) {
+      @include type.text-style('heading-h4');
+    }
+  }
+
+  &--m &__title {
+    @include type.text-style('heading-h4');
+  }
+
+  // 띄어쓰기 한 칸에 더해 Figma 간격(6)에 맞춘다
+  &__count {
+    margin-left: var(--spacing-2);
+    color: var(--color-text-brand);
+  }
+
+  // 버튼이 글줄로 놓여 1px 높아지지 않게 한다
+  &__toggle {
+    height: var(--size-control-s);
+  }
+
+  &__subtitle {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-tertiary);
+  }
+}

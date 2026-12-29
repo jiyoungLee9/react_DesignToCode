@@ -89,3 +89,50 @@ for (const width of [360, 1280]) {
     expect(missed).toEqual([]);
   });
 }
+
+test('Button — 고대비 모드에서 경계가 보이고 초점 표시는 더 굵음', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  const missing = await page.locator('main .button').evaluateAll((buttons) =>
+    buttons
+      .filter((el) => {
+        const style = el.ownerDocument.defaultView.getComputedStyle(el);
+        return !['outline', 'border-top'].some(
+          (line) =>
+            style.getPropertyValue(`${line}-style`) === 'solid' &&
+            parseFloat(style.getPropertyValue(`${line}-width`)) >= 1 &&
+            style.getPropertyValue(`${line}-color`) !== 'rgba(0, 0, 0, 0)',
+        );
+      })
+      .map((el) => el.outerHTML),
+  );
+  expect(missing).toEqual([]);
+
+  const button = page.getByRole('button', { name: /^조회/ });
+  await button.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  await expect(button).toHaveCSS('outline-width', '3px');
+});
+
+test('Chip — 고대비 모드에서 선택한 칩이 구분되고 초점 표시가 보임', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  const group = page.getByRole('group', { name: '조회 기간 (크기 m)' });
+  const selected = group.getByRole('button', { name: '1개월' });
+  const other = group.getByRole('button', { name: '1주일' });
+  const background = (chip) =>
+    chip.evaluate((el) => el.ownerDocument.defaultView.getComputedStyle(el).backgroundColor);
+  const plain = await background(other);
+  expect(await background(selected)).not.toBe(plain);
+  // 자동 조정이 켜져 있으면 브라우저가 글자 뒤에 까는 바탕에 글자가 가려진다
+  await expect(selected).toHaveCSS('forced-color-adjust', 'none');
+  // 마우스를 올려도 강조색을 유지한다
+  await selected.hover();
+  expect(await background(selected)).not.toBe(plain);
+
+  await other.focus();
+  await page.keyboard.press('Tab');
+  await expect(selected).toBeFocused();
+  await expect(selected).toHaveCSS('outline-width', '3px');
+  await expect(selected).not.toHaveCSS('outline-color', 'rgba(0, 0, 0, 0)');
+});

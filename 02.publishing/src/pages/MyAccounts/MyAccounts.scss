@@ -1,0 +1,41 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.my-accounts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-48);
+
+  @media (max-width: bp.$mobile-max) {
+    gap: var(--spacing-24);
+  }
+
+  &__empty {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4) var(--spacing-16);
+    align-items: center;
+    padding: var(--spacing-20) var(--spacing-24);
+    border: var(--border-width-thin) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+
+    @media (max-width: bp.$mobile-max) {
+      display: grid;
+      padding: var(--spacing-16);
+    }
+  }
+
+  &__empty-title {
+    @include type.text-style('body-l-semibold');
+
+    @media (max-width: bp.$mobile-max) {
+      @include type.text-style('body-m-semibold');
+    }
+  }
+
+  &__empty-message {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-secondary);
+  }
+}

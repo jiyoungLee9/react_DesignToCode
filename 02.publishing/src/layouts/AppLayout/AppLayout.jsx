@@ -1,36 +1,53 @@
-import { Link, NavLink, Outlet } from 'react-router';
+import { useState } from 'react';
+import { Outlet, useLocation } from 'react-router';
+import Dialog from '../../components/Dialog/Dialog.jsx';
+import Footer from '../../components/Footer/Footer.jsx';
+import GNB from '../../components/GNB/GNB.jsx';
+import { footer, timeLeft } from '../../mock/bank.js';
+import { footerLinks, menu } from './menu.js';
 import './AppLayout.scss';
 
-// 업무 화면의 공통 골격. header·footer 안쪽은 임시이며 GNB·Footer 컴포넌트로 바꾼다 (WBS 2.6).
+// 업무 화면의 공통 골격. 시안에 없는 기능은 안내 창을 띄운다.
+// 화면에서는 useOutletContext()의 showUnavailable('파일저장')으로 같은 창을 띄운다.
 export default function AppLayout() {
+  const { pathname } = useLocation();
+  const [unavailable, setUnavailable] = useState({ open: false, name: '' });
+  const showUnavailable = (name) => setUnavailable({ open: true, name });
+
+  const items = menu.map(({ label, to, children }) => ({
+    label,
+    to,
+    current: pathname === to ? 'page' : children?.includes(pathname),
+  }));
+
+  // 버튼이 화면 아래에 남으므로 초점도 본문 처음으로 옮긴다
+  const goTop = () => {
+    document.getElementById('main').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  };
+
   return (
     <div className="app-layout">
-      <header className="app-layout__header">
-        <div className="app-layout__bar">
-          <Link to="/accounts" className="app-layout__link" aria-label="데모은행 홈">
-            데모은행
-          </Link>
-          <nav className="app-layout__nav" aria-label="주 메뉴">
-            <NavLink to="/accounts" className="app-layout__link">
-              내 계좌
-            </NavLink>
-            <NavLink to="/transactions" className="app-layout__link">
-              거래내역
-            </NavLink>
-            <NavLink to="/products" className="app-layout__link">
-              상품 찾기
-            </NavLink>
-          </nav>
-        </div>
-      </header>
+      <GNB
+        items={items}
+        homeTo="/accounts"
+        timeLeft={timeLeft}
+        onSearch={() => showUnavailable('검색')}
+        onExtend={() => showUnavailable('시간 연장')}
+        onLogout={() => showUnavailable('로그아웃')}
+      />
       <main id="main" className="app-layout__main" tabIndex={-1}>
-        <Outlet />
+        <Outlet context={{ showUnavailable }} />
       </main>
-      <footer className="app-layout__footer">
-        <p className="app-layout__copyright">
-          © DEMO BANK. 이 화면은 가상 데이터로 만든 시안입니다.
-        </p>
-      </footer>
+      <Footer links={footerLinks} {...footer} onTop={goTop} />
+      <Dialog
+        open={unavailable.open}
+        type="alert"
+        title="시안에서는 제공하지 않습니다"
+        onClose={() => setUnavailable({ ...unavailable, open: false })}
+      >
+        {unavailable.name} 기능은 버튼 모양만 만들었습니다.
+      </Dialog>
     </div>
   );
 }
