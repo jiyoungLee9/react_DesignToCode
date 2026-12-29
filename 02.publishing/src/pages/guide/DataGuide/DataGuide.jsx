@@ -243,7 +243,7 @@ export default function DataGuide() {
             파일저장
           </Button>
         </TableMeta>
-        <p className="data-guide__hint">표를 옆으로 밀면 나머지 내용을 볼 수 있습니다.</p>
+        <p className="data-guide__hint">표가 화면보다 넓으면 옆으로 밀어서 볼 수 있습니다.</p>
         <Table
           caption="입출금 계좌"
           summary="계좌마다 계좌번호, 신규일, 최근거래일, 잔액과 업무 버튼을 보여 줍니다. 머리글의 버튼으로 정렬합니다."

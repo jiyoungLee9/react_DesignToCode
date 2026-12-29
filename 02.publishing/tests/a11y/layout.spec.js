@@ -11,6 +11,7 @@ const pages = [
   { path: '/transactions', name: '거래내역' },
   { path: '/products', name: '상품 찾기' },
   { path: '/guide', name: '컴포넌트 가이드' },
+  { path: '/guide/tokens', name: '디자인 값' },
   { path: '/guide/foundation', name: '기초 컴포넌트 예제' },
   { path: '/guide/action', name: '동작 컴포넌트 예제' },
   { path: '/guide/form', name: '입력 컴포넌트 예제' },

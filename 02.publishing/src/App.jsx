@@ -14,6 +14,7 @@ import FormGuide from './pages/guide/FormGuide/FormGuide.jsx';
 import FoundationGuide from './pages/guide/FoundationGuide/FoundationGuide.jsx';
 import GuideHome from './pages/guide/GuideHome/GuideHome.jsx';
 import LayoutGuide from './pages/guide/LayoutGuide/LayoutGuide.jsx';
+import TokensGuide from './pages/guide/TokensGuide/TokensGuide.jsx';
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
         </Route>
         <Route path="/guide" element={<GuideLayout />}>
           <Route index element={<GuideHome />} />
+          <Route path="tokens" element={<TokensGuide />} />
           <Route path="foundation" element={<FoundationGuide />} />
           <Route path="action" element={<ActionGuide />} />
           <Route path="form" element={<FormGuide />} />
