@@ -26,6 +26,7 @@ export default function MyAccounts() {
     <div className="my-accounts">
       <PageHeader title="내 계좌" />
       <BalanceSummary
+        asOf={asOf}
         items={[
           { label: '입출금', amount: sumOf(deposits) },
           { label: '예금·적금', amount: sumOf(savings) },

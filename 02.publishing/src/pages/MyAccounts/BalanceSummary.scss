@@ -47,6 +47,12 @@
     }
   }
 
+  &__timestamp {
+    @include type.text-style('body-s-regular');
+
+    color: var(--color-text-secondary);
+  }
+
   &__item {
     display: grid;
     gap: var(--spacing-4);

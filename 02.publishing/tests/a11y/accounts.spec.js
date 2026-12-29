@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { deposits, savings } from '../../src/mock/accounts.js';
+import { asOf, deposits, savings } from '../../src/mock/accounts.js';
 import missedTargets from './missedTargets.js';
 
 const sum = (accounts) => accounts.reduce((total, { balance }) => total + balance, 0);
@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('총 잔액과 소계가 계좌 금액의 합과 같음', async ({ page }) => {
-  const values = page.locator('.balance-summary dd');
+  const values = page.locator('.balance-summary dd:visible');
   await expect(values).toHaveText([
     won(sum(deposits) + sum(savings)),
     won(sum(deposits)),
@@ -120,12 +120,27 @@ for (const width of [360, 768]) {
     await page.reload();
     await expect(section(page, '입출금')).toContainText('보유한 입출금 계좌가 없습니다.');
     await expect(section(page, '예금·적금')).toContainText('보유한 예금·적금 계좌가 없습니다.');
-    await expect(page.locator('.balance-summary dd')).toHaveText(['0원', '0원', '0원']);
+    await expect(page.locator('.balance-summary dd', { hasText: /원$/ })).toHaveText([
+      '0원',
+      '0원',
+      '0원',
+    ]);
     await expect(page.getByRole('table')).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
   });
 }
+
+test('기준일시가 폭에 따라 한 곳에서만 보임', async ({ page }) => {
+  const summary = page.locator('.balance-summary').getByText(`기준일시 ${asOf}`);
+  const meta = section(page, '입출금').getByText(`기준일시 ${asOf}`);
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(summary).toBeHidden();
+  await expect(meta).toBeVisible();
+  await page.setViewportSize({ width: 767, height: 900 });
+  await expect(summary).toBeVisible();
+  await expect(meta).toBeHidden();
+});
 
 test('입출금 구역의 접근성 트리', async ({ page }) => {
   await expect(section(page, '입출금')).toMatchAriaSnapshot(`
