@@ -18,7 +18,7 @@
 | 용도 | 위치 |
 | --- | --- |
 | 작업규칙 (절차·승인 범위·결정 기록 양식·GitHub·Figma 변경 반영) | `01.doc/PJT작업규칙.md` |
-| 프로젝트 정보 (목적·범위·기술·디자인·반응형·접근성 기준·결정 표) | `01.doc/프로젝트정보.md` (초안, 미정 D-01·D-02·D-03·D-05) |
+| 프로젝트 정보 (목적·범위·기술·디자인·반응형·접근성 기준·결정 표) | `01.doc/프로젝트정보.md` (초안, 미정 항목 없음) |
 | WBS (현재) | `01.doc/WBS.md` (v0.1 초안, 담당자 검토 대기) |
 | 작업로그 | `01.doc/작업로그/YYYY-MM-DD.md` |
 | 디자인 명세 (Figma 파일·page·변수·컴포넌트·공통값, `figma-design-rules`의 프로젝트 값) | `01.doc/디자인명세.md` (초안, 결정 모두 반영, 담당자 검토 대기) |
@@ -32,12 +32,12 @@
 ## 기술 기준 (요약 — 상세는 프로젝트 정보, 코드규칙)
 
 - React + Vite, JavaScript(JSX). TypeScript 미사용
-- 컴포넌트별 SCSS + BEM. SCSS는 JSX에서 import하고 Vite + Sass가 처리한다. UI 라이브러리는 react-datepicker만 후보 (표·모달·알림은 직접 작성)
+- 컴포넌트별 SCSS + BEM. SCSS는 JSX에서 import하고 Vite + Sass가 처리한다. UI 라이브러리는 쓰지 않는다 (표·모달·알림은 직접 작성, 날짜는 브라우저 기본 입력)
 - 폰트 Pretendard. 실제 회사 명칭·로고 사용 금지, mock 데이터는 가상 값
 - 반응형: **PC 기준(데스크톱 퍼스트)**. 전환 기준 768 하나(768 이상 PC, 767 이하 모바일), `max-width` 미디어쿼리. Figma Dimension 변수의 Mobile 모드 값은 767 이하에서 같은 이름의 CSS 변수 값만 바꾼다
 - 점검 폭: 360 · 767 · 768 · 1024 · 1280 · 1920 · 1920 초과 (1280은 점검 폭이며 전환 기준이 아님)
 - 접근성: **KWCAG 2.2** (33개 검사항목, 검사기준)
-- 지원 브라우저: 미정. 결정 전 자동 검증은 Chromium 기준임을 보고에 표시
+- 지원 브라우저: Chrome·Edge 최신은 직접 확인, Firefox·WebKit은 자동 검사만 (D-01). WBS 4.3 전까지 검증은 Chromium 기준임을 보고에 표시
 - 실행 (`02.publishing/`에서): `npm ci` 설치, `npm run dev` → http://localhost:5173/, `npm run build`(먼저 `clean`), `npm run preview`. 검사: `npm run check`(ESLint·Stylelint·html-validate·Prettier), `npm run test:a11y`(Playwright + axe, 점검 폭 7개, Chromium). 리뷰 증거: `npm run review:collect -- <주소>`. Node 24.15.0 이상. 상세·문제 해결은 환경구성가이드
 - 패키지: npm, 정확한 버전 고정(`.npmrc`), react-router, `sass` 1.x(2.x는 Vite 지원 범위 밖). 경로에 한글이 있을 수 있어 Vite `emptyOutDir`는 끄고 `clean` 스크립트를 쓴다. 줄바꿈은 `.gitattributes`로 LF 고정
 
