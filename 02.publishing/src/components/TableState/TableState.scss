@@ -1,0 +1,30 @@
+@use '../../styles/abstracts/typography' as type;
+
+.table-state {
+  display: grid;
+  gap: var(--spacing-12);
+  justify-items: center;
+  padding: var(--spacing-48) var(--spacing-24);
+  border-bottom: var(--border-width-thin) solid var(--color-border-default);
+  background-color: var(--color-bg-surface);
+  color: var(--color-icon-secondary);
+
+  &--loading {
+    color: var(--color-icon-brand);
+  }
+
+  &--error {
+    color: var(--color-icon-danger);
+  }
+
+  &__message {
+    @include type.text-style('body-m-medium');
+
+    color: var(--color-text-secondary);
+    text-align: center;
+
+    &--error {
+      color: var(--color-text-danger);
+    }
+  }
+}

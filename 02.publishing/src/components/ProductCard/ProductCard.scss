@@ -1,0 +1,133 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  padding: var(--spacing-24);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-surface);
+
+  &:hover {
+    border-color: var(--color-border-brand);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (max-width: bp.$mobile-max) {
+    gap: var(--spacing-12);
+    padding: var(--spacing-16);
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+  }
+
+  &__channels {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+  }
+
+  // 카드 전체로 넓힌 링크 위에 놓아 따로 눌리게 한다
+  &__favorite {
+    z-index: 1;
+  }
+
+  &__info {
+    display: grid;
+
+    // 띄어쓰기 없는 긴 이름도 칸 안에서 줄바꿈되게 한다
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-8);
+  }
+
+  &__title {
+    @include type.text-style('heading-h4');
+  }
+
+  &__description {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__rate {
+    display: grid;
+    gap: var(--spacing-2);
+    margin-top: auto;
+    padding: var(--spacing-16);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-brand-subtle);
+
+    @media (max-width: bp.$mobile-max) {
+      display: flex;
+      gap: var(--spacing-4);
+      align-items: baseline;
+      padding: 0;
+      background-color: transparent;
+    }
+  }
+
+  &__max {
+    display: grid;
+    gap: var(--spacing-2);
+
+    @media (max-width: bp.$mobile-max) {
+      display: flex;
+      flex-shrink: 0;
+      gap: var(--spacing-4);
+      align-items: baseline;
+    }
+  }
+
+  &__max-label {
+    @include type.text-style('caption-medium');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__max-value {
+    @include type.text-style('amount-l');
+
+    color: var(--color-text-brand);
+  }
+
+  // 모바일은 최저 금리가 왼쪽이다. 서로 독립된 값이라 읽는 순서와 달라도 뜻이 같다
+  &__min {
+    @include type.text-style('caption-regular');
+
+    display: flex;
+    gap: var(--spacing-4);
+    color: var(--color-text-tertiary);
+
+    @media (max-width: bp.$mobile-max) {
+      flex: 1;
+      order: -1;
+    }
+  }
+
+  // Button의 position: relative를 풀면 클릭 영역(::before)이 카드 크기로 넓어진다.
+  // focus ring도 카드 바깥에 그린다
+  &__link {
+    position: static;
+
+    &::before {
+      border-radius: var(--radius-xl);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: none;
+
+      &::before {
+        outline: 3px solid transparent;
+        box-shadow: var(--focus-ring);
+      }
+    }
+  }
+}

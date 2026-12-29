@@ -21,4 +21,22 @@
     width: var(--size-icon-xl);
     height: var(--size-icon-xl);
   }
+
+  &--filled {
+    fill: currentcolor;
+  }
+
+  &--spin {
+    animation: icon-spin 1s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

@@ -38,9 +38,9 @@
 | 2.1 | foundation | Icon(SVG 35개), Logo, Avatar | 1.1 | 완료 | 7절 완료 판단 항목 | — | — | 2026-12-28 / 2026-12-28 |
 | 2.2 | action | Button, IconButton, Chip, 컴포넌트 가이드 틀(`/guide`), 개발자 전달 가이드 뼈대 | 2.1, 1.3 | 완료 | 7절 + 클릭 영역 44, focus ring | — | — | 2026-12-28 / 2026-12-28 |
 | 2.3 | form | TextField, Select·Option, SearchField, 가이드 `/guide/form` | 2.2 | 완료 | 7절 + 오류·읽기 전용 상태, 레이블 연결 | — | — | 2026-12-28 / 2026-12-28 |
-| 2.4 | feedback | Badge, Notice, Dialog, TableState | 2.2 | 미진행 | 7절 + Dialog 초점 가두기·복귀·Esc | 담당자 결과 확인 | — | |
-| 2.5 | data | Table(머리글·셀·업무 셀·메타), Pagination·PageItem, KeyValue, AccountRow, ProductCard, TransactionRow | 2.3, 2.4 | 미진행 | 7절 + 표 마크업(`caption`·`th scope`), 표 BEM 블록 결정(디자인명세 5-2 ❔) | 담당자 결과 확인 | — | |
-| 2.6 | layout 컴포넌트 | GNB·NavItem, Footer, Breadcrumb, PageTitle, SectionHeader, MobileMenu·MenuItem, FilterSheet | 1.2, 2.2 | 미진행 | 7절 + 767 이하 메뉴·조회 조건 창 초점 이동·복귀 | 담당자 결과 확인 | — | |
+| 2.4 | feedback | Badge, Notice, Dialog, TableState, 가이드 `/guide/feedback` | 2.2 | 완료 | 7절 + Dialog 초점 가두기·복귀·Esc | — | — | 2026-12-29 / 2026-12-29 |
+| 2.5 | data | Table(머리글·셀·업무 셀·메타), Pagination·PageItem, KeyValue, AccountRow, ProductCard, TransactionRow | 2.3, 2.4 | 완료 | 7절 + 표 마크업(`caption`·`th scope`), 표 BEM 블록 결정(디자인명세 5-2) | — | — | 2026-12-29 / 2026-12-29 |
+| 2.6 | layout 컴포넌트 | GNB·NavItem, Footer, Breadcrumb, PageTitle, SectionHeader, MobileMenu·MenuItem, FilterSheet | 1.2, 2.2 | 진행 | 7절 + 767 이하 메뉴·조회 조건 창 초점 이동·복귀 | 담당자 결과 확인 | — | 2026-12-29 / |
 | 2.7 | 디자인 값 가이드 | `/guide/tokens`: 색·글자·간격·모서리·그림자와 CSS 변수 이름 | 2.2 | 미진행 | 변수 이름·값이 `styles/tokens/`와 일치 | 담당자 결과 확인 | — | |
 | 3.1 | 내 계좌 | PC·모바일 화면, 전체 메뉴 연 상태 | 2.5, 2.6 | 미진행 | 7절, 점검 폭 7개 | 담당자 결과 확인 | — | |
 | 3.2 | 거래내역 | PC·모바일 화면, 조회 조건 창 연 상태 | 3.1, D-05 | 미진행 | 7절, 조회 조건 동작(mock 필터) | 담당자 결과 확인 | — | |
@@ -93,8 +93,8 @@
 
 ## 7. 현재 상태·다음 작업
 
-- **현재** (2026-12-28 업무 종료): 1단계 완료(1.1~1.3), 2단계 진행(2.1~2.3 완료). 0.1~0.4는 담당자 결과 확인 대기라 `진행` 유지 (Figma Badge 색·focus ring 확인 포함).
-- **다음**: 2.4 feedback(Badge, Notice, Dialog, TableState). 선행 결정 없음. 상태 아이콘 success·warning의 대비(3:1 미만)를 이때 확인한다.
+- **현재** (2026-12-29): 1단계 완료(1.1~1.3), 2단계 진행(2.1~2.5 완료). 0.1~0.4는 담당자 결과 확인 대기라 `진행` 유지 (Figma Badge 글자색은 확정, focus ring 등은 대기).
+- **다음**: 2.6 layout 컴포넌트 담당자 결과 확인(구현과 리뷰는 마침) 후 2.7 디자인 값 가이드.
 
 ---
 
@@ -107,3 +107,4 @@
 | v0.1 | 2026-12-24 | 업무 종료 갱신: 0.1~0.4 상태 유지(진행, 결과 확인 대기), 7절 현재 상태 갱신 |
 | v0.1 | 2026-12-28 | 2.2에 가이드 틀·전달 가이드 뼈대 추가, 2.7 디자인 값 가이드 추가, 5.1을 점검 작업으로 변경 (UI-20261228-05-r2) |
 | v0.1 | 2026-12-28 | 업무 종료 갱신: 1.1~1.3, 2.1~2.3 완료, 7절 현재 상태 갱신 |
+| v0.1 | 2026-12-29 | 2.4·2.5 완료, 7절 현재 상태·다음 작업 갱신 |

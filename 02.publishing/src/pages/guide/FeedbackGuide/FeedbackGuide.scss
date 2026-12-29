@@ -1,0 +1,6 @@
+.feedback-guide {
+  &__stack {
+    display: grid;
+    gap: var(--spacing-16);
+  }
+}

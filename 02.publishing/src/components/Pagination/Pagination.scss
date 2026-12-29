@@ -1,0 +1,67 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/target';
+@use '../../styles/abstracts/typography' as type;
+
+.pagination {
+  // 767 이하는 칸이 44라 간격을 두면 360에서 7칸이 넘친다
+  &__list {
+    display: flex;
+    gap: var(--spacing-4);
+    justify-content: center;
+
+    @media (max-width: bp.$mobile-max) {
+      gap: 0;
+    }
+  }
+
+  &__item {
+    @include target.hit-area;
+    @include type.text-style('body-m-semibold');
+
+    width: var(--size-control-m);
+    height: var(--size-control-m);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+
+    &:hover {
+      background-color: var(--color-bg-muted);
+    }
+
+    &:focus-visible {
+      z-index: 1;
+      background-color: var(--color-bg-surface);
+    }
+
+    &[aria-current='page'] {
+      background-color: var(--color-bg-inverse);
+      color: var(--color-text-inverse);
+
+      // 고대비 모드에서는 배경색이 사라져 현재 페이지를 알 수 없다 (Chip과 같은 방법)
+      @media (forced-colors: active) {
+        outline-color: highlight;
+        outline-offset: 2px;
+        background-color: highlight;
+        box-shadow: none;
+        color: highlighttext;
+        forced-color-adjust: none;
+      }
+    }
+  }
+
+  &__arrow {
+    &:focus-visible {
+      z-index: 1;
+    }
+
+    &[aria-disabled='true'],
+    &[aria-disabled='true']:hover {
+      background-color: transparent;
+      color: var(--color-icon-disabled);
+      cursor: default;
+
+      @media (forced-colors: active) {
+        color: graytext;
+      }
+    }
+  }
+}

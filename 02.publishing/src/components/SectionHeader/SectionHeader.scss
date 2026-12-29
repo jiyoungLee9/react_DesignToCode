@@ -1,0 +1,43 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.section-header {
+  display: flex;
+  gap: var(--spacing-8);
+  align-items: center;
+  padding-block: var(--spacing-8);
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-6);
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  // 767 이하에서는 size와 관계없이 작은 제목을 쓴다 (Figma 모바일 화면)
+  &__title {
+    @include type.text-style('heading-h3');
+
+    min-width: 0;
+
+    @media (max-width: bp.$mobile-max) {
+      @include type.text-style('heading-h4');
+    }
+  }
+
+  &--m &__title {
+    @include type.text-style('heading-h4');
+  }
+
+  &__count {
+    color: var(--color-text-brand);
+  }
+
+  &__subtitle {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-tertiary);
+  }
+}

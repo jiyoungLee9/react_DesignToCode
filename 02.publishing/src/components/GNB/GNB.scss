@@ -1,0 +1,65 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/layout';
+@use '../../styles/abstracts/target';
+@use '../../styles/abstracts/typography' as type;
+
+.gnb {
+  border-bottom: var(--border-width-thin) solid var(--color-border-default);
+  background-color: var(--color-bg-surface);
+
+  &__bar {
+    @include layout.content-width;
+
+    display: flex;
+
+    // Figma 값은 24. 1280보다 좁은 PC에서는 본문 폭에 들어가게 줄인다 (NavItem의 여백도 같음)
+    gap: clamp(var(--spacing-12), 1.875vw, var(--spacing-24));
+    align-items: center;
+    min-height: var(--layout-gnb-height);
+
+    @media (max-width: bp.$mobile-max) {
+      gap: 0;
+      padding-right: var(--spacing-6);
+    }
+  }
+
+  &__home {
+    @include target.hit-area;
+
+    flex-shrink: 0;
+
+    @media (max-width: bp.$mobile-max) {
+      margin-right: auto;
+    }
+  }
+
+  &__nav {
+    flex: 1;
+
+    @media (max-width: bp.$mobile-max) {
+      display: none;
+    }
+  }
+
+  &__menu {
+    display: flex;
+  }
+
+  &__session {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--spacing-8);
+    align-items: center;
+
+    @media (max-width: bp.$mobile-max) {
+      display: none;
+    }
+  }
+
+  &__timer {
+    @include type.text-style('body-s-medium');
+
+    color: var(--color-text-brand);
+    white-space: nowrap;
+  }
+}

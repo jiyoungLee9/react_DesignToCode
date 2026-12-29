@@ -1,0 +1,49 @@
+@use '../../styles/abstracts/typography' as type;
+
+.transaction-row {
+  display: flex;
+  gap: var(--spacing-12);
+  align-items: center;
+  padding-block: var(--spacing-12);
+  border-bottom: var(--border-width-thin) solid var(--color-border-default);
+
+  &__info {
+    display: grid;
+    flex: 1;
+
+    // 띄어쓰기 없는 긴 이름도 칸 안에서 줄바꿈되게 한다
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-2);
+    min-width: 0;
+  }
+
+  &__title {
+    @include type.text-style('body-l-medium');
+  }
+
+  &__meta,
+  &__balance {
+    @include type.text-style('body-s-regular');
+
+    color: var(--color-text-tertiary);
+  }
+
+  &__amounts {
+    display: grid;
+    flex-shrink: 0;
+    gap: var(--spacing-2);
+    text-align: right;
+  }
+
+  &__amount {
+    @include type.text-style('body-l-semibold');
+
+    &--in {
+      color: var(--color-text-rise);
+    }
+
+    &--out {
+      color: var(--color-text-fall);
+    }
+  }
+}

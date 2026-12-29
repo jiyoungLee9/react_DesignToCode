@@ -1,0 +1,95 @@
+@use '../../styles/abstracts/target';
+@use '../../styles/abstracts/typography' as type;
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+
+  &__head {
+    @include type.text-style('body-m-semibold');
+
+    height: 48px;
+    padding: var(--spacing-12) var(--spacing-16);
+    border-bottom: var(--border-width-thin) solid var(--color-border-strong);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  &__sort {
+    @include target.hit-area;
+
+    display: inline-flex;
+    gap: var(--spacing-4);
+    align-items: center;
+  }
+
+  &__sort-icon {
+    color: var(--color-icon-secondary);
+
+    &--active {
+      color: var(--color-icon-primary);
+    }
+  }
+
+  // 표에서 height는 최소 높이로 동작한다
+  &__cell {
+    @include type.text-style('body-m-regular');
+
+    height: 56px;
+    padding: var(--spacing-12) var(--spacing-16);
+    border-bottom: var(--border-width-thin) solid var(--color-border-default);
+    background-color: var(--color-bg-surface);
+    white-space: nowrap;
+
+    &--strong {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    &--muted {
+      color: var(--color-text-tertiary);
+    }
+
+    &--rise {
+      color: var(--color-text-rise);
+      font-weight: var(--font-weight-medium);
+    }
+
+    &--fall {
+      color: var(--color-text-fall);
+      font-weight: var(--font-weight-medium);
+    }
+
+    &--wrap {
+      white-space: normal;
+    }
+
+    &--actions {
+      padding: var(--spacing-8) var(--spacing-12);
+    }
+  }
+
+  &__head,
+  &__cell {
+    &--left {
+      text-align: left;
+    }
+
+    &--center {
+      text-align: center;
+    }
+
+    &--right {
+      text-align: right;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--spacing-6);
+    justify-content: center;
+  }
+}

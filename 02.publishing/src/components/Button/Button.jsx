@@ -22,7 +22,7 @@ export default function Button({
   const iconSize = size === 's' ? 's' : 'm';
   const content = (
     <>
-      {loading && <Icon name="loader" size={iconSize} className="button__spinner" />}
+      {loading && <Icon name="loader" size={iconSize} spin />}
       {leadingIcon && <Icon name={leadingIcon} size={iconSize} />}
       <span>{children}</span>
       {loading && <span className="visually-hidden">처리 중</span>}

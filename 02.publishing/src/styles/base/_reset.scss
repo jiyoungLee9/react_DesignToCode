@@ -115,3 +115,16 @@ svg {
   outline: 3px solid transparent;
   box-shadow: var(--focus-ring);
 }
+
+// 대화상자·모바일 메뉴·조회 조건 창이 열려 있는 동안 뒤 화면이 스크롤되지 않게 한다
+:root:has(dialog[open]) {
+  overflow: hidden;
+
+  // 스크롤바가 있던 화면(useModalDialog가 표시)은 그 자리를 남겨 옆으로 밀리지 않게 한다.
+  // backdrop이 덮지 못하는 그 자리는 같은 색으로 칠한다
+  &[data-scrollbar] {
+    scrollbar-gutter: stable;
+    background: linear-gradient(var(--color-bg-overlay), var(--color-bg-overlay))
+      var(--color-bg-surface);
+  }
+}
