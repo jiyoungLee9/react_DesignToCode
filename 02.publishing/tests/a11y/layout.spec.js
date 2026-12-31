@@ -96,3 +96,25 @@ test('화면을 이동하면 제목이 바뀌고 본문에 초점, 뒤로 가기
   await expect(page).toHaveTitle('내 계좌 - 데모은행');
   await expect(page.locator('#main')).toBeFocused();
 });
+
+// Netlify 무료 배포에서만 붙는 배지를 같은 크기로 넣어 확인한다. 개발 서버에는 배지가 없다.
+for (const width of [360, 767]) {
+  test(`배포 배지가 있어도 맨 위로 버튼이 가리지 않음 (${width})`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/accounts');
+    const topButton = page.getByRole('contentinfo').getByRole('button', { name: '맨 위로' });
+    await expect(topButton).toBeVisible();
+    await page.locator('body').evaluate((body) => {
+      const badge = body.ownerDocument.createElement('iframe');
+      badge.id = 'nl-badge-frame';
+      badge.title = '배지';
+      badge.style.cssText = 'position:fixed;right:0;bottom:0;width:197px;height:64px;border:0';
+      body.append(badge);
+    });
+    await page.locator('html').evaluate((html) => html.scrollTo(0, html.scrollHeight));
+
+    const badge = await page.locator('#nl-badge-frame').boundingBox();
+    const button = await topButton.boundingBox();
+    expect(button.y + button.height).toBeLessThanOrEqual(badge.y);
+  });
+}

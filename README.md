@@ -5,6 +5,12 @@ Figma 디자인을 React 코드로 옮기는 **AI 작업방식(Design to Code)**
 
 > **가상 은행입니다.** "데모은행"은 실제 금융 서비스가 아니며, 은행명·로고·고객명·계좌번호·금액은 모두 가상 데이터입니다.
 
+| 바로 보기 | 내용 |
+| --- | --- |
+| [데모은행 화면](https://jylee9-demobank-d2c.netlify.app/) | 업무 화면 5개와 통합검색 |
+| [UI 가이드](https://jylee9-demobank-d2c.netlify.app/guide) | 컴포넌트 예제, 사용 코드, props, 디자인 값 |
+| [Figma 디자인](https://www.figma.com/design/7p2vidoeEYnWVp7t9ZNubU/DEMO-design-public-?node-id=0-1) | 디자인 변수, 컴포넌트, PC·모바일 화면 (보기 전용) |
+
 - 담당자(퍼블리셔)가 설계·승인·결과 확인을 맡고, AI(Claude Code)가 제안·구현·검증·기록을 맡았습니다.
 - 업무 화면 5개와 통합검색, 인쇄용 스타일, 컴포넌트 가이드 화면(`/guide`)을 만들었습니다.
 
@@ -166,7 +172,7 @@ Figma의 회색 변수 `gray/500`을 `#6f6b7a`에서 `#656170`으로 바꾸고 �
 ```bash
 npm ci                          # 설치
 npx playwright install chromium # 검사용 브라우저 (처음 한 번)
-npm run dev                     # 개발 서버 http://localhost:5173/
+npm run dev                     # 개발 서버 http://localhost:5173/ (UI 가이드는 /guide)
 npm run build                   # 빌드
 npm run check                   # ESLint·Stylelint·html-validate·Prettier
 npm run test:a11y               # Playwright + axe, 업무 화면 (Chromium)
@@ -180,7 +186,7 @@ npm run test:full               # 가이드와 점검 폭 7개까지 전체 검�
 | [작업규칙](01.doc/PJT작업규칙.md) | 역할, 작업 흐름, 승인 범위, 결정 기록 양식, GitHub 운영 절차, Figma 변경 반영 |
 | [코드 규칙](01.doc/코드규칙.md) | 시맨틱·컴포넌트·SCSS·BEM·반응형·접근성 패턴, Figma MCP 결과 보정 목록 (구현·리뷰 공용) |
 | [검사 기준](01.doc/검사기준.md) | KWCAG 2.2 33개 항목·반응형·웹 표준 검사, 증거 수준, 심각도, 리포트 형식 (리뷰·교차검증 공용) |
-| [개발자 전달 가이드](01.doc/개발자전달가이드.md) | 구성, 꼭 지킬 규칙, 실제 서비스에 연결할 때 바꿀 곳, 제약. 컴포넌트별 props는 개발 서버의 `/guide` |
+| [개발자 전달 가이드](01.doc/개발자전달가이드.md) | 구성, 꼭 지킬 규칙, 실제 서비스에 연결할 때 바꿀 곳, 제약. 컴포넌트별 props는 [UI 가이드](https://jylee9-demobank-d2c.netlify.app/guide) |
 | [환경구성가이드](01.doc/환경구성가이드.md) | 실행 환경(OS·Node·패키지·MCP)과 재현 절차 |
 | [CLAUDE.md](CLAUDE.md) | AI 도구 안내판: 문서 위치, Skill·Agent 목록, 금지 사항 |
 | [프로젝트 정보](01.doc/프로젝트정보.md) | 목적, 범위, 기술·반응형·접근성 기준, 완료 판단 항목, 결정 표 |
