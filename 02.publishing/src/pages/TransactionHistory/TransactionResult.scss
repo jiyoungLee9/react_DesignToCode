@@ -26,33 +26,11 @@
   }
 
   &__totals {
-    display: grid;
-    gap: var(--spacing-8);
     margin-bottom: var(--spacing-24);
-    padding: var(--spacing-16);
-    border-radius: var(--radius-md);
-    background-color: var(--color-bg-subtle);
 
     &:last-child {
       margin-bottom: 0;
     }
-  }
-
-  &__total {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--spacing-8);
-    justify-content: space-between;
-  }
-
-  &__total-label {
-    @include type.text-style('body-m-regular');
-
-    color: var(--color-text-secondary);
-  }
-
-  &__total-amount {
-    @include type.text-style('body-m-semibold');
   }
 
   &__day + &__day {

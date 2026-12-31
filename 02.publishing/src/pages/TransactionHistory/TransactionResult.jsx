@@ -134,19 +134,14 @@ export default function TransactionResult({ result, condition, asOf }) {
       </div>
       <div className="mobile-only">
         <h2 className="visually-hidden">거래내역</h2>
-        <dl className="transaction-result__totals">
-          {[
-            ['입금', deposit],
-            ['출금', withdrawal],
-          ].map(([label, { count, amount }]) => (
-            <div key={label} className="transaction-result__total">
-              <dt className="transaction-result__total-label">
-                {label} {count}건
-              </dt>
-              <dd className="transaction-result__total-amount">{formatNumber(amount)}원</dd>
-            </div>
-          ))}
-        </dl>
+        <KeyValue
+          variant="list"
+          className="transaction-result__totals"
+          items={[
+            { label: `입금 ${deposit.count}건`, value: `${formatNumber(deposit.amount)}원` },
+            { label: `출금 ${withdrawal.count}건`, value: `${formatNumber(withdrawal.amount)}원` },
+          ]}
+        />
         {days.map(([date, items]) => (
           <div key={date} className="transaction-result__day">
             <h3 className="transaction-result__date">{date}</h3>

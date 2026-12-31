@@ -70,7 +70,7 @@ export default function FormGuide() {
         ]}
         notes={[
           ...commonNotes,
-          '필수 항목은 required와 함께 label에 "(필수)"를 적습니다.',
+          '필수 항목은 required와 함께 label에 "(필수)"를 적습니다. 필수가 더 많은 화면은 선택 항목에만 "(선택)"을 적어도 됩니다.',
           'trailingIcon에는 달력·돋보기·화살표처럼 누르면 동작할 것 같은 아이콘을 쓰지 않습니다.',
         ]}
       >

@@ -52,7 +52,7 @@
     @include type.text-style('body-m-regular');
   }
 
-  // 확인 창처럼 좁은 곳에 쓰는 모양
+  // 확인 창이나 모바일 화면처럼 좁은 곳에 쓰는 모양
   &--list {
     gap: var(--spacing-8);
     padding: var(--spacing-16);

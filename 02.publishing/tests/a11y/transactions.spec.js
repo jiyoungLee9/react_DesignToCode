@@ -37,13 +37,17 @@ test('mock — 거래 후 잔액이 0 이상이고 최근 거래부터 있음', 
 test('처음에는 시안과 같은 1개월 · 전체 8건', async ({ page }) => {
   await expect(rows(page)).toHaveCount(8);
   await expect(page.getByRole('heading', { level: 2, name: '거래내역 8' })).toBeVisible();
-  await expect(page.locator('.key-value dd')).toHaveText([
+  await expect(page.locator('.key-value dd:visible')).toHaveText([
     '2,100,000원 (2건)',
     '1,300,000원 (6건)',
   ]);
   await expect(rows(page).last().getByRole('cell').last()).toHaveText('400,000');
   await expect(form(page).getByLabel('시작일')).toHaveValue('2027-02-15');
   await expect(form(page).getByLabel('종료일')).toHaveValue('2027-03-15');
+
+  await page.setViewportSize(mobile);
+  await expect(page.locator('.key-value dt:visible')).toHaveText(['입금 2건', '출금 6건']);
+  await expect(page.locator('.key-value dd:visible')).toHaveText(['2,100,000원', '1,300,000원']);
 });
 
 for (const [period, type, count, deposit, withdrawal] of [
@@ -59,7 +63,7 @@ for (const [period, type, count, deposit, withdrawal] of [
     await expect(rows(page)).toHaveCount(8);
     await submit(form(page));
     await expect(rows(page)).toHaveCount(count);
-    await expect(page.locator('.key-value dd')).toHaveText([deposit, withdrawal]);
+    await expect(page.locator('.key-value dd:visible')).toHaveText([deposit, withdrawal]);
     await expect(page.locator('[role="status"]', { hasText: '조회했습니다' })).toHaveText(
       `${period} · ${type} 거래 ${count}건을 조회했습니다.`,
     );
