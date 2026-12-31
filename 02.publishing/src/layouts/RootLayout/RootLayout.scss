@@ -13,6 +13,10 @@
   background-color: var(--color-bg-brand);
   color: var(--color-text-inverse);
 
+  @media print {
+    display: none;
+  }
+
   &:not(:focus) {
     transform: translateY(-200%);
   }

@@ -8,7 +8,7 @@
   &--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -23,7 +23,7 @@
       grid-column: 1 / -1;
     }
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       grid-template-columns: 120px minmax(0, 1fr);
     }
   }
@@ -32,7 +32,11 @@
   &__value {
     padding: var(--spacing-12) var(--spacing-20);
 
-    @media (max-width: bp.$mobile-max) {
+    @media print {
+      padding: var(--spacing-8) var(--spacing-12);
+    }
+
+    @media screen and (max-width: bp.$mobile-max) {
       padding-inline: var(--spacing-12);
     }
   }
@@ -46,5 +50,37 @@
 
   &__value {
     @include type.text-style('body-m-regular');
+  }
+
+  // 확인 창이나 모바일 화면처럼 좁은 곳에 쓰는 모양
+  &--list {
+    gap: var(--spacing-8);
+    padding: var(--spacing-16);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-subtle);
+  }
+
+  &--list &__pair {
+    display: flex;
+    gap: var(--spacing-16);
+    border-bottom: 0;
+  }
+
+  &--list &__label {
+    @include type.text-style('body-m-regular');
+
+    flex-shrink: 0;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  &--list &__value {
+    @include type.text-style('body-m-semibold');
+
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    color: var(--color-text-primary);
+    text-align: right;
   }
 }

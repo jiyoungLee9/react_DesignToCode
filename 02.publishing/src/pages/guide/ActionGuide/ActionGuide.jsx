@@ -38,6 +38,7 @@ export default function ActionGuide() {
 <Button variant="secondary" size="s" leadingIcon="print">인쇄</Button>
 <Button variant="text" size="s" to="/products">상품 보기</Button>`}
         props={[
+          ['children', '글자', '필수', '버튼에 보이는 글자'],
           ['variant', 'primary · tonal · secondary · neutral · text', 'primary', '모양'],
           ['size', 'l · m · s', 'l', '높이 48 · 40 · 32px. 767px 이하에서는 m과 s도 44px입니다.'],
           ['leadingIcon', '아이콘 이름', '없음', '글자 앞 아이콘'],
@@ -163,8 +164,15 @@ export default function ActionGuide() {
   <Chip selected={period === '1개월'} onClick={() => setPeriod('1개월')}>1개월</Chip>
 </div>`}
         props={[
+          ['children', '글자', '필수', '칩에 보이는 글자'],
           ['selected', 'true · false', 'false', '선택 상태. 부모가 관리합니다.'],
           ['size', 'm · s', 'm', '40 · 32px. 767px 이하에서는 모두 44px입니다.'],
+          [
+            'to',
+            '주소',
+            '없음',
+            '주면 이동 링크가 됩니다. 추천 검색어에 씁니다. selected는 쓰지 않습니다.',
+          ],
           ['그 밖', 'button 속성', '없음', 'disabled, onClick, aria-* 등을 그대로 전달합니다.'],
         ]}
         notes={[

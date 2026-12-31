@@ -6,14 +6,22 @@
   flex-direction: column;
   min-height: 100vh;
 
+  @media print {
+    min-height: 0;
+  }
+
   &__main {
     @include layout.content-width;
 
     flex: 1;
     padding-block: var(--spacing-24) var(--spacing-80);
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       padding-bottom: var(--spacing-40);
+    }
+
+    @media print {
+      padding-block: var(--spacing-16);
     }
 
     // 조작 요소가 아니라 초점 도착 위치이므로 링을 그리지 않는다

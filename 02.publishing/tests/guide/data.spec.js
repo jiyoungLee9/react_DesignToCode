@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import missedTargets from '../a11y/missedTargets.js';
 import AxeBuilder from '@axe-core/playwright';
 
 test.beforeEach(async ({ page }) => {
@@ -168,24 +169,7 @@ test('정렬·마지막 페이지·관심 상품을 켠 상태 — axe 통과', 
 for (const width of [360, 1280]) {
   test(`클릭 영역 44×44 이상 — 폭 ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    const missed = await page.locator('main').evaluate((main) =>
-      [...main.querySelectorAll('a, button')]
-        .filter((el) => el.checkVisibility())
-        .filter((el) => {
-          el.scrollIntoView({ block: 'center', inline: 'center' });
-          const { x, y, width: w, height: h } = el.getBoundingClientRect();
-          return [-21, 21].some((dx) =>
-            [-21, 21].some(
-              (dy) =>
-                main.ownerDocument
-                  .elementFromPoint(x + w / 2 + dx, y + h / 2 + dy)
-                  ?.closest('a, button') !== el,
-            ),
-          );
-        })
-        .map((el) => el.outerHTML),
-    );
-    expect(missed).toEqual([]);
+    expect(await missedTargets(page.locator('main'))).toEqual([]);
   });
 }
 

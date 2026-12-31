@@ -5,12 +5,20 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-16);
 
-  @media (max-width: bp.$mobile-max) {
+  @media screen and (max-width: bp.$mobile-max) {
     gap: var(--spacing-4);
+  }
+
+  @media print {
+    gap: var(--spacing-8);
   }
 
   &__meta {
     margin-bottom: var(--spacing-16);
+
+    @media print {
+      margin-bottom: var(--spacing-8);
+    }
   }
 
   &__list {

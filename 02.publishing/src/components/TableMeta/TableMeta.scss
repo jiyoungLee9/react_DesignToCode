@@ -8,6 +8,12 @@
   min-height: 48px;
   padding-block: var(--spacing-8);
 
+  @media print {
+    min-height: 0;
+    padding-block: 0;
+    break-after: avoid;
+  }
+
   &__count {
     @include type.text-style('body-m-medium');
 

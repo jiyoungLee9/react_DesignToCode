@@ -1,0 +1,15 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+
+.transfer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-40);
+
+  @media screen and (max-width: bp.$mobile-max) {
+    gap: var(--spacing-24);
+  }
+
+  @media print {
+    gap: var(--spacing-20);
+  }
+}

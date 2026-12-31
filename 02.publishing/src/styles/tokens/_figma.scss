@@ -11,7 +11,7 @@
   --primitive-gray-200: #d9d6e0;
   --primitive-gray-300: #bcb8c6;
   --primitive-gray-400: #918d9c;
-  --primitive-gray-500: #6f6b7a;
+  --primitive-gray-500: #656170;
   --primitive-gray-600: #54505f;
   --primitive-gray-700: #3b3746;
   --primitive-gray-900: #1f1d26;
@@ -196,7 +196,7 @@
   --font-line-height-5xl: 40px;
 
   // Dimension Mobile 모드 (값이 다른 변수만)
-  @media (max-width: bp.$mobile-max) {
+  @media screen and (max-width: bp.$mobile-max) {
     --size-control-s: 44px;
     --size-control-m: 44px;
     --size-control-xl: 48px;

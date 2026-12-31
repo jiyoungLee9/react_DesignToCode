@@ -17,6 +17,9 @@
     background-color: var(--color-bg-brand);
     color: var(--color-text-inverse);
 
+    // 배경 그래픽을 끄고 인쇄해도 로고가 나오게 한다
+    print-color-adjust: exact;
+
     // 동전: 안쪽 8 + 바깥쪽 선 3
     &::before {
       content: '';

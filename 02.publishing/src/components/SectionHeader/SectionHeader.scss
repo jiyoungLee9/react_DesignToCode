@@ -7,6 +7,11 @@
   align-items: center;
   padding-block: var(--spacing-8);
 
+  @media print {
+    padding-block: 0;
+    break-after: avoid;
+  }
+
   &__text {
     display: flex;
     flex: 1;
@@ -22,13 +27,13 @@
 
     min-width: 0;
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       @include type.text-style('heading-h4');
     }
-  }
 
-  &--m &__title {
-    @include type.text-style('heading-h4');
+    &--m {
+      @include type.text-style('heading-h4');
+    }
   }
 
   // 띄어쓰기 한 칸에 더해 Figma 간격(6)에 맞춘다
@@ -40,6 +45,10 @@
   // 버튼이 글줄로 놓여 1px 높아지지 않게 한다
   &__toggle {
     height: var(--size-control-s);
+
+    @media print {
+      display: none;
+    }
   }
 
   &__subtitle {

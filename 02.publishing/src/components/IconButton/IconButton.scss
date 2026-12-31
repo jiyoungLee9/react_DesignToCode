@@ -10,6 +10,11 @@
   border-radius: var(--radius-sm);
   color: var(--color-icon-primary);
 
+  // 종이에서는 누를 수 없다
+  @media print {
+    display: none;
+  }
+
   &--m {
     width: var(--size-control-m);
     height: var(--size-control-m);

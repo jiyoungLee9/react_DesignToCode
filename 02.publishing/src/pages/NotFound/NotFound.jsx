@@ -1,4 +1,5 @@
 import Button from '../../components/Button/Button.jsx';
+import PageTitle from '../../components/PageTitle/PageTitle.jsx';
 import usePageTitle from '../../hooks/usePageTitle.js';
 import './NotFound.scss';
 
@@ -7,8 +8,8 @@ export default function NotFound() {
 
   return (
     <div className="not-found">
-      <h1>없는 페이지입니다</h1>
-      <Button size="m" to="/accounts">
+      <PageTitle title="없는 페이지입니다" />
+      <Button size="m" to="/accounts" className="not-found__link">
         내 계좌로 이동
       </Button>
     </div>

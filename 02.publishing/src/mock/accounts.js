@@ -1,6 +1,7 @@
 // 가상 계좌. 값은 디자인명세 7절 목업 대응표를 따른다.
 export const asOf = '2027.03.15 10:00';
 
+// transferable은 이체할 수 있는 계좌, payable은 더 넣을 수 있는 계좌(적금)다. 두 업무 화면이 이 값으로 버튼을 정한다
 export const deposits = [
   {
     id: '101',
@@ -9,6 +10,7 @@ export const deposits = [
     opened: '2024.03.04',
     lastUsed: '2027.03.15',
     balance: 1250000,
+    transferable: true,
   },
   {
     id: '102',
@@ -17,10 +19,10 @@ export const deposits = [
     opened: '2025.03.04',
     lastUsed: '2027.03.10',
     balance: 300000,
+    transferable: true,
   },
 ];
 
-// payable은 더 넣을 수 있는 계좌(적금)다
 export const savings = [
   {
     id: '201',

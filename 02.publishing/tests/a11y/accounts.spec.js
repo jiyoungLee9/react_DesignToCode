@@ -50,7 +50,7 @@ test('조회와 이체가 이동하고 입금과 파일저장은 안내 창을 �
   await expect(page).toHaveURL('/transactions?account=202');
   await page.goBack();
   await page.getByRole('link', { name: '데모 모임 통장 이체' }).click();
-  await expect(page).toHaveURL('/transfer');
+  await expect(page).toHaveURL('/transfer?from=102');
   await page.goBack();
 
   for (const name of ['데모 목표 모으기 적금 입금', '예금·적금 파일저장']) {
@@ -69,7 +69,7 @@ test('인쇄 버튼이 인쇄 창을 엶', async ({ page }) => {
       globalThis.printed += 1;
     };
   });
-  await page.getByRole('button', { name: '화면 전체 인쇄' }).first().click();
+  await section(page, '입출금').getByRole('button', { name: '화면 전체 인쇄' }).click();
   expect(await page.evaluate(() => globalThis.printed)).toBe(1);
 });
 
@@ -80,7 +80,7 @@ test('767 이하 — 줄을 누르면 거래내역, 버튼은 따로 눌림', as
   await expect(page).toHaveURL('/transactions?account=102');
   await page.goBack();
   await row.getByRole('link', { name: '데모 모임 통장 이체' }).click();
-  await expect(page).toHaveURL('/transfer');
+  await expect(page).toHaveURL('/transfer?from=102');
   await page.goBack();
   await expect(page.getByText('000-00-000201 · 만기 2027.09.01')).toBeVisible();
 });
@@ -113,7 +113,7 @@ for (const width of [360, 768]) {
     await page.route('**/src/mock/accounts.js*', (route) =>
       route.fulfill({
         contentType: 'text/javascript',
-        body: "export const asOf = ''; export const deposits = []; export const savings = [];",
+        body: `export const asOf = '${asOf}'; export const deposits = []; export const savings = [];`,
       }),
     );
     await page.setViewportSize({ width, height: 900 });

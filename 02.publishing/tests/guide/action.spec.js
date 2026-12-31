@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import missedTargets from '../a11y/missedTargets.js';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/guide/action');
@@ -69,24 +70,7 @@ test('불러오는 중인 제출 버튼은 폼을 다시 제출하지 않음', a
 for (const width of [360, 1280]) {
   test(`클릭 영역 44×44 이상 — 폭 ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    const missed = await page.locator('main').evaluate((main) =>
-      [...main.querySelectorAll('a, button')]
-        .filter((el) => {
-          el.scrollIntoView({ block: 'center' });
-          const { x, y, width: w, height: h } = el.getBoundingClientRect();
-          const [cx, cy] = [x + w / 2, y + h / 2];
-          return [
-            [cx - 21, cy - 21],
-            [cx + 21, cy - 21],
-            [cx - 21, cy + 21],
-            [cx + 21, cy + 21],
-          ].some(
-            ([px, py]) => main.ownerDocument.elementFromPoint(px, py)?.closest('a, button') !== el,
-          );
-        })
-        .map((el) => el.outerHTML),
-    );
-    expect(missed).toEqual([]);
+    expect(await missedTargets(page.locator('main'))).toEqual([]);
   });
 }
 

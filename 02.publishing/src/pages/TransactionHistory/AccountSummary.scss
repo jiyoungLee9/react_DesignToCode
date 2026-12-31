@@ -1,0 +1,85 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.account-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16) var(--spacing-32);
+  align-items: center;
+  padding: var(--spacing-32);
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-bg-brand-subtle);
+
+  @media screen and (max-width: bp.$mobile-max) {
+    display: grid;
+    gap: var(--spacing-12);
+    align-items: stretch;
+    padding: var(--spacing-20);
+    border-radius: var(--radius-lg);
+  }
+
+  @media print {
+    padding: var(--spacing-16);
+    border: var(--border-width-thin) solid var(--color-border-default);
+    background-color: transparent;
+    break-inside: avoid;
+  }
+
+  &__account {
+    display: grid;
+    flex: 1;
+    gap: var(--spacing-4);
+
+    @media screen and (max-width: bp.$mobile-max) {
+      gap: var(--spacing-2);
+    }
+  }
+
+  &__name {
+    @include type.text-style('heading-h3');
+
+    @media screen and (max-width: bp.$mobile-max) {
+      @include type.text-style('body-l-semibold');
+    }
+  }
+
+  &__number,
+  &__label {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__balance {
+    display: grid;
+    gap: var(--spacing-4);
+    text-align: right;
+
+    @media screen and (max-width: bp.$mobile-max) {
+      position: relative;
+      text-align: left;
+    }
+  }
+
+  // 모바일 시안에는 없는 글자라 스크린리더만 읽는다 (.visually-hidden과 같은 방법)
+  &__label {
+    @media screen and (max-width: bp.$mobile-max) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  &__amount {
+    @include type.text-style('amount-l');
+  }
+
+  &__timestamp {
+    @include type.text-style('body-s-regular');
+
+    color: var(--color-text-secondary);
+  }
+}

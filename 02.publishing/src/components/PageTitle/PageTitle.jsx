@@ -23,7 +23,7 @@ export default function PageTitle({
             <IconButton icon="star" label="즐겨찾기" pressed={bookmarked} onClick={onBookmark} />
           )}
           {onDownload && <IconButton icon="download" label="파일저장" onClick={onDownload} />}
-          {onPrint && <IconButton icon="print" label="인쇄" onClick={onPrint} />}
+          {onPrint && <IconButton icon="print" label="화면 전체 인쇄" onClick={onPrint} />}
         </div>
       )}
     </div>

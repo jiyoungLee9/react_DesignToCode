@@ -23,7 +23,7 @@
     flex: 1;
 
     // 분류가 늘어도 메뉴가 세로로 꺾이지 않게 한 줄을 모두 쓴다
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       flex-basis: 100%;
     }
   }

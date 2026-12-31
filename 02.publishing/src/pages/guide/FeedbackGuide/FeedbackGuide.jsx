@@ -47,6 +47,7 @@ export default function FeedbackGuide() {
         code={`<Badge tone="success">완료</Badge>
 <Badge tone="rise" variant="outline">+5.00%</Badge>`}
         props={[
+          ['children', '글자', '필수', '배지에 보이는 글자'],
           [
             'tone',
             'brand · neutral · danger · success · warning · rise · fall',
@@ -110,7 +111,7 @@ export default function FeedbackGuide() {
           <Notice
             title="여러 항목"
             items={[
-              '계좌번호를 선택하면 거래내역을 볼 수 있습니다.',
+              '조회를 누르면 거래내역을 볼 수 있습니다.',
               '해지한 계좌는 목록에 표시되지 않습니다.',
             ]}
           />
@@ -132,7 +133,8 @@ export default function FeedbackGuide() {
         name="Dialog"
         description="진행하기 전에 확인을 받거나 꼭 알려야 할 내용을 보여 주는 대화상자입니다."
         code={`<Button onClick={() => setOpen(true)}>이체</Button>
-<Dialog open={open} title="이체하시겠어요?" onConfirm={transfer} onClose={() => setOpen(false)}>
+<Dialog open={open} title="이체하시겠어요?" details={[{ label: '받는 분', value: '김가상' }]}
+  onConfirm={transfer} onClose={() => setOpen(false)}>
   이체 후에는 취소할 수 없습니다.
 </Dialog>`}
         props={[
@@ -140,6 +142,12 @@ export default function FeedbackGuide() {
           ['type', 'confirm · alert', 'confirm', '취소와 확인 · 확인만'],
           ['title', '글자', '필수', '제목이자 대화상자의 이름'],
           ['children', '글자·요소', '필수', '본문'],
+          [
+            'details',
+            '{ label, value } 배열',
+            '없음',
+            '본문 아래에 보여 줄 목록. 받는 분과 금액처럼 대조할 값에 씁니다.',
+          ],
           ['confirmLabel', '글자', '확인', '확인 버튼 글자'],
           ['cancelLabel', '글자', '취소', '취소 버튼 글자'],
           [
@@ -172,10 +180,14 @@ export default function FeedbackGuide() {
           open={openType === 'confirm'}
           title="이체하시겠어요?"
           confirmLabel="이체"
+          details={[
+            { label: '받는 분', value: '김가상' },
+            { label: '이체 금액', value: '50,000원' },
+          ]}
           onConfirm={transfer}
           onClose={close}
         >
-          데모 생활비 통장에서 50,000원을 이체합니다. 이체 후에는 취소할 수 없습니다.
+          이체 후에는 취소할 수 없습니다.
         </Dialog>
         <Dialog
           open={openType === 'alert'}
@@ -198,6 +210,7 @@ export default function FeedbackGuide() {
         ]}
         notes={[
           'empty와 loading은 role="status", error는 role="alert"입니다. 새로 렌더링하기보다 미리 두고 state만 바꾸면 더 확실하게 읽힙니다.',
+          '처음부터 보이는 문구이거나 결과를 알리는 role="status"가 화면에 따로 있으면 role={undefined}로 알림을 끕니다.',
           '불러오는 동안 이전 표를 그대로 두면 그 표에만 aria-busy="true"를 줍니다. TableState는 그 밖에 둡니다. 안에 두면 문구가 읽히지 않을 수 있습니다.',
           '움직임 줄이기를 켠 사용자에게는 아이콘이 돌지 않습니다.',
         ]}

@@ -32,6 +32,13 @@
     color: var(--color-icon-danger);
   }
 
+  // 배경색을 덮도록 종류별 스타일 뒤에 둔다
+  @media print {
+    padding: 0;
+    background-color: transparent;
+    break-inside: avoid;
+  }
+
   &__content {
     @include type.text-style('body-s-regular');
 

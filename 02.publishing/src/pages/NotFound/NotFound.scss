@@ -1,5 +1,8 @@
 .not-found {
   display: grid;
   gap: var(--spacing-20);
-  justify-items: start;
+
+  &__link {
+    justify-self: start;
+  }
 }

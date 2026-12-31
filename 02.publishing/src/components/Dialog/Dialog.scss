@@ -17,8 +17,11 @@
 
   // 닫힌 dialog의 display: none을 덮지 않게 열렸을 때만 준다
   &[open] {
-    display: grid;
     gap: var(--spacing-16);
+
+    @media screen {
+      display: grid;
+    }
   }
 
   &::backdrop {

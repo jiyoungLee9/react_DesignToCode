@@ -1,0 +1,28 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.suggested-keywords {
+  display: grid;
+  gap: var(--spacing-12);
+
+  @media print {
+    display: none;
+  }
+
+  &__title {
+    @include type.text-style('body-m-semibold');
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-8);
+  }
+
+  // 시안의 모바일 칩은 공통 Chip보다 좌우 여백이 좁다
+  &__chip {
+    @media screen and (max-width: bp.$mobile-max) {
+      padding-inline: var(--spacing-16);
+    }
+  }
+}

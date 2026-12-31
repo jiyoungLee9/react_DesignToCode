@@ -10,7 +10,7 @@ import { formatNumber } from '../../utils/format.js';
 import sortRows from '../../utils/sortRows.js';
 import './AccountSection.scss';
 
-// 받는 쪽(거래내역 화면의 계좌 선택)은 WBS 3.2에서 만든다
+// 거래내역 화면이 account로 계좌를 고른다
 const historyOf = ({ id }) => `/transactions?account=${id}`;
 
 function HistoryButton({ account, ...rest }) {
@@ -79,7 +79,7 @@ export default function AccountSection({
       {/* 접기 버튼은 768 이상에만 있으므로 접힌 내용도 768 이상에서만 숨긴다 */}
       <div id={contentId} className={expanded ? undefined : 'mobile-only'}>
         {accounts.length === 0 ? (
-          <TableState message={`보유한 ${title} 계좌가 없습니다.`} />
+          <TableState role={undefined} message={`보유한 ${title} 계좌가 없습니다.`} />
         ) : (
           <>
             <div className="pc-only">

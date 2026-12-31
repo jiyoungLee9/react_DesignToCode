@@ -1,0 +1,105 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.support {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-40);
+
+  @media screen and (max-width: bp.$mobile-max) {
+    gap: var(--spacing-24);
+  }
+
+  @media print {
+    gap: var(--spacing-20);
+  }
+
+  &__center {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-12) var(--spacing-32);
+    align-items: center;
+    padding: var(--spacing-32);
+    border-radius: var(--radius-2xl);
+    background-color: var(--color-bg-brand-subtle);
+
+    @media screen and (max-width: bp.$mobile-max) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--spacing-20);
+      border-radius: var(--radius-lg);
+    }
+
+    @media print {
+      padding: 0;
+      background-color: transparent;
+    }
+  }
+
+  &__info {
+    display: grid;
+    flex: 1;
+    gap: var(--spacing-4);
+
+    @media screen and (max-width: bp.$mobile-max) {
+      gap: var(--spacing-2);
+    }
+  }
+
+  &__center-title {
+    @include type.text-style('heading-h3');
+
+    @media screen and (max-width: bp.$mobile-max) {
+      @include type.text-style('body-l-semibold');
+    }
+  }
+
+  &__hours {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__phone {
+    @include type.text-style('amount-l');
+  }
+
+  &__faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-16);
+
+    @media screen and (max-width: bp.$mobile-max) {
+      gap: var(--spacing-12);
+    }
+
+    @media print {
+      gap: var(--spacing-8);
+    }
+  }
+
+  &__bar {
+    display: flex;
+    gap: var(--spacing-8);
+    align-items: center;
+  }
+
+  &__faq-title {
+    @include type.text-style('heading-h4');
+  }
+
+  &__count {
+    @include type.text-style('body-m-medium');
+
+    color: var(--color-text-brand);
+  }
+
+  // 인쇄에서 분류 칩과 검색창을 대신한다
+  &__condition {
+    @include type.text-style('body-m-regular');
+  }
+
+  &__list {
+    border-top: var(--border-width-thin) solid var(--color-border-strong);
+  }
+}

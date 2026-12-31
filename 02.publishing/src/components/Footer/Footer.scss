@@ -10,16 +10,25 @@
   background-color: var(--color-bg-subtle);
   color: var(--color-text-secondary);
 
+  @media print {
+    background-color: transparent;
+    break-inside: avoid;
+  }
+
   &__inner {
     @include layout.content-width;
 
     display: flex;
     padding-block: var(--spacing-40);
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       flex-direction: column;
       gap: var(--spacing-16);
       padding-block: var(--spacing-24) var(--spacing-32);
+    }
+
+    @media print {
+      padding-block: var(--spacing-12) 0;
     }
   }
 
@@ -27,12 +36,26 @@
     display: grid;
     flex: 1;
     gap: var(--spacing-12);
+
+    @media print {
+      gap: var(--spacing-4);
+    }
+  }
+
+  &__top {
+    @media screen and (max-width: bp.$mobile-max) {
+      align-self: flex-end;
+    }
   }
 
   &__links {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--spacing-16);
+
+    @media print {
+      display: none;
+    }
   }
 
   &__link {
@@ -41,7 +64,7 @@
     display: inline-flex;
     align-items: center;
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       min-height: 44px;
     }
 
@@ -61,13 +84,13 @@
     flex-wrap: wrap;
     column-gap: var(--spacing-4);
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       flex-direction: column;
     }
   }
 
   &__dot {
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       display: none;
     }
   }

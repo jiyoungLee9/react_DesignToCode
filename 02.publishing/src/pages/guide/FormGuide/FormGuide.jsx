@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import Button from '../../../components/Button/Button.jsx';
+import DateField from '../../../components/DateField/DateField.jsx';
 import SearchField from '../../../components/SearchField/SearchField.jsx';
+import SearchFilter from '../../../components/SearchFilter/SearchFilter.jsx';
 import Select from '../../../components/Select/Select.jsx';
 import TextField from '../../../components/TextField/TextField.jsx';
 import ComponentDoc from '../ComponentDoc/ComponentDoc.jsx';
@@ -25,7 +27,7 @@ const commonNotes = [
   '제출할 때 오류가 있으면 오류 문구를 화면에 그린 뒤(flushSync) 첫 오류 입력창으로 초점을 옮기고, 입력한 값은 지우지 않습니다.',
 ];
 
-// 컴포넌트 예제: TextField·Select·SearchField
+// 컴포넌트 예제: TextField·Select·DateField·SearchField·SearchFilter
 export default function FormGuide() {
   const [userId, setUserId] = useState('');
   const [error, setError] = useState('');
@@ -38,6 +40,8 @@ export default function FormGuide() {
     flushSync(() => setError(valid ? '' : '아이디는 영문 소문자·숫자·밑줄 6~12자로 입력해 주세요'));
     if (!valid) event.currentTarget.elements.userId.focus();
   };
+
+  const [condition, setCondition] = useState({ category: '전체', keyword: '' });
 
   const search = (event) => {
     event.preventDefault();
@@ -58,12 +62,18 @@ export default function FormGuide() {
 />`}
         props={[
           ...commonProps,
+          [
+            'type',
+            'text · password · email · tel 등',
+            'text',
+            'input의 종류. 날짜는 DateField를 씁니다.',
+          ],
           ['trailingIcon', '아이콘 이름', '없음', '오른쪽 장식 아이콘. 누르는 버튼이 아닙니다.'],
           ['그 밖', 'input 속성', '없음', 'value, onChange, readOnly, disabled 등을 전달합니다.'],
         ]}
         notes={[
           ...commonNotes,
-          '필수 항목은 required와 함께 label에 "(필수)"를 적습니다.',
+          '필수 항목은 required와 함께 label에 "(필수)"를 적습니다. 필수가 더 많은 화면은 선택 항목에만 "(선택)"을 적어도 됩니다.',
           'trailingIcon에는 달력·돋보기·화살표처럼 누르면 동작할 것 같은 아이콘을 쓰지 않습니다.',
         ]}
       >
@@ -81,7 +91,7 @@ export default function FormGuide() {
           <TextField
             label="비밀번호"
             type="password"
-            autoComplete="off"
+            autoComplete="current-password"
             placeholder="비밀번호를 입력해 주세요"
             trailingIcon="lock"
           />
@@ -151,6 +161,35 @@ export default function FormGuide() {
       </ComponentDoc>
 
       <ComponentDoc
+        name="DateField"
+        description="날짜 하나를 입력하거나 달력에서 고릅니다. 브라우저 기본 날짜 입력을 씁니다."
+        code={`<DateField
+  label="시작일"
+  max="2027-03-15"
+  value={start}
+  onChange={(event) => setStart(event.target.value)}
+/>`}
+        props={[
+          ...commonProps,
+          ['value', '2027-03-15 형식 글자', '없음', '비어 있거나 잘못된 날짜면 빈 글자입니다.'],
+          ['min, max', '2027-03-15 형식 글자', '없음', '달력에서 고를 수 있는 범위'],
+          ['그 밖', 'input 속성', '없음', 'name, onChange, disabled 등을 전달합니다.'],
+        ]}
+        notes={[
+          ...commonNotes,
+          '날짜 표기와 달력 모양은 브라우저마다 다릅니다. 폭은 144px 이상으로 둡니다.',
+          'min·max 밖의 날짜도 키보드로는 입력할 수 있으므로 제출할 때 확인합니다.',
+          '달력 버튼의 모양을 바꿀 수 없는 브라우저에서는 브라우저의 아이콘이 보입니다.',
+        ]}
+      >
+        <div className="form-guide__grid">
+          <DateField label="날짜" defaultValue="2027-03-15" />
+          <DateField label="날짜 오류" defaultValue="" errorMessage="날짜를 입력해 주세요" />
+          <DateField label="날짜 비활성" defaultValue="2027-03-15" disabled />
+        </div>
+      </ComponentDoc>
+
+      <ComponentDoc
         name="SearchField"
         description="돋보기 버튼이 있는 검색창입니다."
         code={`<form role="search" onSubmit={search}>
@@ -170,6 +209,49 @@ export default function FormGuide() {
           <SearchField label="상품명 검색" name="keyword" placeholder="상품명을 입력하세요" />
           <p role="status">{keyword ? `"${keyword}" 검색함` : '아직 검색하지 않음'}</p>
         </form>
+      </ComponentDoc>
+
+      <ComponentDoc
+        name="SearchFilter"
+        description="분류 칩과 검색창을 묶은 조건 영역입니다. 상품 찾기와 고객지원에서 씁니다."
+        code={`<SearchFilter label="상품 검색" categories={['전체', '예금', '적금']} categoryLabel="상품 분류"
+  category={category} fieldLabel="상품명" buttonLabel="상품 검색" placeholder="상품명을 입력하세요"
+  onSearch={({ category, keyword }) => search(category, keyword)} />`}
+        props={[
+          ['label', '글자', '필수', '조건 영역(form)의 이름'],
+          ['categories', '글자 배열', '필수', '분류 이름'],
+          ['categoryLabel', '글자', '필수', '분류 칩 묶음의 이름'],
+          ['category', '글자', '필수', '고른 분류. 부모가 관리합니다.'],
+          ['fieldLabel', '글자', '필수', '검색창의 이름. 화면에는 보이지 않습니다.'],
+          ['buttonLabel', '글자', '필수', '돋보기 버튼의 이름'],
+          ['placeholder', '글자', '없음', '검색창의 안내 글자'],
+          [
+            'onSearch',
+            '함수',
+            '필수',
+            '분류를 누르거나 검색하면 { category, keyword }를 받습니다.',
+          ],
+          ['그 밖', 'form 속성', '없음', 'id 등을 그대로 전달합니다.'],
+        ]}
+        notes={[
+          '분류를 누르면 입력해 둔 검색어도 함께 넘깁니다. 입력하는 동안에는 넘기지 않습니다.',
+          '767px 이하에서는 분류가 검색창 아래로 가고, 한 줄에 다 들어가지 않으면 가로로 스크롤됩니다.',
+          '결과 건수는 화면에서 role="status"로 알립니다.',
+        ]}
+      >
+        <SearchFilter
+          label="상품 검색 예제"
+          categories={['전체', '예금', '적금']}
+          categoryLabel="상품 분류 예제"
+          category={condition.category}
+          fieldLabel="상품명"
+          buttonLabel="상품 검색"
+          placeholder="상품명을 입력하세요"
+          onSearch={setCondition}
+        />
+        <p role="status">
+          분류 {condition.category}, 검색어 {condition.keyword || '없음'}
+        </p>
       </ComponentDoc>
     </GuidePage>
   );

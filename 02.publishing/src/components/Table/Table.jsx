@@ -42,19 +42,24 @@ export default function Table({
           {caption}. {summary}
         </caption>
         <colgroup>
-          {columns.map(({ key, width }) => (
-            <col key={key} style={{ width }} />
+          {columns.map(({ key, width, actions }) => (
+            <col key={key} className={actions && 'table__col--actions'} style={{ width }} />
           ))}
         </colgroup>
         <thead>
-          <tr>
-            {columns.map(({ key, label, align = 'left', sortable }) => {
+          <tr className="table__row">
+            {columns.map(({ key, label, align = 'left', sortable, actions }) => {
               const direction = sort?.key === key ? sort.direction : undefined;
+              const classes = [
+                'table__head',
+                `table__head--${align}`,
+                actions && 'table__head--actions',
+              ];
               return (
                 <th
                   key={key}
                   scope="col"
-                  className={`table__head table__head--${align}`}
+                  className={classes.filter(Boolean).join(' ')}
                   aria-sort={direction}
                 >
                   {sortable ? (
@@ -63,7 +68,9 @@ export default function Table({
                       <Icon
                         name={sortIcons[direction] ?? 'sort'}
                         size="s"
-                        className={`table__sort-icon${direction ? ' table__sort-icon--active' : ''}`}
+                        className={['table__sort-icon', direction && 'table__sort-icon--active']
+                          .filter(Boolean)
+                          .join(' ')}
                       />
                     </button>
                   ) : (
@@ -76,7 +83,7 @@ export default function Table({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.id}>
+            <tr key={row.id} className="table__row">
               {columns.map(({ key, align = 'left', tone, rowHeader, wrap, actions, render }) => {
                 const Cell = rowHeader ? 'th' : 'td';
                 const content = render ? render(row) : row[key];

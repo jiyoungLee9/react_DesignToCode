@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import AccountRow from '../../../components/AccountRow/AccountRow.jsx';
 import Button from '../../../components/Button/Button.jsx';
+import FaqItem from '../../../components/FaqItem/FaqItem.jsx';
 import KeyValue from '../../../components/KeyValue/KeyValue.jsx';
+import ResultItem from '../../../components/ResultItem/ResultItem.jsx';
 import Pagination from '../../../components/Pagination/Pagination.jsx';
 import ProductCard from '../../../components/ProductCard/ProductCard.jsx';
 import Table from '../../../components/Table/Table.jsx';
@@ -156,7 +158,7 @@ const products = [
   },
 ];
 
-// 컴포넌트 예제: Table·TableMeta·Pagination·KeyValue·AccountRow·TransactionRow·ProductCard
+// 컴포넌트 예제: Table·TableMeta·Pagination·KeyValue·AccountRow·TransactionRow·ProductCard·FaqItem·ResultItem
 export default function DataGuide() {
   const [sort, setSort] = useState(null);
   const [page, setPage] = useState(1);
@@ -304,10 +306,19 @@ export default function DataGuide() {
         code={`<KeyValue columns={2} items={[{ label: '계좌명', value: '데모 생활비 통장' }]} />`}
         props={[
           ['items', '{ label, value } 배열', '필수', '이름과 값. label은 겹치지 않게 씁니다.'],
-          ['columns', '1 · 2', '1', '한 줄에 놓을 짝의 수. 767px 이하에서는 항상 1입니다.'],
+          ['variant', 'table · list', 'table', '표 모양 · 값을 오른쪽에 맞춘 상자 모양'],
+          [
+            'columns',
+            '1 · 2',
+            '1',
+            '한 줄에 놓을 짝의 수. table에만 쓰고 767px 이하에서는 항상 1입니다.',
+          ],
           ['그 밖', 'dl 속성', '없음', 'id 등을 그대로 전달합니다.'],
         ]}
-        notes={['행과 열로 비교하는 데이터에는 Table을 씁니다.']}
+        notes={[
+          '행과 열로 비교하는 데이터에는 Table을 씁니다.',
+          'list는 확인 창처럼 좁은 곳에 씁니다. Dialog의 details도 이 모양입니다.',
+        ]}
       >
         <KeyValue
           columns={2}
@@ -318,6 +329,13 @@ export default function DataGuide() {
           ]}
         />
         <KeyValue items={[{ label: '입금합계(건수)', value: '2,100,000원 (2건)' }]} />
+        <KeyValue
+          variant="list"
+          items={[
+            { label: '받는 분', value: '김가상' },
+            { label: '이체 금액', value: '50,000원' },
+          ]}
+        />
       </ComponentDoc>
 
       <ComponentDoc
@@ -380,7 +398,7 @@ export default function DataGuide() {
         notes={[
           'li이므로 ul 안에 넣고, 날짜별로 제목과 ul을 하나씩 만듭니다.',
           '0 이상은 입금으로 표시합니다. 부호와 함께 "출금", "입금"을 숨김 글자로 넣어 스크린리더도 구분할 수 있습니다.',
-          'pc-only와 mobile-only로 감싸면 폭에 맞는 쪽만 보이고, 스크린리더도 그쪽만 읽습니다. 두 쪽에 같은 id를 쓰지 않습니다.',
+          'pc-only와 mobile-only로 감싸면 폭에 맞는 쪽만 보이고, 스크린리더도 그쪽만 읽습니다. 인쇄에는 항상 pc-only 쪽이 나옵니다. 두 쪽에 같은 id를 쓰지 않습니다.',
         ]}
       >
         <div className="pc-only">
@@ -458,6 +476,68 @@ export default function DataGuide() {
               onFavoriteChange={(next) => toggleFavorite(id, next)}
             />
           ))}
+        </ul>
+      </ComponentDoc>
+
+      <ComponentDoc
+        name="FaqItem"
+        description="자주 묻는 질문 한 줄입니다. 질문을 누르면 답변을 펼치고 접습니다."
+        code={`<ul>
+  <FaqItem question="이체 한도는 얼마인가요?" answer="한 번에 1,000,000원까지 보낼 수 있습니다." />
+</ul>`}
+        props={[
+          ['question', '글자', '필수', '질문'],
+          ['answer', '글자', '필수', '답변'],
+          ['headingLevel', '2 ~ 6', '3', '질문의 제목 단계. 화면의 제목 순서에 맞춥니다.'],
+          ['defaultExpanded', 'true · false', 'false', '처음에 펼쳐 둘지 여부'],
+          ['그 밖', 'li 속성', '없음', 'id 등을 그대로 전달합니다.'],
+        ]}
+        notes={[
+          'li이므로 ul 안에 넣습니다.',
+          '펼침 상태는 aria-expanded로 알립니다. 여러 개를 함께 펼칠 수 있습니다.',
+          '목록의 key를 바꾸면 모두 처음 상태로 돌아갑니다.',
+        ]}
+      >
+        <ul>
+          <FaqItem
+            question="이체 한도는 얼마인가요?"
+            answer="한 번에 1,000,000원까지 보낼 수 있습니다. 가상 화면이라 실제로 이체되지 않습니다."
+            headingLevel={4}
+            defaultExpanded
+          />
+          <FaqItem
+            question="예금 계좌에서는 왜 이체할 수 없나요?"
+            answer="예금과 적금은 만기까지 맡겨 두는 계좌라 이체할 수 없습니다."
+            headingLevel={4}
+          />
+        </ul>
+      </ComponentDoc>
+
+      <ComponentDoc
+        name="ResultItem"
+        description="통합검색 결과 한 줄입니다. 줄 전체가 링크의 클릭 영역입니다."
+        code={`<ul>
+  <ResultItem title="데모 목표 모으기 적금" description="목표 금액을 정하고 매달 모으는 적금" to="/products/304" />
+</ul>`}
+        props={[
+          ['title', '글자', '필수', '링크 글자'],
+          ['description', '글자', '필수', '설명'],
+          ['to', '주소', '필수', '이동할 화면'],
+          ['그 밖', 'li 속성', '없음', 'id 등을 그대로 전달합니다.'],
+        ]}
+        notes={['li이므로 ul 안에 넣습니다.']}
+      >
+        <ul>
+          <ResultItem
+            title="데모 목표 모으기 적금"
+            description="목표 금액을 정하고 매달 모으는 적금"
+            to="/products/304"
+          />
+          <ResultItem
+            title="상품 찾기"
+            description="예금과 적금을 종류와 금리로 찾아봅니다."
+            to="/products"
+          />
         </ul>
       </ComponentDoc>
     </GuidePage>
