@@ -41,8 +41,10 @@ test('Select — 키보드로 열고 고르면 닫히고 초점 유지', async (
 });
 
 test('SearchField — Enter와 돋보기 버튼이 모두 검색', async ({ page }) => {
-  const form = page.getByRole('search');
-  const input = form.getByRole('searchbox', { name: '상품명 검색' });
+  const form = page
+    .getByRole('search')
+    .filter({ has: page.getByRole('searchbox', { name: '상품명 검색' }) });
+  const input = form.getByRole('searchbox');
   await input.fill('적금');
   await page.keyboard.press('Enter');
   await expect(form.getByRole('status')).toHaveText('"적금" 검색함');

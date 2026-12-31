@@ -216,6 +216,10 @@ for (const width of [360, 1280]) {
     await page.goto('/accounts');
     const footer = page.getByRole('contentinfo');
     expect(await missedTargets(footer)).toEqual([]);
+    // 맨 위로 버튼은 두 폭 모두 본문 오른쪽 끝에 있다 (여백 360은 16, 1280은 40)
+    const { x, width: size } = await footer.getByRole('button', { name: '맨 위로' }).boundingBox();
+    const client = await page.locator('html').evaluate((html) => html.clientWidth);
+    expect(client - x - size).toBe(width === 360 ? 16 : 40);
     await footer.getByRole('button', { name: '맨 위로' }).press('Enter');
     await expect(page.locator('#main')).toBeFocused();
     expect(await page.evaluate(() => globalThis.scrollY)).toBe(0);

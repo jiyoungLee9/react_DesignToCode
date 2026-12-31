@@ -7,12 +7,17 @@ export const guides = [
   },
   { path: '/guide/foundation', name: '기초', description: 'Icon, Logo, Avatar' },
   { path: '/guide/action', name: '동작', description: 'Button, IconButton, Chip' },
-  { path: '/guide/form', name: '입력', description: 'TextField, Select, DateField, SearchField' },
+  {
+    path: '/guide/form',
+    name: '입력',
+    description: 'TextField, Select, DateField, SearchField, SearchFilter',
+  },
   { path: '/guide/feedback', name: '알림·상태', description: 'Badge, Notice, Dialog, TableState' },
   {
     path: '/guide/data',
     name: '데이터',
-    description: 'Table, TableMeta, Pagination, KeyValue, AccountRow, TransactionRow, ProductCard',
+    description:
+      'Table, TableMeta, Pagination, KeyValue, AccountRow, TransactionRow, ProductCard, FaqItem',
   },
   {
     path: '/guide/layout',

@@ -31,7 +31,14 @@ export default function Footer({ links, contact, hours, copyright, onTop, classN
           </p>
           <p className="footer__copyright">{copyright}</p>
         </div>
-        <IconButton icon="arrow-up" label="맨 위로" variant="outline" size="s" onClick={onTop} />
+        <IconButton
+          icon="arrow-up"
+          label="맨 위로"
+          variant="outline"
+          size="s"
+          className="footer__top"
+          onClick={onTop}
+        />
       </div>
     </footer>
   );

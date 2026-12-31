@@ -44,6 +44,19 @@ for (const { path, tables } of [
   });
 }
 
+test('고객지원은 펼친 답변과 조건만 인쇄', async ({ page }) => {
+  await page.goto('/support');
+  await page.getByRole('button', { name: '이체', exact: true }).click();
+  await page.getByRole('button', { name: '이체 한도는 얼마인가요?' }).click();
+  await printOn(page);
+  await expect(page.getByText('분류 이체')).toBeVisible();
+  await expect(page.locator('.faq-item__answer:visible')).toHaveCount(1);
+  await expect(page.locator('.faq-item__question:visible')).toHaveCount(2);
+  await expect(page.locator('#main :is(a, input, svg, .chip):visible')).toHaveCount(0);
+  for (const extra of await overflow(page)) expect(extra).toBeLessThanOrEqual(0);
+  expect(await pageCount(page)).toBe(1);
+});
+
 test('내 계좌와 거래내역은 A4 한 쪽에 들어감', async ({ page }) => {
   for (const path of ['/accounts', '/transactions']) {
     await page.goto(path);

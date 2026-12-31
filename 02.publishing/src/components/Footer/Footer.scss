@@ -42,6 +42,12 @@
     }
   }
 
+  &__top {
+    @media screen and (max-width: bp.$mobile-max) {
+      align-self: flex-end;
+    }
+  }
+
   &__links {
     display: flex;
     flex-wrap: wrap;

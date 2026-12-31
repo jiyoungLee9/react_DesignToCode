@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import AccountRow from '../../../components/AccountRow/AccountRow.jsx';
 import Button from '../../../components/Button/Button.jsx';
+import FaqItem from '../../../components/FaqItem/FaqItem.jsx';
 import KeyValue from '../../../components/KeyValue/KeyValue.jsx';
 import Pagination from '../../../components/Pagination/Pagination.jsx';
 import ProductCard from '../../../components/ProductCard/ProductCard.jsx';
@@ -156,7 +157,7 @@ const products = [
   },
 ];
 
-// 컴포넌트 예제: Table·TableMeta·Pagination·KeyValue·AccountRow·TransactionRow·ProductCard
+// 컴포넌트 예제: Table·TableMeta·Pagination·KeyValue·AccountRow·TransactionRow·ProductCard·FaqItem
 export default function DataGuide() {
   const [sort, setSort] = useState(null);
   const [page, setPage] = useState(1);
@@ -474,6 +475,40 @@ export default function DataGuide() {
               onFavoriteChange={(next) => toggleFavorite(id, next)}
             />
           ))}
+        </ul>
+      </ComponentDoc>
+
+      <ComponentDoc
+        name="FaqItem"
+        description="자주 묻는 질문 한 줄입니다. 질문을 누르면 답변을 펼치고 접습니다."
+        code={`<ul>
+  <FaqItem question="이체 한도는 얼마인가요?" answer="한 번에 1,000,000원까지 보낼 수 있습니다." />
+</ul>`}
+        props={[
+          ['question', '글자', '필수', '질문'],
+          ['answer', '글자', '필수', '답변'],
+          ['headingLevel', '2 ~ 6', '3', '질문의 제목 단계. 화면의 제목 순서에 맞춥니다.'],
+          ['defaultExpanded', 'true · false', 'false', '처음에 펼쳐 둘지 여부'],
+          ['그 밖', 'li 속성', '없음', 'id 등을 그대로 전달합니다.'],
+        ]}
+        notes={[
+          'li이므로 ul 안에 넣습니다.',
+          '펼침 상태는 aria-expanded로 알립니다. 여러 개를 함께 펼칠 수 있습니다.',
+          '목록의 key를 바꾸면 모두 처음 상태로 돌아갑니다.',
+        ]}
+      >
+        <ul>
+          <FaqItem
+            question="이체 한도는 얼마인가요?"
+            answer="한 번에 1,000,000원까지 보낼 수 있습니다. 가상 화면이라 실제로 이체되지 않습니다."
+            headingLevel={4}
+            defaultExpanded
+          />
+          <FaqItem
+            question="예금 계좌에서는 왜 이체할 수 없나요?"
+            answer="예금과 적금은 만기까지 맡겨 두는 계좌라 이체할 수 없습니다."
+            headingLevel={4}
+          />
         </ul>
       </ComponentDoc>
     </GuidePage>

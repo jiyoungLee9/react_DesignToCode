@@ -36,6 +36,7 @@ const paths = [
   '/products',
   '/products/302',
   '/transfer',
+  '/support',
   '/privacy',
   '/none',
   '/guide',
@@ -116,5 +117,15 @@ test('이체 오류, 확인 창, 완료 상태의 HTML 유효성', async ({ page
 
   await page.getByRole('dialog').getByRole('button', { name: '이체', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: '이체 완료' })).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+});
+
+test('고객지원의 펼친 답변과 결과 없음 상태의 HTML 유효성', async ({ page }) => {
+  await page.goto('/support');
+  await page.getByRole('button', { name: '이체 한도는 얼마인가요?' }).click();
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole('searchbox').fill('대출');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('조건에 맞는 질문이 없습니다.', { exact: true })).toBeVisible();
   expect(await problems(page)).toEqual([]);
 });

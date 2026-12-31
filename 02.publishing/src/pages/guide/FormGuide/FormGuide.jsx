@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import Button from '../../../components/Button/Button.jsx';
 import DateField from '../../../components/DateField/DateField.jsx';
 import SearchField from '../../../components/SearchField/SearchField.jsx';
+import SearchFilter from '../../../components/SearchFilter/SearchFilter.jsx';
 import Select from '../../../components/Select/Select.jsx';
 import TextField from '../../../components/TextField/TextField.jsx';
 import ComponentDoc from '../ComponentDoc/ComponentDoc.jsx';
@@ -26,7 +27,7 @@ const commonNotes = [
   '제출할 때 오류가 있으면 오류 문구를 화면에 그린 뒤(flushSync) 첫 오류 입력창으로 초점을 옮기고, 입력한 값은 지우지 않습니다.',
 ];
 
-// 컴포넌트 예제: TextField·Select·DateField·SearchField
+// 컴포넌트 예제: TextField·Select·DateField·SearchField·SearchFilter
 export default function FormGuide() {
   const [userId, setUserId] = useState('');
   const [error, setError] = useState('');
@@ -39,6 +40,8 @@ export default function FormGuide() {
     flushSync(() => setError(valid ? '' : '아이디는 영문 소문자·숫자·밑줄 6~12자로 입력해 주세요'));
     if (!valid) event.currentTarget.elements.userId.focus();
   };
+
+  const [condition, setCondition] = useState({ category: '전체', keyword: '' });
 
   const search = (event) => {
     event.preventDefault();
@@ -206,6 +209,49 @@ export default function FormGuide() {
           <SearchField label="상품명 검색" name="keyword" placeholder="상품명을 입력하세요" />
           <p role="status">{keyword ? `"${keyword}" 검색함` : '아직 검색하지 않음'}</p>
         </form>
+      </ComponentDoc>
+
+      <ComponentDoc
+        name="SearchFilter"
+        description="분류 칩과 검색창을 묶은 조건 영역입니다. 상품 찾기와 고객지원에서 씁니다."
+        code={`<SearchFilter label="상품 검색" categories={['전체', '예금', '적금']} categoryLabel="상품 분류"
+  category={category} fieldLabel="상품명" buttonLabel="상품 검색" placeholder="상품명을 입력하세요"
+  onSearch={({ category, keyword }) => search(category, keyword)} />`}
+        props={[
+          ['label', '글자', '필수', '조건 영역(form)의 이름'],
+          ['categories', '글자 배열', '필수', '분류 이름'],
+          ['categoryLabel', '글자', '필수', '분류 칩 묶음의 이름'],
+          ['category', '글자', '필수', '고른 분류. 부모가 관리합니다.'],
+          ['fieldLabel', '글자', '필수', '검색창의 이름. 화면에는 보이지 않습니다.'],
+          ['buttonLabel', '글자', '필수', '돋보기 버튼의 이름'],
+          ['placeholder', '글자', '없음', '검색창의 안내 글자'],
+          [
+            'onSearch',
+            '함수',
+            '필수',
+            '분류를 누르거나 검색하면 { category, keyword }를 받습니다.',
+          ],
+          ['그 밖', 'form 속성', '없음', 'id 등을 그대로 전달합니다.'],
+        ]}
+        notes={[
+          '분류를 누르면 입력해 둔 검색어도 함께 넘깁니다. 입력하는 동안에는 넘기지 않습니다.',
+          '767px 이하에서는 분류가 검색창 아래로 가고, 한 줄에 다 들어가지 않으면 가로로 스크롤됩니다.',
+          '결과 건수는 화면에서 role="status"로 알립니다.',
+        ]}
+      >
+        <SearchFilter
+          label="상품 검색 예제"
+          categories={['전체', '예금', '적금']}
+          categoryLabel="상품 분류 예제"
+          category={condition.category}
+          fieldLabel="상품명"
+          buttonLabel="상품 검색"
+          placeholder="상품명을 입력하세요"
+          onSearch={setCondition}
+        />
+        <p role="status">
+          분류 {condition.category}, 검색어 {condition.keyword || '없음'}
+        </p>
       </ComponentDoc>
     </GuidePage>
   );

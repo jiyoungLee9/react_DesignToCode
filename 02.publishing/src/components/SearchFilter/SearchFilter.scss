@@ -1,0 +1,58 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+
+.search-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16) var(--spacing-24);
+  align-items: center;
+  padding: var(--spacing-20) var(--spacing-24);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-subtle);
+
+  @media print {
+    display: none;
+  }
+
+  @media screen and (max-width: bp.$mobile-max) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-12);
+    padding: 0;
+    background-color: transparent;
+  }
+
+  // 767 이하에서는 한 줄로 두고 화면 양 끝까지 스크롤한다. 여백은 초점 표시가 잘리지 않게 하는 자리다
+  &__chips {
+    display: flex;
+    gap: var(--spacing-6);
+
+    @media screen and (max-width: bp.$mobile-max) {
+      margin: calc(var(--spacing-6) * -1) calc(var(--layout-grid-gutter) * -1);
+      padding: var(--spacing-6) var(--layout-grid-gutter);
+      overflow-x: auto;
+      scroll-padding-inline: var(--layout-grid-gutter);
+      scrollbar-width: none;
+    }
+  }
+
+  // 시안의 모바일 칩은 공통 Chip보다 좌우 여백이 좁다
+  &__chip {
+    @media screen and (max-width: bp.$mobile-max) {
+      padding-inline: var(--spacing-16);
+    }
+  }
+
+  // 검색창의 안내 글자가 다 보이는 폭. 이보다 좁아지면 분류 아래 줄로 내려간다
+  &__search {
+    display: flex;
+    flex: 1 1 380px;
+    gap: var(--spacing-24);
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__field {
+    flex: 1;
+    min-width: 0;
+  }
+}
