@@ -4,15 +4,16 @@ import usePageTitle from '../../hooks/usePageTitle.js';
 import './Preparing.scss';
 
 // 시안에 없는 화면. 메뉴와 바닥글 링크가 함께 쓴다.
-export default function Preparing({ title }) {
+// backTo와 backLabel은 들어온 화면으로 돌아가는 버튼이다.
+export default function Preparing({ title, backTo = '/accounts', backLabel = '내 계좌로 이동' }) {
   usePageTitle(title);
 
   return (
     <div className="preparing">
       <PageTitle title={title} />
       <p>준비 중인 화면입니다. 이 시안에서는 내 계좌, 거래내역, 상품 찾기만 볼 수 있습니다.</p>
-      <Button size="m" to="/accounts" className="preparing__link">
-        내 계좌로 이동
+      <Button size="m" to={backTo} className="preparing__link">
+        {backLabel}
       </Button>
     </div>
   );

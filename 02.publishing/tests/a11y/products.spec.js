@@ -146,6 +146,8 @@ test('상세보기 — 상품명이 제목인 준비 중 화면, 없는 상품�
     page.getByRole('navigation').getByRole('link', { name: '상품', exact: true }),
   ).toHaveAttribute('aria-current', 'true');
   await expectNoViolations(page);
+  await page.getByRole('link', { name: '상품 찾기로 이동' }).click();
+  await expect(page).toHaveURL('/products');
   await page.goto('/products/999');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('없는 페이지입니다');
   await expect(page.locator('h1')).toHaveCSS('font-size', '28px');

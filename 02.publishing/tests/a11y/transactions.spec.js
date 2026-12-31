@@ -147,10 +147,10 @@ test('결과가 없으면 안내 문구만 보임', async ({ page }) => {
   await expectNoViolations(page);
 });
 
-for (const [account, action] of [
-  [deposits[1], 'link'],
+for (const [account, action, label] of [
+  [deposits[1], 'link', '이체'],
   [savings[0], null],
-  [savings[1], 'button'],
+  [savings[1], 'button', '입금'],
 ]) {
   test(`주소의 계좌를 보여 줌 — ${account.name}`, async ({ page }) => {
     await page.goto(`/transactions?account=${account.id}`);
@@ -158,7 +158,9 @@ for (const [account, action] of [
     await expect(summary).toContainText(account.number);
     await expect(summary).toContainText(won(account.balance));
     await expect(summary.locator('a, button')).toHaveCount(action ? 1 : 0);
-    if (action) await expect(summary.getByRole(action)).toBeVisible();
+    if (action) {
+      await expect(summary.getByRole(action)).toHaveAccessibleName(`${account.name} ${label}`);
+    }
   });
 }
 

@@ -7,5 +7,6 @@ import Preparing from '../Preparing/Preparing.jsx';
 export default function ProductDetail() {
   const { id } = useParams();
   const product = products.find((item) => item.id === id);
-  return product ? <Preparing title={product.title} /> : <NotFound />;
+  if (!product) return <NotFound />;
+  return <Preparing title={product.title} backTo="/products" backLabel="상품 찾기로 이동" />;
 }

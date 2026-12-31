@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import missedTargets from './missedTargets.js';
 import AxeBuilder from '@axe-core/playwright';
 
 test.beforeEach(async ({ page }) => {
@@ -110,22 +111,7 @@ for (const width of [360, 1280]) {
   test(`Dialog — 안쪽 버튼의 클릭 영역 44×44 이상, 폭 ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 640 });
     await page.getByRole('button', { name: '이체 확인 열기' }).click();
-    const missed = await page.getByRole('dialog').evaluate((dialog) =>
-      [...dialog.querySelectorAll('button')]
-        .filter((el) => {
-          const { x, y, width: w, height: h } = el.getBoundingClientRect();
-          return [-21, 21].some((dx) =>
-            [-21, 21].some(
-              (dy) =>
-                dialog.ownerDocument
-                  .elementFromPoint(x + w / 2 + dx, y + h / 2 + dy)
-                  ?.closest('button') !== el,
-            ),
-          );
-        })
-        .map((el) => el.outerHTML),
-    );
-    expect(missed).toEqual([]);
+    expect(await missedTargets(page.getByRole('dialog'))).toEqual([]);
   });
 }
 

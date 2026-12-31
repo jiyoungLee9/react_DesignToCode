@@ -80,6 +80,31 @@ test('MobileMenu — 메뉴로 이동하면 닫히고 본문에 초점', async (
   await expect(page.locator('#main')).toBeFocused();
 });
 
+for (const [width, name] of [
+  [1280, '검색'],
+  [360, '검색'],
+  [360, '전체 메뉴'],
+]) {
+  test(`창을 연 채 뒤로 가면 닫히고 본문에 초점, 앞으로 가도 열리지 않음 — ${name}, 폭 ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/accounts');
+    await page.getByRole('link', { name: '데모 생활비 통장' }).first().click();
+    // 주소가 먼저 바뀌므로 거래내역이 그려진 뒤에 창을 연다
+    await expect(page).toHaveTitle(/^거래내역/);
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL('/accounts');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await expect(page.locator('#main')).toBeFocused();
+    await page.goForward();
+    await expect(page).toHaveURL(/\/transactions/);
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+  });
+}
+
 test('MobileMenu — 연장 안내 창을 닫으면 메뉴의 연장 버튼으로 복귀', async ({ page }) => {
   await page.setViewportSize(mobile);
   await page.goto('/accounts');
@@ -163,7 +188,7 @@ test('PageTitle — 즐겨찾기는 켜고 끄고, 파일저장은 안내, 인�
   const star = page.getByRole('button', { name: '즐겨찾기' });
   await star.click();
   await expect(star).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: '인쇄', exact: true }).click();
+  await page.getByRole('button', { name: '화면 전체 인쇄' }).first().click();
   await expect(page.locator('html')).toHaveAttribute('data-printed', 'true');
 
   await page.getByRole('button', { name: '파일저장', exact: true }).click();

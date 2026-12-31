@@ -9,6 +9,7 @@ const axeTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-p
 const pages = [
   { path: '/accounts', name: '내 계좌' },
   { path: '/transactions', name: '거래내역' },
+  { path: '/transactions?account=999', name: '거래내역', state: ' (없는 계좌)' },
   { path: '/products', name: '상품 찾기' },
   { path: '/guide', name: '컴포넌트 가이드' },
   { path: '/guide/tokens', name: '디자인 값' },
@@ -24,9 +25,9 @@ const pages = [
   { path: '/products/302', name: '데모 신규고객 적금' },
 ];
 
-for (const { path, name } of pages) {
+for (const { path, name, state = '' } of pages) {
   for (const width of widths) {
-    test(`${name} 접근성 자동 검사 — 폭 ${width}`, async ({ page }) => {
+    test(`${name}${state} 접근성 자동 검사 — 폭 ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -42,7 +43,9 @@ for (const { path, name } of pages) {
   }
 
   // KWCAG 6.4.1 (L3, 검사기준 §2-3). axe는 링크가 없어도 실패하지 않으므로 키보드로 직접 확인한다.
-  test(`${name} 건너뛰기 링크 — 첫 Tab에 보이고 Enter로 본문에 초점 이동`, async ({ page }) => {
+  test(`${name}${state} 건너뛰기 링크 — 첫 Tab에 보이고 Enter로 본문에 초점 이동`, async ({
+    page,
+  }) => {
     await page.goto(path);
     await expect(page).toHaveTitle(`${name} - 데모은행`);
     await page.keyboard.press('Tab');

@@ -79,7 +79,7 @@ export default function AccountSection({
       {/* 접기 버튼은 768 이상에만 있으므로 접힌 내용도 768 이상에서만 숨긴다 */}
       <div id={contentId} className={expanded ? undefined : 'mobile-only'}>
         {accounts.length === 0 ? (
-          <TableState message={`보유한 ${title} 계좌가 없습니다.`} />
+          <TableState role={undefined} message={`보유한 ${title} 계좌가 없습니다.`} />
         ) : (
           <>
             <div className="pc-only">

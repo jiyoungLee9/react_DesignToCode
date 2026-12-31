@@ -69,7 +69,7 @@ test('인쇄 버튼이 인쇄 창을 엶', async ({ page }) => {
       globalThis.printed += 1;
     };
   });
-  await page.getByRole('button', { name: '화면 전체 인쇄' }).first().click();
+  await section(page, '입출금').getByRole('button', { name: '화면 전체 인쇄' }).click();
   expect(await page.evaluate(() => globalThis.printed)).toBe(1);
 });
 

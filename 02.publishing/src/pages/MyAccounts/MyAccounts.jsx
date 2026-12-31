@@ -16,11 +16,13 @@ export default function MyAccounts() {
   usePageTitle('내 계좌');
   const { showUnavailable } = useOutletContext();
 
-  const transferButton = ({ name }, props) => (
-    <Button {...props} to="/transfer" aria-label={`${name} 이체`}>
-      이체
-    </Button>
-  );
+  // 버튼이 없으면 null을 주어 목록에서 조회 버튼을 보여 준다
+  const transferButton = ({ name, transferable }, props) =>
+    transferable ? (
+      <Button {...props} to="/transfer" aria-label={`${name} 이체`}>
+        이체
+      </Button>
+    ) : null;
 
   return (
     <div className="my-accounts">

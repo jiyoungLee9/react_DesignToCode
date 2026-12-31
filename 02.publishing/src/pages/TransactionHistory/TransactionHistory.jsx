@@ -16,11 +16,24 @@ import TransactionResult from './TransactionResult.jsx';
 import { describe, describeDates, initialConditions, search, validate } from './search.js';
 import './TransactionHistory.scss';
 
-// 내 계좌와 같다: 입출금은 이체, 적금은 입금, 예금은 버튼이 없다
+// 내 계좌와 같은 값과 이름을 쓴다. 정기예금처럼 둘 다 아니면 버튼이 없다
 function AccountAction({ account }) {
   const { showUnavailable } = useOutletContext();
-  if (deposits.includes(account)) return <Button to="/transfer">이체</Button>;
-  return account.payable && <Button onClick={() => showUnavailable('입금')}>입금</Button>;
+  const { name, transferable, payable } = account;
+  if (transferable) {
+    return (
+      <Button to="/transfer" aria-label={`${name} 이체`}>
+        이체
+      </Button>
+    );
+  }
+  return (
+    payable && (
+      <Button aria-label={`${name} 입금`} onClick={() => showUnavailable('입금')}>
+        입금
+      </Button>
+    )
+  );
 }
 
 // 고치는 중인 조건(draft)과 조회한 조건(applied)을 나누어, 조회를 눌렀을 때만 결과를 바꾼다

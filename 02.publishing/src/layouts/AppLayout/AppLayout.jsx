@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router';
 import Dialog from '../../components/Dialog/Dialog.jsx';
 import Footer from '../../components/Footer/Footer.jsx';
 import GNB from '../../components/GNB/GNB.jsx';
+import useNavigationClose from '../../hooks/useNavigationClose.js';
 import { footer, timeLeft } from '../../mock/bank.js';
 import { footerLinks, menu } from './menu.js';
 import './AppLayout.scss';
@@ -13,6 +14,9 @@ export default function AppLayout() {
   const { pathname } = useLocation();
   const [unavailable, setUnavailable] = useState({ open: false, name: '' });
   const showUnavailable = (name) => setUnavailable({ open: true, name });
+
+  const closeUnavailable = () => setUnavailable({ ...unavailable, open: false });
+  useNavigationClose(closeUnavailable);
 
   const items = menu.map(({ label, to, children }) => ({
     label,
@@ -45,7 +49,7 @@ export default function AppLayout() {
         open={unavailable.open}
         type="alert"
         title="시안에서는 제공하지 않습니다"
-        onClose={() => setUnavailable({ ...unavailable, open: false })}
+        onClose={closeUnavailable}
       >
         {unavailable.name} 기능은 버튼 모양만 만들었습니다.
       </Dialog>

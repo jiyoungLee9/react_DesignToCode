@@ -4,7 +4,7 @@ const missedTargets = (locator) =>
     [...root.querySelectorAll('a, button')]
       .filter((el) => el.checkVisibility())
       .filter((el) => {
-        el.scrollIntoView({ block: 'center' });
+        el.scrollIntoView({ block: 'center', inline: 'center' });
         const { x, y, width, height } = el.getBoundingClientRect();
         return [-21, 21].some((dx) =>
           [-21, 21].some(

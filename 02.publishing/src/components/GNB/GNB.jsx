@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import useNavigationClose from '../../hooks/useNavigationClose.js';
 import Button from '../Button/Button.jsx';
 import IconButton from '../IconButton/IconButton.jsx';
 import Logo from '../Logo/Logo.jsx';
@@ -22,6 +23,7 @@ export default function GNB({
   ...rest
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  useNavigationClose(() => setMenuOpen(false));
 
   return (
     <header {...rest} className={['gnb', className].filter(Boolean).join(' ')}>

@@ -117,7 +117,10 @@ test('배경 그래픽을 켜도 안내 박스와 뒤 화면의 배경색은 인
 
 test('인쇄한 뒤에도 누른 버튼에 초점이 남음', async ({ page }) => {
   await page.goto('/accounts');
-  const button = page.getByRole('button', { name: '화면 전체 인쇄' }).first();
+  const button = page
+    .locator('.table-meta')
+    .getByRole('button', { name: '화면 전체 인쇄' })
+    .first();
   await button.focus();
   await pageCount(page);
   await expect(button).toBeFocused();

@@ -198,6 +198,7 @@ export default function FeedbackGuide() {
         ]}
         notes={[
           'empty와 loading은 role="status", error는 role="alert"입니다. 새로 렌더링하기보다 미리 두고 state만 바꾸면 더 확실하게 읽힙니다.',
+          '처음부터 보이는 문구이거나 결과를 알리는 role="status"가 화면에 따로 있으면 role={undefined}로 알림을 끕니다.',
           '불러오는 동안 이전 표를 그대로 두면 그 표에만 aria-busy="true"를 줍니다. TableState는 그 밖에 둡니다. 안에 두면 문구가 읽히지 않을 수 있습니다.',
           '움직임 줄이기를 켠 사용자에게는 아이콘이 돌지 않습니다.',
         ]}
