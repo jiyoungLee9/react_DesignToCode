@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from 'react';
 // screen이 없으면 용지 폭이 768 이상일 때 인쇄하면서 창이 닫힌다
 const DESKTOP = 'screen and (not (max-width: 767px))';
 
-// 네이티브 dialog를 open으로 열고 닫는다 (Dialog·MobileMenu·FilterSheet 공용).
+// 네이티브 dialog를 open으로 열고 닫는다 (Dialog·MobileMenu·FilterSheet·SearchPanel 공용).
 // showModal()이 배경 막기, Esc 닫기, 연 버튼으로 초점 복귀를 맡는다.
 // mobileOnly를 주면 열어 둔 채 화면이 768 이상이 될 때 닫는다.
 export default function useModalDialog({ open, onClose, initialFocusRef, mobileOnly = false }) {

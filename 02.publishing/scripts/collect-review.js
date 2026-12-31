@@ -19,7 +19,7 @@ const focusable = 'a[href], button, input, select, textarea, [tabindex="0"]';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const outDir = fileURLToPath(new URL('../../01.doc/reviews/screens/evidence/', import.meta.url));
 
-const fileName = (path) => path.replace(/^\//, '').replaceAll('/', '_') || 'root';
+const fileName = (path) => path.replace(/^\//, '').replace(/[/?=&#%]/g, '_') || 'root';
 const measureOverflow = (page) =>
   page.locator('html').evaluate((html) => html.scrollWidth - html.clientWidth);
 

@@ -119,6 +119,32 @@ test('결과 화면에서 같은 검색어로 다시 검색해도 창이 닫힘'
   await expect(opener(page)).toBeFocused();
 });
 
+test('같은 검색어를 창에서 다시 검색 — 입력창이 결과와 맞고 방문 기록이 쌓이지 않음', async ({
+  page,
+}) => {
+  await page.goto('/search?q=적금');
+  const input = page.locator('#main').getByRole('searchbox');
+  const before = await page.evaluate('history.length');
+  await input.fill('대출');
+  await opener(page).click();
+  await panel(page).getByRole('searchbox').fill('적금');
+  await page.keyboard.press('Enter');
+  await expect(panel(page)).toBeHidden();
+  await expect(input).toHaveValue('적금');
+  await expect(status(page)).toContainText("'적금' 검색 결과");
+  await input.press('Enter');
+  await expect(input).toBeFocused();
+  expect(await page.evaluate('history.length')).toBe(before);
+});
+
+test('결과 화면의 자주 묻는 질문을 키보드로 펼침', async ({ page }) => {
+  await page.goto('/search?q=적금');
+  const question = page.locator('#main button[aria-expanded]').first();
+  await question.press('Enter');
+  await expect(question).toHaveAttribute('aria-expanded', 'true');
+  await expectNoViolations(page);
+});
+
 test('검색어 없이 검색하면 안내와 추천 검색어를 보여 줌', async ({ page }) => {
   await page.goto('/accounts');
   await opener(page).click();

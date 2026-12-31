@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import Dialog from '../../components/Dialog/Dialog.jsx';
 import Footer from '../../components/Footer/Footer.jsx';
 import GNB from '../../components/GNB/GNB.jsx';
 import SearchPanel from '../../components/SearchPanel/SearchPanel.jsx';
 import useNavigationClose from '../../hooks/useNavigationClose.js';
+import useSearchNavigate from '../../hooks/useSearchNavigate.js';
 import { footer, timeLeft } from '../../mock/bank.js';
 import { suggestedKeywords } from '../../mock/search.js';
 import searchPath from '../../utils/searchPath.js';
@@ -17,7 +18,7 @@ const suggestions = suggestedKeywords.map((label) => ({ label, to: searchPath(la
 // 화면에서는 useOutletContext()의 showUnavailable('파일저장')으로 같은 창을 띄운다.
 export default function AppLayout() {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
+  const searchNavigate = useSearchNavigate();
   const [searchOpen, setSearchOpen] = useState(false);
   const [unavailable, setUnavailable] = useState({ open: false, name: '' });
   const showUnavailable = (name) => setUnavailable({ open: true, name });
@@ -59,7 +60,7 @@ export default function AppLayout() {
         open={searchOpen}
         placeholder="상품, 메뉴, 혜택 등을 검색해 보세요"
         suggestions={suggestions}
-        onSearch={(keyword) => navigate(searchPath(keyword))}
+        onSearch={searchNavigate}
         onClose={() => setSearchOpen(false)}
       />
       <Dialog

@@ -143,8 +143,11 @@ for (const path of ['/support', '/products']) {
     test(`검색창의 안내 글자가 잘리지 않음 — ${path}, 폭 ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
-      const room = await page.getByRole('searchbox').evaluate((input) => {
+      const room = await page.getByRole('searchbox').evaluate(async (input) => {
         const { ownerDocument } = input;
+        // 글꼴이 바뀌는 중에 재면 분류 칩과 글자 폭이 달라 결과가 흔들린다
+        input.getBoundingClientRect();
+        await ownerDocument.fonts.ready;
         const style = ownerDocument.defaultView.getComputedStyle(input);
         const context = ownerDocument.createElement('canvas').getContext('2d');
         context.font = style.font;

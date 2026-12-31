@@ -1,10 +1,13 @@
-import { useNavigate, useSearchParams } from 'react-router';
+import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import FaqItem from '../../components/FaqItem/FaqItem.jsx';
 import ResultItem from '../../components/ResultItem/ResultItem.jsx';
 import SearchField from '../../components/SearchField/SearchField.jsx';
 import SuggestedKeywords from '../../components/SuggestedKeywords/SuggestedKeywords.jsx';
 import TableState from '../../components/TableState/TableState.jsx';
+import useNavigationClose from '../../hooks/useNavigationClose.js';
 import usePageTitle from '../../hooks/usePageTitle.js';
+import useSearchNavigate from '../../hooks/useSearchNavigate.js';
 import PageHeader from '../../layouts/PageHeader/PageHeader.jsx';
 import { faqs } from '../../mock/faqs.js';
 import { products } from '../../mock/products.js';
@@ -18,9 +21,12 @@ const suggestions = suggestedKeywords.map((label) => ({ label, to: searchPath(la
 
 // 통합검색 결과. 검색어는 주소의 q에 있다 (/search?q=환전).
 export default function SearchResult() {
-  const navigate = useNavigate();
+  const searchNavigate = useSearchNavigate();
   const [params] = useSearchParams();
   const keyword = (params.get('q') ?? '').trim();
+  const [text, setText] = useState(keyword);
+  // 이동할 때마다 입력창을 검색어에 맞춘다. 고치다 만 글자가 다른 결과 위에 남지 않게 한다
+  useNavigationClose(() => setText(keyword));
   usePageTitle(keyword ? `'${keyword}' 검색 결과` : '검색 결과');
 
   const result = search({ products, benefits, menus, faqs }, keyword);
@@ -35,16 +41,15 @@ export default function SearchResult() {
         className="search-result__form"
         onSubmit={(event) => {
           event.preventDefault();
-          navigate(searchPath(new FormData(event.currentTarget).get('q')));
+          searchNavigate(text);
         }}
       >
-        {/* 검색어가 바뀌면 key가 바뀌어 입력창도 새 검색어로 바뀐다 */}
         <SearchField
-          key={keyword}
           name="q"
           label="검색어"
           placeholder="상품, 메뉴, 혜택 등을 검색해 보세요"
-          defaultValue={keyword}
+          value={text}
+          onChange={(event) => setText(event.target.value)}
         />
       </form>
       <div className="search-result__body">
