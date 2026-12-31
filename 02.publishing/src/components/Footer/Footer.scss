@@ -25,6 +25,11 @@
       flex-direction: column;
       gap: var(--spacing-16);
       padding-block: var(--spacing-24) var(--spacing-32);
+
+      // Netlify 무료 배포는 화면 오른쪽 아래에 배지(높이 64)를 고정한다. 맨 위로 버튼이 가리지 않게 띄운다
+      :root:has(#nl-badge-frame) & {
+        padding-bottom: var(--spacing-80);
+      }
     }
 
     @media print {
