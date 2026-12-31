@@ -1,0 +1,23 @@
+# Netlify 배포 설정. main에 병합하면 자동으로 배포된다.
+# 02.publishing이 바뀌지 않은 커밋(문서만 수정)은 Netlify가 배포를 건너뛴다.
+# 이 파일만 고쳤을 때는 Netlify 화면의 Trigger deploy로 직접 배포한다.
+
+[build]
+  base = "02.publishing"
+  command = "npm run build"
+  publish = "dist" # base 기준 경로
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# /transfer처럼 주소로 바로 접속하거나 새로 고쳐도 화면이 열리게 한다. 실제로 있는 파일은 그대로 제공한다.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# 가상 은행을 실제 은행으로 오해하지 않도록 검색 결과에서 제외한다.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

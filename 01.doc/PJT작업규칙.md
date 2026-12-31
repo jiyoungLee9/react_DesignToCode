@@ -113,7 +113,7 @@ AI 제안 / 대상 파일·코드 위치 / 추천 이유:
 | 작업 브랜치 | 날짜별 브랜치 `work/YYYYMMDD` |
 | commit 작성자 | GitHub noreply 이메일 (개인 이메일이 공개 이력에 남지 않게) |
 | 제외 파일 | 루트 `.gitignore`: `01.doc/reviews/screens/`(리뷰 스크린샷), node_modules, dist, Playwright 결과, .env, 로그, 개인 편집기·AI 설정(`.claude/settings.local.json`), OS·Office 임시 파일. `.claude/settings.json`·skills·agents는 저장소에 포함한다 |
-| 사이트 호스팅 | 미정 (GitHub Pages는 후보) |
+| 사이트 호스팅 | Netlify, 화면 시연용 (**결정** 2026-12-31, 프로젝트정보 D-15). `main`에 병합하면 자동 배포. 연결과 배포는 담당자가 함 |
 
 ### 브랜치 운영 — 날짜별 브랜치
 
@@ -272,3 +272,4 @@ git branch -a
 | --- | --- |
 | 2026-12-24 | 처음 작성 (이전 개인 프로젝트의 작업규칙에서 일반 규칙만 가져옴) |
 | 2026-12-31 | §8 교차검증이 검사기준 6절을 가리키게 함 (UI-20261231-09) |
+| 2026-12-31 | §7 사이트 호스팅을 Netlify로 결정 (프로젝트정보 D-15) |
