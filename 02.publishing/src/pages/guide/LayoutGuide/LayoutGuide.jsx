@@ -119,6 +119,7 @@ export default function LayoutGuide() {
           '메뉴 항목은 MenuItem이 그립니다.',
           '열면 닫기 버튼으로 초점이 가고, 닫으면 메뉴 버튼으로 돌아갑니다.',
           '열어 둔 채 화면이 768px 이상이 되면 닫히고 초점은 본문으로 갑니다.',
+          '열어 둔 채 뒤로 가기 등으로 화면을 옮기면 GNB가 닫습니다(useNavigationClose). GNB 없이 쓸 때는 부모가 닫습니다.',
         ]}
       >
         <p className="mobile-only">위 GNB 예제의 메뉴 버튼을 눌러 봅니다.</p>

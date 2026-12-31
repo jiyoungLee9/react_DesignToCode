@@ -47,6 +47,7 @@ export default function FeedbackGuide() {
         code={`<Badge tone="success">완료</Badge>
 <Badge tone="rise" variant="outline">+5.00%</Badge>`}
         props={[
+          ['children', '글자', '필수', '배지에 보이는 글자'],
           [
             'tone',
             'brand · neutral · danger · success · warning · rise · fall',

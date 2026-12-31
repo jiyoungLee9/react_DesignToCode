@@ -59,6 +59,12 @@ export default function FormGuide() {
 />`}
         props={[
           ...commonProps,
+          [
+            'type',
+            'text · password · email · tel 등',
+            'text',
+            'input의 종류. 날짜는 DateField를 씁니다.',
+          ],
           ['trailingIcon', '아이콘 이름', '없음', '오른쪽 장식 아이콘. 누르는 버튼이 아닙니다.'],
           ['그 밖', 'input 속성', '없음', 'value, onChange, readOnly, disabled 등을 전달합니다.'],
         ]}
