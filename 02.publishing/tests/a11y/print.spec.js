@@ -57,6 +57,24 @@ test('고객지원은 펼친 답변과 조건만 인쇄', async ({ page }) => {
   expect(await pageCount(page)).toBe(1);
 });
 
+test('검색 결과는 결과와 펼친 답변만 인쇄', async ({ page }) => {
+  await page.goto('/search?q=이체');
+  await page.getByRole('button', { name: '이체 한도는 얼마인가요?' }).click();
+  for (const width of paperWidths) {
+    await printOn(page, width);
+    await expect(page.getByText(/^'이체' 검색 결과 총 \d+건$/)).toBeVisible();
+    await expect(page.locator('.result-item:visible')).not.toHaveCount(0);
+    await expect(page.locator('.faq-item__answer:visible')).toHaveCount(1);
+    await expect(page.locator('#main :is(input, svg, .chip, nav):visible')).toHaveCount(0);
+    for (const extra of await overflow(page)) expect(extra).toBeLessThanOrEqual(0);
+  }
+
+  await page.goto('/search?q=대출');
+  await expect(page.getByText('검색 결과가 없습니다.')).toBeVisible();
+  await expect(page.getByText('이런 검색어를 추천드려요').filter({ visible: true })).toHaveCount(0);
+  expect(await pageCount(page)).toBe(1);
+});
+
 test('내 계좌와 거래내역은 A4 한 쪽에 들어감', async ({ page }) => {
   for (const path of ['/accounts', '/transactions']) {
     await page.goto(path);

@@ -47,7 +47,9 @@ export default function SearchPanel({
           aria-labelledby={id}
           onSubmit={(event) => {
             event.preventDefault();
-            onSearch(text.trim());
+            // 검색어가 없으면 이동하지 않고 이어서 입력하게 한다
+            if (text.trim()) onSearch(text.trim());
+            else inputRef.current.focus();
           }}
         >
           <SearchField

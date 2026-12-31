@@ -145,14 +145,31 @@ test('결과 화면의 자주 묻는 질문을 키보드로 펼침', async ({ pa
   await expectNoViolations(page);
 });
 
-test('검색어 없이 검색하면 안내와 추천 검색어를 보여 줌', async ({ page }) => {
+test('검색어 없이 검색하면 이동하지 않고 입력창에 초점', async ({ page }) => {
   await page.goto('/accounts');
   await opener(page).click();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/search\?q=$/);
+  const input = panel(page).getByRole('searchbox');
+  for (const word of ['', '  ']) {
+    await input.fill(word);
+    await panel(page).getByRole('button', { name: '검색' }).click();
+    await expect(input).toBeFocused();
+    await expect(page).toHaveURL(/\/accounts$/);
+  }
+
+  await page.goto('/search?q=적금');
+  const field = page.locator('#main').getByRole('searchbox');
+  await field.fill('');
+  await page.locator('#main').getByRole('button', { name: '검색' }).click();
+  await expect(field).toBeFocused();
+  await expect(status(page)).toContainText("'적금' 검색 결과");
+});
+
+test('검색어 없는 주소로 열면 안내와 추천 검색어를 보여 줌', async ({ page }) => {
+  await page.goto('/search');
   await expect(status(page)).toHaveText('검색어를 입력해 주세요.');
   await expect(page.locator('#main').getByRole('link', { name: '나라사랑' })).toBeVisible();
   await expect(results(page)).toHaveCount(0);
+  await expectNoViolations(page);
 });
 
 test('결과 화면의 클릭 영역과 긴 검색어 넘침 없음', async ({ page }) => {

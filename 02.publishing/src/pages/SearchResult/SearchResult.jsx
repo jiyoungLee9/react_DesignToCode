@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import FaqItem from '../../components/FaqItem/FaqItem.jsx';
 import ResultItem from '../../components/ResultItem/ResultItem.jsx';
@@ -24,6 +24,7 @@ export default function SearchResult() {
   const searchNavigate = useSearchNavigate();
   const [params] = useSearchParams();
   const keyword = (params.get('q') ?? '').trim();
+  const inputRef = useRef(null);
   const [text, setText] = useState(keyword);
   // 이동할 때마다 입력창을 검색어에 맞춘다. 고치다 만 글자가 다른 결과 위에 남지 않게 한다
   useNavigationClose(() => setText(keyword));
@@ -41,10 +42,13 @@ export default function SearchResult() {
         className="search-result__form"
         onSubmit={(event) => {
           event.preventDefault();
-          searchNavigate(text);
+          // 검색어가 없으면 이동하지 않고 이어서 입력하게 한다
+          if (text.trim()) searchNavigate(text);
+          else inputRef.current.focus();
         }}
       >
         <SearchField
+          ref={inputRef}
           name="q"
           label="검색어"
           placeholder="상품, 메뉴, 혜택 등을 검색해 보세요"
