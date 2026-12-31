@@ -44,7 +44,7 @@
 ## Figma
 
 - 파일: DEMO-design-public- (`7p2vidoeEYnWVp7t9ZNubU`). page: `01.Design_token`, `02.Component`, `03.Page`
-- 화면: PC 1440 3개(`Page/MyAccounts`·`Page/TransactionHistory`·`Page/ProductFinder`), 모바일 360 5개 + 767 확인용 1개(`Mobile/…`)
+- 화면: PC 1440 6개(`Page/MyAccounts`·`Page/TransactionHistory`·`Page/ProductFinder`·`Page/Transfer`·`Page/Transfer_complete`·`Page/Support`), 모바일 360 10개 + 767 확인용 1개(`Mobile/…`)
 - 변수 컬렉션: Primitives, Color, Dimension(Value·Mobile 모드), Typography. 변수 code syntax는 `var(--그룹-이름)`
 - 규칙은 `figma-design-rules` Skill, 프로젝트 값(page·폰트·목업·공통값·컴포넌트 이름)은 디자인 명세
 - 디자인 원본은 이 Figma 파일 하나다. Figma가 바뀌면 코드 반영은 작업규칙 §10
