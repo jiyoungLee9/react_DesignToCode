@@ -29,6 +29,7 @@
 | 리뷰 리포트 | `01.doc/reviews/review-report-YYYYMMDD.md` (스크린샷 `01.doc/reviews/screens/`는 git 제외) |
 | 환경구성가이드 (OS·Node·패키지·MCP·재현 절차) | `01.doc/환경구성가이드.md` |
 | 구현 소스 | `02.publishing/` |
+| 배포 설정 (Netlify, 화면 시연용. 연결과 배포는 담당자가 함) | `netlify.toml` |
 
 ## 기술 기준 (요약 — 상세는 프로젝트 정보, 코드규칙)
 

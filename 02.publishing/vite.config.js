@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// SCSS는 Vite가 sass 패키지로 처리한다. 호스팅 base 경로는 배포 방식을 정할 때 지정한다.
+// SCSS는 Vite가 sass 패키지로 처리한다. 주소의 맨 위(/)에 배포하므로 base는 기본값을 쓴다 (루트 netlify.toml).
 export default defineConfig({
   plugins: [react()],
   build: {
