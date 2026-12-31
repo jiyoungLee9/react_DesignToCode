@@ -163,15 +163,15 @@ test('PageTitle — 즐겨찾기는 켜고 끄고, 파일저장은 안내, 인�
   const star = page.getByRole('button', { name: '즐겨찾기' });
   await star.click();
   await expect(star).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: '인쇄' }).click();
+  await page.getByRole('button', { name: '인쇄', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-printed', 'true');
 
-  await page.getByRole('button', { name: '파일저장' }).click();
+  await page.getByRole('button', { name: '파일저장', exact: true }).click();
   const notice = page.getByRole('dialog', { name: '시안에서는 제공하지 않습니다' });
   await expect(notice).toContainText('파일저장');
   await expectNoViolations(page);
   await notice.getByRole('button', { name: '확인' }).click();
-  await expect(page.getByRole('button', { name: '파일저장' })).toBeFocused();
+  await expect(page.getByRole('button', { name: '파일저장', exact: true })).toBeFocused();
 });
 
 test('Breadcrumb — 상위 메뉴로 이동, 767 이하에서는 숨김', async ({ page }) => {

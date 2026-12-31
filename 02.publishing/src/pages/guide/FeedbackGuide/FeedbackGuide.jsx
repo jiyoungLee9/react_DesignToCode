@@ -110,7 +110,7 @@ export default function FeedbackGuide() {
           <Notice
             title="여러 항목"
             items={[
-              '계좌번호를 선택하면 거래내역을 볼 수 있습니다.',
+              '조회를 누르면 거래내역을 볼 수 있습니다.',
               '해지한 계좌는 목록에 표시되지 않습니다.',
             ]}
           />

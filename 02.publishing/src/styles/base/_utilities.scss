@@ -10,16 +10,29 @@
   white-space: nowrap;
 }
 
-// PC의 표와 모바일의 목록처럼 구조가 다른 두 모양을 함께 렌더링하고 하나만 보여 준다.
+// PC의 표와 모바일의 목록처럼 구조가 다른 두 모양을 함께 렌더링하고 하나만 보여 준다. 인쇄에는 PC의 표가 나온다.
 // display: none이라 스크린리더도 보이는 쪽만 읽는다
 .pc-only {
-  @media (max-width: bp.$mobile-max) {
+  @media screen and (max-width: bp.$mobile-max) {
     display: none;
   }
 }
 
 .mobile-only {
-  @media not all and (max-width: bp.$mobile-max) {
+  @media not screen and (max-width: bp.$mobile-max) {
+    display: none;
+  }
+}
+
+// 누르는 방법 안내처럼 종이에 필요 없는 글자와, 화면의 입력창을 대신하는 인쇄용 글자
+.screen-only {
+  @media print {
+    display: none;
+  }
+}
+
+.print-only {
+  @media not print {
     display: none;
   }
 }

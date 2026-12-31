@@ -63,8 +63,8 @@ export default function MyAccounts() {
         <h2 className="my-accounts__empty-title">외화 계좌</h2>
         <p className="my-accounts__empty-message">보유한 외화 계좌가 없습니다.</p>
       </section>
-      {/* 거래내역으로 가는 방법이 폭마다 달라 첫 문장이 다르다 */}
-      <div className="pc-only">
+      {/* 거래내역으로 가는 방법이 폭마다 달라 첫 문장이 다르고, 종이에는 필요 없다 */}
+      <div className="pc-only screen-only">
         <Notice title="알아두세요" items={['조회를 누르면 거래내역을 볼 수 있습니다.', ...notes]} />
       </div>
       <div className="mobile-only">
@@ -72,6 +72,9 @@ export default function MyAccounts() {
           title="알아두세요"
           items={['계좌를 선택하면 거래내역을 볼 수 있습니다.', ...notes]}
         />
+      </div>
+      <div className="print-only">
+        <Notice title="알아두세요" items={notes} />
       </div>
     </div>
   );

@@ -1,0 +1,67 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.transaction-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-16);
+
+  @media screen and (max-width: bp.$mobile-max) {
+    gap: var(--spacing-24);
+  }
+
+  &__pc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-16);
+
+    @media print {
+      gap: var(--spacing-8);
+    }
+  }
+
+  // 인쇄에서 조회 조건 입력창과 쪽 번호를 대신한다
+  &__condition {
+    @include type.text-style('body-m-regular');
+  }
+
+  &__totals {
+    display: grid;
+    gap: var(--spacing-8);
+    margin-bottom: var(--spacing-24);
+    padding: var(--spacing-16);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-subtle);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__total {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-8);
+    justify-content: space-between;
+  }
+
+  &__total-label {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__total-amount {
+    @include type.text-style('body-m-semibold');
+  }
+
+  &__day + &__day {
+    margin-top: var(--spacing-20);
+  }
+
+  &__date {
+    @include type.text-style('body-s-medium');
+
+    color: var(--color-text-secondary);
+  }
+}

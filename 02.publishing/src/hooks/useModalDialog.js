@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from 'react';
 
 // styles/abstracts/_breakpoints.scss의 $mobile-max와 같은 값 (JS에서는 Sass 변수를 쓸 수 없다)
-const DESKTOP = 'not all and (max-width: 767px)';
+// screen이 없으면 용지 폭이 768 이상일 때 인쇄하면서 창이 닫힌다
+const DESKTOP = 'screen and (not (max-width: 767px))';
 
 // 네이티브 dialog를 open으로 열고 닫는다 (Dialog·MobileMenu·FilterSheet 공용).
 // showModal()이 배경 막기, Esc 닫기, 연 버튼으로 초점 복귀를 맡는다.

@@ -21,6 +21,7 @@ const pages = [
   // 준비 중 화면. /support·/privacy·/terms·/accessibility도 같은 컴포넌트라 하나만 본다
   { path: '/transfer', name: '이체' },
   { path: '/none', name: '없는 페이지' },
+  { path: '/products/302', name: '데모 신규고객 적금' },
 ];
 
 for (const { path, name } of pages) {

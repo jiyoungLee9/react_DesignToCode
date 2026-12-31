@@ -17,9 +17,14 @@
     align-items: center;
     min-height: var(--layout-gnb-height);
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       gap: 0;
       padding-right: var(--spacing-6);
+    }
+
+    @media print {
+      min-height: 0;
+      padding-block: var(--spacing-8);
     }
   }
 
@@ -28,7 +33,7 @@
 
     flex-shrink: 0;
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       margin-right: auto;
     }
   }
@@ -36,7 +41,11 @@
   &__nav {
     flex: 1;
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
+      display: none;
+    }
+
+    @media print {
       display: none;
     }
   }
@@ -51,7 +60,11 @@
     gap: var(--spacing-8);
     align-items: center;
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
+      display: none;
+    }
+
+    @media print {
       display: none;
     }
   }

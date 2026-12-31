@@ -1,0 +1,89 @@
+@use '../../styles/abstracts/typography' as type;
+
+.filter-fields {
+  &--bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-12) var(--spacing-24);
+  }
+
+  &--sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-20);
+  }
+
+  &__period {
+    flex: 1 1 auto;
+  }
+
+  &__row {
+    &--bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-12);
+      align-items: center;
+    }
+
+    &--sheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spacing-8);
+    }
+  }
+
+  &__label {
+    @include type.text-style('body-m-semibold');
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-6);
+  }
+
+  &__range {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-8);
+    align-items: center;
+  }
+
+  &__date {
+    &--bar {
+      width: 144px;
+    }
+
+    // 폭이 좁아 둘이 나란히 들어가지 않으면 줄을 바꾼다
+    &--sheet {
+      flex: 1 0 144px;
+    }
+  }
+
+  &__tilde {
+    @include type.text-style('body-m-regular');
+
+    color: var(--color-text-secondary);
+  }
+
+  &__message {
+    @include type.text-style('caption-regular');
+
+    display: flex;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-6);
+    color: var(--color-text-danger);
+  }
+
+  &__message-icon {
+    color: var(--color-icon-danger);
+  }
+
+  // 자리가 모자라면 거래 구분과 조회 버튼이 함께 다음 줄로 간다
+  &__end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-12) var(--spacing-24);
+    align-items: flex-start;
+  }
+}

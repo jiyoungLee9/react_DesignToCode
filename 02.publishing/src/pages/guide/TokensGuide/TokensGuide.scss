@@ -49,7 +49,7 @@
     display: none;
     color: var(--color-text-secondary);
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       display: block;
     }
   }
@@ -59,7 +59,7 @@
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: var(--spacing-24) var(--spacing-16);
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     }
   }

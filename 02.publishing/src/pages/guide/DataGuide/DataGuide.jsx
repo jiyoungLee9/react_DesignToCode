@@ -380,7 +380,7 @@ export default function DataGuide() {
         notes={[
           'li이므로 ul 안에 넣고, 날짜별로 제목과 ul을 하나씩 만듭니다.',
           '0 이상은 입금으로 표시합니다. 부호와 함께 "출금", "입금"을 숨김 글자로 넣어 스크린리더도 구분할 수 있습니다.',
-          'pc-only와 mobile-only로 감싸면 폭에 맞는 쪽만 보이고, 스크린리더도 그쪽만 읽습니다. 두 쪽에 같은 id를 쓰지 않습니다.',
+          'pc-only와 mobile-only로 감싸면 폭에 맞는 쪽만 보이고, 스크린리더도 그쪽만 읽습니다. 인쇄에는 항상 pc-only 쪽이 나옵니다. 두 쪽에 같은 id를 쓰지 않습니다.',
         ]}
       >
         <div className="pc-only">

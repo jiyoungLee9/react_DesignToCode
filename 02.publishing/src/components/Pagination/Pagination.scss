@@ -3,13 +3,17 @@
 @use '../../styles/abstracts/typography' as type;
 
 .pagination {
+  @media print {
+    display: none;
+  }
+
   // 767 이하는 칸이 44라 간격을 두면 360에서 7칸이 넘친다
   &__list {
     display: flex;
     gap: var(--spacing-4);
     justify-content: center;
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       gap: 0;
     }
   }

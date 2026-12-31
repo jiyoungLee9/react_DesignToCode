@@ -16,9 +16,15 @@
     box-shadow: var(--shadow-card);
   }
 
-  @media (max-width: bp.$mobile-max) {
+  @media screen and (max-width: bp.$mobile-max) {
     gap: var(--spacing-12);
     padding: var(--spacing-16);
+  }
+
+  @media print {
+    gap: var(--spacing-12);
+    padding: var(--spacing-16);
+    break-inside: avoid;
   }
 
   &__top {
@@ -64,7 +70,12 @@
     border-radius: var(--radius-lg);
     background-color: var(--color-bg-brand-subtle);
 
-    @media (max-width: bp.$mobile-max) {
+    @media print {
+      padding: 0;
+      background-color: transparent;
+    }
+
+    @media screen and (max-width: bp.$mobile-max) {
       display: flex;
       gap: var(--spacing-4);
       align-items: baseline;
@@ -77,7 +88,7 @@
     display: grid;
     gap: var(--spacing-2);
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       display: flex;
       flex-shrink: 0;
       gap: var(--spacing-4);
@@ -105,7 +116,7 @@
     gap: var(--spacing-4);
     color: var(--color-text-tertiary);
 
-    @media (max-width: bp.$mobile-max) {
+    @media screen and (max-width: bp.$mobile-max) {
       flex: 1;
       order: -1;
     }

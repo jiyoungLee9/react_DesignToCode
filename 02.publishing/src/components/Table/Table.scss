@@ -3,10 +3,26 @@
 
 .table-scroll {
   overflow-x: auto;
+
+  @media print {
+    overflow: visible;
+  }
 }
 
 .table {
   width: 100%;
+
+  &__row {
+    break-inside: avoid;
+  }
+
+  // 버튼만 있는 열은 열 너비까지 함께 없애야 표 오른쪽이 비지 않는다
+  &__col--actions,
+  &__head--actions {
+    @media print {
+      display: none;
+    }
+  }
 
   &__head {
     @include type.text-style('body-m-semibold');
@@ -17,6 +33,11 @@
     background-color: var(--color-bg-subtle);
     color: var(--color-text-secondary);
     white-space: nowrap;
+
+    @media print {
+      height: 36px;
+      padding: var(--spacing-6) var(--spacing-12);
+    }
   }
 
   &__sort {
@@ -29,6 +50,13 @@
 
   &__sort-icon {
     color: var(--color-icon-secondary);
+
+    // 정렬한 열의 화살표는 줄 순서를 알 수 있게 남긴다
+    &:not(&--active) {
+      @media print {
+        display: none;
+      }
+    }
 
     &--active {
       color: var(--color-icon-primary);
@@ -44,6 +72,11 @@
     border-bottom: var(--border-width-thin) solid var(--color-border-default);
     background-color: var(--color-bg-surface);
     white-space: nowrap;
+
+    @media print {
+      height: 36px;
+      padding: var(--spacing-6) var(--spacing-12);
+    }
 
     &--strong {
       font-weight: var(--font-weight-semibold);
@@ -69,6 +102,10 @@
 
     &--actions {
       padding: var(--spacing-8) var(--spacing-12);
+
+      @media print {
+        display: none;
+      }
     }
   }
 

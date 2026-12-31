@@ -21,12 +21,13 @@ export default function SectionHeader({
   const Heading = `h${headingLevel}`;
 
   return (
-    <div
-      {...rest}
-      className={['section-header', `section-header--${size}`, className].filter(Boolean).join(' ')}
-    >
+    <div {...rest} className={['section-header', className].filter(Boolean).join(' ')}>
       <div className="section-header__text">
-        <Heading className="section-header__title">
+        <Heading
+          className={['section-header__title', size === 'm' && 'section-header__title--m']
+            .filter(Boolean)
+            .join(' ')}
+        >
           {title}
           {count !== undefined && (
             <>

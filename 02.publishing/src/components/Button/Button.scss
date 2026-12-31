@@ -13,6 +13,11 @@ $hover: ':hover:not(:disabled, [aria-disabled="true"])';
   text-align: center;
   white-space: nowrap;
 
+  // 종이에서는 누를 수 없다
+  @media print {
+    display: none;
+  }
+
   // 고대비 모드에서만 보이는 경계. secondary는 테두리가 있고, 초점 표시(전역 outline)는 덮지 않는다
   &:not(:focus-visible, .button--secondary) {
     outline: 1px solid transparent;

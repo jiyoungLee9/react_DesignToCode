@@ -10,7 +10,7 @@ import { formatNumber } from '../../utils/format.js';
 import sortRows from '../../utils/sortRows.js';
 import './AccountSection.scss';
 
-// 받는 쪽(거래내역 화면의 계좌 선택)은 WBS 3.2에서 만든다
+// 거래내역 화면이 account로 계좌를 고른다
 const historyOf = ({ id }) => `/transactions?account=${id}`;
 
 function HistoryButton({ account, ...rest }) {

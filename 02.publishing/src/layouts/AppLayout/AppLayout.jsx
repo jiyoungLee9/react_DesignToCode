@@ -17,7 +17,8 @@ export default function AppLayout() {
   const items = menu.map(({ label, to, children }) => ({
     label,
     to,
-    current: pathname === to ? 'page' : children?.includes(pathname),
+    current:
+      pathname === to ? 'page' : children?.includes(pathname) || pathname.startsWith(`${to}/`),
   }));
 
   // 버튼이 화면 아래에 남으므로 초점도 본문 처음으로 옮긴다

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import Button from '../../../components/Button/Button.jsx';
+import DateField from '../../../components/DateField/DateField.jsx';
 import SearchField from '../../../components/SearchField/SearchField.jsx';
 import Select from '../../../components/Select/Select.jsx';
 import TextField from '../../../components/TextField/TextField.jsx';
@@ -25,7 +26,7 @@ const commonNotes = [
   '제출할 때 오류가 있으면 오류 문구를 화면에 그린 뒤(flushSync) 첫 오류 입력창으로 초점을 옮기고, 입력한 값은 지우지 않습니다.',
 ];
 
-// 컴포넌트 예제: TextField·Select·SearchField
+// 컴포넌트 예제: TextField·Select·DateField·SearchField
 export default function FormGuide() {
   const [userId, setUserId] = useState('');
   const [error, setError] = useState('');
@@ -81,7 +82,7 @@ export default function FormGuide() {
           <TextField
             label="비밀번호"
             type="password"
-            autoComplete="off"
+            autoComplete="current-password"
             placeholder="비밀번호를 입력해 주세요"
             trailingIcon="lock"
           />
@@ -147,6 +148,35 @@ export default function FormGuide() {
             defaultValue=""
             disabled
           />
+        </div>
+      </ComponentDoc>
+
+      <ComponentDoc
+        name="DateField"
+        description="날짜 하나를 입력하거나 달력에서 고릅니다. 브라우저 기본 날짜 입력을 씁니다."
+        code={`<DateField
+  label="시작일"
+  max="2027-03-15"
+  value={start}
+  onChange={(event) => setStart(event.target.value)}
+/>`}
+        props={[
+          ...commonProps,
+          ['value', '2027-03-15 형식 글자', '없음', '비어 있거나 잘못된 날짜면 빈 글자입니다.'],
+          ['min, max', '2027-03-15 형식 글자', '없음', '달력에서 고를 수 있는 범위'],
+          ['그 밖', 'input 속성', '없음', 'name, onChange, disabled 등을 전달합니다.'],
+        ]}
+        notes={[
+          ...commonNotes,
+          '날짜 표기와 달력 모양은 브라우저마다 다릅니다. 폭은 144px 이상으로 둡니다.',
+          'min·max 밖의 날짜도 키보드로는 입력할 수 있으므로 제출할 때 확인합니다.',
+          '달력 버튼의 모양을 바꿀 수 없는 브라우저에서는 브라우저의 아이콘이 보입니다.',
+        ]}
+      >
+        <div className="form-guide__grid">
+          <DateField label="날짜" defaultValue="2027-03-15" />
+          <DateField label="날짜 오류" defaultValue="" errorMessage="날짜를 입력해 주세요" />
+          <DateField label="날짜 비활성" defaultValue="2027-03-15" disabled />
         </div>
       </ComponentDoc>
 

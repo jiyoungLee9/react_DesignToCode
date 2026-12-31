@@ -5,6 +5,7 @@ import RootLayout from './layouts/RootLayout/RootLayout.jsx';
 import MyAccounts from './pages/MyAccounts/MyAccounts.jsx';
 import Preparing from './pages/Preparing/Preparing.jsx';
 import NotFound from './pages/NotFound/NotFound.jsx';
+import ProductDetail from './pages/ProductDetail/ProductDetail.jsx';
 import ProductFinder from './pages/ProductFinder/ProductFinder.jsx';
 import TransactionHistory from './pages/TransactionHistory/TransactionHistory.jsx';
 import ActionGuide from './pages/guide/ActionGuide/ActionGuide.jsx';
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/accounts" element={<MyAccounts />} />
           <Route path="/transactions" element={<TransactionHistory />} />
           <Route path="/products" element={<ProductFinder />} />
+          <Route path="/products/:id" element={<ProductDetail />} />
           {/* 화면이 없는 메뉴와 링크. 화면을 만들면 element만 바꾼다 */}
           <Route path="/transfer" element={<Preparing title="이체" />} />
           <Route path="/support" element={<Preparing title="고객지원" />} />

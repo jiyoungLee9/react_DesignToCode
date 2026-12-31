@@ -113,7 +113,7 @@ for (const width of [360, 768]) {
     await page.route('**/src/mock/accounts.js*', (route) =>
       route.fulfill({
         contentType: 'text/javascript',
-        body: "export const asOf = ''; export const deposits = []; export const savings = [];",
+        body: `export const asOf = '${asOf}'; export const deposits = []; export const savings = [];`,
       }),
     );
     await page.setViewportSize({ width, height: 900 });

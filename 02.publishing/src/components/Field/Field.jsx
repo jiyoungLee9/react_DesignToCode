@@ -2,7 +2,7 @@ import { useId } from 'react';
 import Icon from '../Icon/Icon.jsx';
 import './Field.scss';
 
-// TextField·Select가 함께 쓰는 틀: 레이블, 도움말, 오류 문구를 입력 요소와 연결한다.
+// TextField·Select·DateField가 함께 쓰는 틀: 레이블, 도움말, 오류 문구를 입력 요소와 연결한다.
 // children은 입력 요소에 줄 속성을 받아 입력 요소를 그리는 함수다.
 export default function Field({
   id,

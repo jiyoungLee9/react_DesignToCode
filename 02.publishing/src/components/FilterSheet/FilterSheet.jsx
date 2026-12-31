@@ -43,7 +43,7 @@ export default function FilterSheet({
         </h2>
         <IconButton icon="close" label="닫기" onClick={() => onClose()} />
       </div>
-      <form className="filter-sheet__form" onSubmit={handleSubmit}>
+      <form className="filter-sheet__form" noValidate onSubmit={handleSubmit}>
         {children}
         <Button type="submit">{submitLabel}</Button>
       </form>

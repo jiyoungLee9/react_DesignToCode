@@ -1,0 +1,89 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.product-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-16);
+
+  @media screen and (max-width: bp.$mobile-max) {
+    gap: var(--spacing-24);
+  }
+
+  &__bar {
+    display: flex;
+    gap: var(--spacing-8);
+    align-items: center;
+  }
+
+  &__title {
+    @include type.text-style('heading-h4');
+  }
+
+  &__count {
+    @include type.text-style('body-m-medium');
+
+    flex: 1;
+    color: var(--color-text-brand);
+
+    @media screen and (max-width: bp.$mobile-max) {
+      @include type.text-style('body-l-semibold');
+
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__sorts {
+    display: flex;
+    gap: var(--spacing-6);
+    margin-right: var(--spacing-8);
+
+    @media print {
+      display: none;
+    }
+  }
+
+  &__size {
+    width: 140px;
+
+    @media print {
+      display: none;
+    }
+  }
+
+  &__sort {
+    width: 128px;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-40);
+
+    @media print {
+      gap: var(--spacing-12);
+    }
+
+    @media screen and (max-width: bp.$mobile-max) {
+      gap: var(--spacing-24);
+    }
+  }
+
+  // 인쇄에서 정렬 버튼과 검색창, 쪽 번호를 대신한다
+  &__condition {
+    @include type.text-style('body-m-regular');
+  }
+
+  // 최소 폭 328이 들어가는 만큼 열이 늘어난다. 화면 폭 704부터 2열, 1080부터 3열
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 328px), 1fr));
+    gap: var(--layout-grid-gutter);
+
+    // 용지에는 328 두 칸이 들어가지 않는다
+    @media print {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-12);
+    }
+  }
+}

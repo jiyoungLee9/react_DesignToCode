@@ -7,7 +7,13 @@
   margin-inline: auto;
   padding-inline: var(--layout-grid-gutter);
 
-  @media (max-width: bp.$mobile-max) {
+  @media screen and (max-width: bp.$mobile-max) {
     max-width: none;
+  }
+
+  // 좌우 여백은 용지 여백이 맡는다
+  @media print {
+    max-width: none;
+    padding-inline: 0;
   }
 }
