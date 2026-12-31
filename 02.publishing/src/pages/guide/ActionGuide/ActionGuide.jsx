@@ -167,6 +167,12 @@ export default function ActionGuide() {
           ['children', '글자', '필수', '칩에 보이는 글자'],
           ['selected', 'true · false', 'false', '선택 상태. 부모가 관리합니다.'],
           ['size', 'm · s', 'm', '40 · 32px. 767px 이하에서는 모두 44px입니다.'],
+          [
+            'to',
+            '주소',
+            '없음',
+            '주면 이동 링크가 됩니다. 추천 검색어에 씁니다. selected는 쓰지 않습니다.',
+          ],
           ['그 밖', 'button 속성', '없음', 'disabled, onClick, aria-* 등을 그대로 전달합니다.'],
         ]}
         notes={[

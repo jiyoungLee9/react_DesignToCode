@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import Button from '../Button/Button.jsx';
 import Chip from '../Chip/Chip.jsx';
 import SearchField from '../SearchField/SearchField.jsx';
 import './SearchFilter.scss';
@@ -59,21 +58,14 @@ export default function SearchFilter({
       }}
     >
       <div className="pc-only">{chips}</div>
-      <div className="search-filter__search">
-        <SearchField
-          label={fieldLabel}
-          buttonLabel={buttonLabel}
-          placeholder={placeholder}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          className="search-filter__field"
-        />
-        <div className="pc-only">
-          <Button type="submit" size="m">
-            검색
-          </Button>
-        </div>
-      </div>
+      <SearchField
+        label={fieldLabel}
+        buttonLabel={buttonLabel}
+        placeholder={placeholder}
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+        className="search-filter__field"
+      />
       <div className="mobile-only">{chips}</div>
     </form>
   );

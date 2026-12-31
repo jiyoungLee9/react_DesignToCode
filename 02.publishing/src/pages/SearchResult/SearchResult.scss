@@ -1,0 +1,83 @@
+@use '../../styles/abstracts/breakpoints' as bp;
+@use '../../styles/abstracts/typography' as type;
+
+.search-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-40);
+
+  @media screen and (max-width: bp.$mobile-max) {
+    gap: var(--spacing-24);
+  }
+
+  @media print {
+    gap: var(--spacing-20);
+  }
+
+  &__form {
+    padding: var(--spacing-20) var(--spacing-24);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-subtle);
+
+    @media screen and (max-width: bp.$mobile-max) {
+      padding: 0;
+      background-color: transparent;
+    }
+
+    @media print {
+      display: none;
+    }
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-40);
+
+    @media screen and (max-width: bp.$mobile-max) {
+      gap: var(--spacing-32);
+    }
+
+    @media print {
+      gap: var(--spacing-20);
+    }
+  }
+
+  // 띄어쓰기 없는 긴 검색어도 줄바꿈되게 한다
+  &__summary {
+    @include type.text-style('body-l-medium');
+
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  &__section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-16);
+
+    @media screen and (max-width: bp.$mobile-max) {
+      gap: var(--spacing-12);
+    }
+  }
+
+  &__bar {
+    display: flex;
+    gap: var(--spacing-8);
+    align-items: center;
+  }
+
+  &__title {
+    @include type.text-style('heading-h4');
+  }
+
+  &__count {
+    @include type.text-style('body-m-medium');
+
+    color: var(--color-text-brand);
+  }
+
+  &__list {
+    border-top: var(--border-width-thin) solid var(--color-border-strong);
+  }
+}

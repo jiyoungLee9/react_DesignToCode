@@ -42,7 +42,7 @@ export default function GNB({
             ))}
           </ul>
         </nav>
-        <IconButton icon="search" label="검색" onClick={onSearch} />
+        <IconButton icon="search" label="검색" aria-haspopup="dialog" onClick={onSearch} />
         <div className="gnb__session">
           {login ? (
             <>

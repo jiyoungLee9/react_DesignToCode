@@ -37,6 +37,8 @@ const paths = [
   '/products/302',
   '/transfer',
   '/support',
+  '/search?q=적금',
+  '/search?q=대출',
   '/privacy',
   '/none',
   '/guide',

@@ -87,7 +87,7 @@
 
   &__submit {
     grid-area: submit;
-    place-self: start;
+    place-self: start end;
     min-width: 200px;
 
     @media screen and (max-width: bp.$mobile-max) {

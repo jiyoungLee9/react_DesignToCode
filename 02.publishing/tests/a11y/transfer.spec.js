@@ -183,6 +183,14 @@ for (const width of [360, 1280]) {
       'href',
       '/transactions?account=102',
     );
+    // 버튼은 768 이상에서 가운데, 767 이하에서 폭을 모두 쓴다
+    const inner = await page.locator('.transfer-result__actions').evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const first = el.firstElementChild.getBoundingClientRect();
+      const last = el.lastElementChild.getBoundingClientRect();
+      return Math.round(first.left - box.left - (box.right - last.right));
+    });
+    expect(inner).toBe(0);
     await expectNoViolations(page);
     expect(await missedTargets(page.locator('main'))).toEqual([]);
 
@@ -215,5 +223,19 @@ for (const width of [360, 767, 768, 1280]) {
     const amount = await top(field(page, '금액(원)'));
     if (width < 768) expect(notice).toBeGreaterThan(amount);
     else expect(notice).toBeLessThan(amount);
+  });
+}
+
+for (const [width, side] of [
+  [1280, 'end'],
+  [360, 'full'],
+]) {
+  test(`버튼 자리가 시안과 같음, 폭 ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/transfer');
+    const button = await page.getByRole('button', { name: '이체하기' }).boundingBox();
+    const fields = await page.locator('.transfer-form__fields').boundingBox();
+    expect(button.x + button.width).toBeCloseTo(fields.x + fields.width, 0);
+    expect(button.width).toBeCloseTo(side === 'full' ? fields.width : 200, 0);
   });
 }

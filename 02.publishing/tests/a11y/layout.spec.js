@@ -25,6 +25,8 @@ const pages = [
   { path: '/guide/layout', name: '화면 공통 컴포넌트 예제' },
   { path: '/transfer', name: '이체' },
   { path: '/support', name: '고객지원' },
+  { path: '/search?q=적금', name: "'적금' 검색 결과" },
+  { path: '/search?q=대출', name: "'대출' 검색 결과", state: ' (결과 없음)' },
   // 준비 중 화면. /terms·/accessibility도 같은 컴포넌트라 하나만 본다
   { path: '/privacy', name: '개인정보처리방침' },
   { path: '/none', name: '없는 페이지' },

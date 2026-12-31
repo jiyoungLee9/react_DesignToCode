@@ -6,7 +6,7 @@
 ## 프로젝트
 
 - Figma 디자인을 React 코드로 옮기는 **AI 작업방식(D2C, design to code)** 을 Skill·규칙 문서·Agent로 정립하고, 그 결과를 공개 포트폴리오로 보여 주는 개인 프로젝트
-- 대상 화면: 가상 은행 **"데모은행"** 의 인터넷뱅킹 5개 화면(내 계좌, 거래내역, 상품 찾기, 이체, 고객지원)과 공통 컴포넌트. PC와 모바일
+- 대상 화면: 가상 은행 **"데모은행"** 의 인터넷뱅킹 5개 화면(내 계좌, 거래내역, 상품 찾기, 이체, 고객지원), 통합검색(창과 결과 화면), 공통 컴포넌트. PC와 모바일
 - **가상 은행이며 실제 금융 서비스가 아니다.** 은행명·로고·고객명·계좌·금액은 모두 가상 데이터다
 - AI 도구: **Claude Code 중심**. 반응형·웹접근성·시맨틱은 필요할 때 다른 모델로 교차검증한다 (모델 미특정, 읽기 전용, 작업규칙 §8). 특정 도구 전용 문서(AGENTS.md 등)는 만들지 않는다
 - 역할: 담당자(퍼블리셔)가 UI를 설계·승인·결과 확인하고, AI가 제안·구현·검증·기록한다 (작업규칙 §1)
@@ -44,7 +44,7 @@
 ## Figma
 
 - 파일: DEMO-design-public- (`7p2vidoeEYnWVp7t9ZNubU`). page: `01.Design_token`, `02.Component`, `03.Page`
-- 화면: PC 1440 6개(`Page/MyAccounts`·`Page/TransactionHistory`·`Page/ProductFinder`·`Page/Transfer`·`Page/Transfer_complete`·`Page/Support`), 모바일 360 10개 + 767 확인용 1개(`Mobile/…`)
+- 화면: PC 1440 8개(`Page/MyAccounts`·`Page/TransactionHistory`·`Page/ProductFinder`·`Page/Transfer`·`Page/Transfer_complete`·`Page/Support`·`Page/Search_open`·`Page/SearchResult`), 모바일 360 13개 + 767 확인용 1개(`Mobile/…`)
 - 변수 컬렉션: Primitives, Color, Dimension(Value·Mobile 모드), Typography. 변수 code syntax는 `var(--그룹-이름)`
 - 규칙은 `figma-design-rules` Skill, 프로젝트 값(page·폰트·목업·공통값·컴포넌트 이름)은 디자인 명세
 - 디자인 원본은 이 Figma 파일 하나다. Figma가 바뀌면 코드 반영은 작업규칙 §10

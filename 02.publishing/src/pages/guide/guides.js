@@ -17,11 +17,12 @@ export const guides = [
     path: '/guide/data',
     name: '데이터',
     description:
-      'Table, TableMeta, Pagination, KeyValue, AccountRow, TransactionRow, ProductCard, FaqItem',
+      'Table, TableMeta, Pagination, KeyValue, AccountRow, TransactionRow, ProductCard, FaqItem, ResultItem',
   },
   {
     path: '/guide/layout',
     name: '화면 공통',
-    description: 'GNB, MobileMenu, Footer, Breadcrumb, PageTitle, SectionHeader, FilterSheet',
+    description:
+      'GNB, MobileMenu, Footer, Breadcrumb, PageTitle, SectionHeader, FilterSheet, SearchPanel, SuggestedKeywords',
   },
 ];

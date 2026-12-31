@@ -3,6 +3,7 @@ import AccountRow from '../../../components/AccountRow/AccountRow.jsx';
 import Button from '../../../components/Button/Button.jsx';
 import FaqItem from '../../../components/FaqItem/FaqItem.jsx';
 import KeyValue from '../../../components/KeyValue/KeyValue.jsx';
+import ResultItem from '../../../components/ResultItem/ResultItem.jsx';
 import Pagination from '../../../components/Pagination/Pagination.jsx';
 import ProductCard from '../../../components/ProductCard/ProductCard.jsx';
 import Table from '../../../components/Table/Table.jsx';
@@ -157,7 +158,7 @@ const products = [
   },
 ];
 
-// 컴포넌트 예제: Table·TableMeta·Pagination·KeyValue·AccountRow·TransactionRow·ProductCard·FaqItem
+// 컴포넌트 예제: Table·TableMeta·Pagination·KeyValue·AccountRow·TransactionRow·ProductCard·FaqItem·ResultItem
 export default function DataGuide() {
   const [sort, setSort] = useState(null);
   const [page, setPage] = useState(1);
@@ -508,6 +509,34 @@ export default function DataGuide() {
             question="예금 계좌에서는 왜 이체할 수 없나요?"
             answer="예금과 적금은 만기까지 맡겨 두는 계좌라 이체할 수 없습니다."
             headingLevel={4}
+          />
+        </ul>
+      </ComponentDoc>
+
+      <ComponentDoc
+        name="ResultItem"
+        description="통합검색 결과 한 줄입니다. 줄 전체가 링크의 클릭 영역입니다."
+        code={`<ul>
+  <ResultItem title="데모 목표 모으기 적금" description="목표 금액을 정하고 매달 모으는 적금" to="/products/304" />
+</ul>`}
+        props={[
+          ['title', '글자', '필수', '링크 글자'],
+          ['description', '글자', '필수', '설명'],
+          ['to', '주소', '필수', '이동할 화면'],
+          ['그 밖', 'li 속성', '없음', 'id 등을 그대로 전달합니다.'],
+        ]}
+        notes={['li이므로 ul 안에 넣습니다.']}
+      >
+        <ul>
+          <ResultItem
+            title="데모 목표 모으기 적금"
+            description="목표 금액을 정하고 매달 모으는 적금"
+            to="/products/304"
+          />
+          <ResultItem
+            title="상품 찾기"
+            description="예금과 적금을 종류와 금리로 찾아봅니다."
+            to="/products"
           />
         </ul>
       </ComponentDoc>

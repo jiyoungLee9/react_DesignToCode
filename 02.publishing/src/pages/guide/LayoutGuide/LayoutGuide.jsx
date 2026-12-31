@@ -6,7 +6,9 @@ import FilterSheet from '../../../components/FilterSheet/FilterSheet.jsx';
 import Footer from '../../../components/Footer/Footer.jsx';
 import GNB from '../../../components/GNB/GNB.jsx';
 import PageTitle from '../../../components/PageTitle/PageTitle.jsx';
+import SearchPanel from '../../../components/SearchPanel/SearchPanel.jsx';
 import SectionHeader from '../../../components/SectionHeader/SectionHeader.jsx';
+import SuggestedKeywords from '../../../components/SuggestedKeywords/SuggestedKeywords.jsx';
 import ComponentDoc from '../ComponentDoc/ComponentDoc.jsx';
 import Example from '../Example/Example.jsx';
 import GuidePage from '../GuidePage/GuidePage.jsx';
@@ -26,15 +28,21 @@ const links = [
   { label: '접근성 안내', to: here },
   { label: '고객지원', to: here },
 ];
+const keywords = [
+  { label: '신규가입', to: here },
+  { label: '환전', to: here },
+];
 const types = ['전체', '입금', '출금'];
 
-// 컴포넌트 예제: GNB·MobileMenu·Footer·Breadcrumb·PageTitle·SectionHeader·FilterSheet
+// 컴포넌트 예제: GNB·MobileMenu·Footer·Breadcrumb·PageTitle·SectionHeader·FilterSheet·SearchPanel·SuggestedKeywords
 export default function LayoutGuide() {
   const [login, setLogin] = useState(true);
   const [pressed, setPressed] = useState('');
   const [bookmarked, setBookmarked] = useState(false);
   const [expanded, setExpanded] = useState(true);
   const [filterOpen, setFilterOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [keyword, setKeyword] = useState('');
   const [type, setType] = useState('전체');
   const [result, setResult] = useState('');
   const [downloaded, setDownloaded] = useState(false);
@@ -312,6 +320,62 @@ export default function LayoutGuide() {
             </div>
           </fieldset>
         </FilterSheet>
+      </ComponentDoc>
+
+      <ComponentDoc
+        name="SearchPanel"
+        description="위쪽 메뉴의 검색 버튼이 여는 통합검색 창입니다. 화면 위에서 열리고 뒤 화면은 어둡게 덮습니다."
+        code={`<SearchPanel open={open} placeholder="상품, 메뉴, 혜택 등을 검색해 보세요"
+  suggestions={[{ label: '환전', to: '/search?q=환전' }]}
+  onSearch={(keyword) => navigate(searchPath(keyword))} onClose={() => setOpen(false)} />`}
+        props={[
+          ['open', 'true · false', '필수', '열림. 부모가 관리합니다.'],
+          ['placeholder', '글자', '없음', '검색창의 안내 글자'],
+          ['suggestions', '배열', '필수', '추천 검색어. { label, to }'],
+          [
+            'onSearch',
+            '함수',
+            '필수',
+            '돋보기를 누르거나 Enter를 눌렀을 때 검색어를 받습니다. 자동으로 닫히지 않습니다.',
+          ],
+          ['onClose', '함수', '필수', '닫기 버튼과 Esc'],
+          ['그 밖', 'dialog 속성', '없음', 'id 등을 그대로 전달합니다.'],
+        ]}
+        notes={[
+          '열면 검색창으로 초점이 가고, 닫으면 연 버튼으로 돌아갑니다. 다시 열면 검색창은 비어 있습니다.',
+          '화면을 옮기면 닫히도록 부모에서 useNavigationClose를 함께 씁니다.',
+        ]}
+      >
+        <Example title="눌러 보기">
+          <Button variant="secondary" size="m" onClick={() => setSearchOpen(true)}>
+            통합검색 열기
+          </Button>
+          <span role="status">{keyword && `'${keyword}' 검색함`}</span>
+        </Example>
+        <SearchPanel
+          open={searchOpen}
+          placeholder="상품, 메뉴, 혜택 등을 검색해 보세요"
+          suggestions={keywords}
+          onSearch={(text) => {
+            setKeyword(text);
+            setSearchOpen(false);
+          }}
+          onClose={() => setSearchOpen(false)}
+        />
+      </ComponentDoc>
+
+      <ComponentDoc
+        name="SuggestedKeywords"
+        description="추천 검색어입니다. 통합검색 창과 검색 결과가 없는 화면에서 씁니다."
+        code={`<SuggestedKeywords items={[{ label: '환전', to: '/search?q=환전' }]} />`}
+        props={[
+          ['title', '글자', '이런 검색어를 추천드려요', '목록의 제목'],
+          ['items', '배열', '필수', '{ label, to }'],
+          ['그 밖', 'div 속성', '없음', 'id 등을 그대로 전달합니다.'],
+        ]}
+        notes={['누르면 화면이 바뀌므로 버튼이 아니라 링크입니다.']}
+      >
+        <SuggestedKeywords items={keywords} />
       </ComponentDoc>
     </GuidePage>
   );

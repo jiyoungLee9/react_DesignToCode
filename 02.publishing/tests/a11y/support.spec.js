@@ -83,7 +83,7 @@ test('검색 — 질문과 답변에서 찾고 분류와 함께 적용', async (
   await expect(status(page)).toHaveText("'만 기' 검색 결과, 전체 질문 1건을 보여 줍니다.");
 
   await input(page).fill('인쇄');
-  await form(page).getByRole('button', { name: '검색', exact: true }).click();
+  await form(page).getByRole('button', { name: '질문 검색' }).click();
   await expect(questions(page)).toHaveText(['거래내역을 인쇄할 수 있나요?']);
 
   await chip(page, '계좌').click();

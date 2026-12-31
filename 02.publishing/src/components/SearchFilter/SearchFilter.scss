@@ -43,16 +43,8 @@
   }
 
   // 검색창의 안내 글자가 다 보이는 폭. 이보다 좁아지면 분류 아래 줄로 내려간다
-  &__search {
-    display: flex;
-    flex: 1 1 380px;
-    gap: var(--spacing-24);
-    align-items: center;
-    min-width: 0;
-  }
-
   &__field {
-    flex: 1;
+    flex: 1 1 300px;
     min-width: 0;
   }
 }

@@ -63,7 +63,7 @@ for (const viewport of [{ width: 1280, height: 900 }, mobile]) {
   });
 }
 
-test('검색 — Enter, 돋보기, 검색 버튼, 띄어쓰기 무시', async ({ page }) => {
+test('검색 — Enter, 돋보기, 띄어쓰기 무시', async ({ page }) => {
   await input(page).fill('차곡자유');
   await input(page).press('Enter');
   await expect(titles(page)).toHaveText(['데모 차곡 자유적금']);
@@ -73,7 +73,7 @@ test('검색 — Enter, 돋보기, 검색 버튼, 띄어쓰기 무시', async ({
   await expect(cards(page)).toHaveCount(2);
 
   await input(page).fill('');
-  await form(page).getByRole('button', { name: '검색', exact: true }).click();
+  await input(page).press('Enter');
   await expect(cards(page)).toHaveCount(7);
 });
 
@@ -154,7 +154,7 @@ test('상세보기 — 상품명이 제목인 준비 중 화면, 없는 상품�
 });
 
 for (const [width, order] of [
-  [1280, ['전체', '예금', '적금', '개인사업자', 'INPUT', '상품 검색', '검색', '추천순']],
+  [1280, ['전체', '예금', '적금', '개인사업자', 'INPUT', '상품 검색', '추천순']],
   [360, ['INPUT', '상품 검색', '전체', '예금', '적금', '개인사업자', 'SELECT']],
 ]) {
   test(`Tab 순서가 화면과 같음, 폭 ${width}`, async ({ page }) => {
