@@ -5,7 +5,11 @@ import AxeBuilder from '@axe-core/playwright';
 // axe는 KWCAG 2.2 33개 항목 중 자동 판정 가능한 일부만 본다. 나머지는 리뷰어·수동 확인.
 // 실행 태그: wcag + best-practice (검사기준 §1). skip-link·heading-order·region 등은 best-practice에만 있다.
 const widths = [360, 767, 768, 1024, 1280, 1920, 2560];
+// 평소(test:a11y)에는 모양이 바뀌는 768의 양쪽을 대표하는 두 폭만 axe로 본다. 나머지 폭과 가이드는 @full
+const quickWidths = [360, 1280];
 const axeTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+const overflowOf = (page) =>
+  page.locator('html').evaluate((html) => html.scrollWidth - html.clientWidth);
 const pages = [
   { path: '/accounts', name: '내 계좌' },
   { path: '/transactions', name: '거래내역' },
@@ -26,8 +30,11 @@ const pages = [
 ];
 
 for (const { path, name, state = '' } of pages) {
+  const isGuide = path.startsWith('/guide');
+
   for (const width of widths) {
-    test(`${name}${state} 접근성 자동 검사 — 폭 ${width}`, async ({ page }) => {
+    const tag = isGuide || !quickWidths.includes(width) ? '@full' : [];
+    test(`${name}${state} 접근성 자동 검사 — 폭 ${width}`, { tag }, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -35,28 +42,36 @@ for (const { path, name, state = '' } of pages) {
       const results = await new AxeBuilder({ page }).withTags(axeTags).analyze();
       expect(results.violations).toEqual([]);
 
-      const overflow = await page
-        .locator('html')
-        .evaluate((html) => html.scrollWidth - html.clientWidth);
-      expect(overflow).toBe(0);
+      expect(await overflowOf(page)).toBe(0);
     });
   }
 
-  // KWCAG 6.4.1 (L3, 검사기준 §2-3). axe는 링크가 없어도 실패하지 않으므로 키보드로 직접 확인한다.
-  test(`${name}${state} 건너뛰기 링크 — 첫 Tab에 보이고 Enter로 본문에 초점 이동`, async ({
-    page,
-  }) => {
+  test(`${name}${state} 넘침 없음 — 폭 7개`, { tag: isGuide ? '@full' : [] }, async ({ page }) => {
     await page.goto(path);
-    await expect(page).toHaveTitle(`${name} - 데모은행`);
-    await page.keyboard.press('Tab');
-
-    const skipLink = page.getByRole('link', { name: '본문 바로가기' });
-    await expect(skipLink).toBeFocused();
-    await expect(skipLink).toBeInViewport({ ratio: 1 });
-
-    await page.keyboard.press('Enter');
-    await expect(page.locator('#main')).toBeFocused();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(() => overflowOf(page), { message: `폭 ${width}` }).toBe(0);
+    }
   });
+
+  // KWCAG 6.4.1 (L3, 검사기준 §2-3). axe는 링크가 없어도 실패하지 않으므로 키보드로 직접 확인한다.
+  test(
+    `${name}${state} 건너뛰기 링크 — 첫 Tab에 보이고 Enter로 본문에 초점 이동`,
+    { tag: isGuide ? '@full' : [] },
+    async ({ page }) => {
+      await page.goto(path);
+      await expect(page).toHaveTitle(`${name} - 데모은행`);
+      await page.keyboard.press('Tab');
+
+      const skipLink = page.getByRole('link', { name: '본문 바로가기' });
+      await expect(skipLink).toBeFocused();
+      await expect(skipLink).toBeInViewport({ ratio: 1 });
+
+      await page.keyboard.press('Enter');
+      await expect(page.locator('#main')).toBeFocused();
+    },
+  );
 }
 
 test('첫 주소는 내 계좌로 가고, 첫 Tab은 건너뛰기 링크', async ({ page }) => {

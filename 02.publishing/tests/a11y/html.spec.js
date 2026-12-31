@@ -49,12 +49,16 @@ const paths = [
 
 for (const path of paths) {
   for (const width of [360, 1280]) {
-    test(`${path} HTML 유효성, 폭 ${width}`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(path);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      expect(await problems(page)).toEqual([]);
-    });
+    test(
+      `${path} HTML 유효성, 폭 ${width}`,
+      { tag: path.startsWith('/guide') ? '@full' : [] },
+      async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(path);
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        expect(await problems(page)).toEqual([]);
+      },
+    );
   }
 }
 

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import missedTargets from './missedTargets.js';
+import missedTargets from '../a11y/missedTargets.js';
 import AxeBuilder from '@axe-core/playwright';
 
 test.beforeEach(async ({ page }) => {

@@ -37,8 +37,8 @@
 - 반응형: **PC 기준(데스크톱 퍼스트)**. 전환 기준 768 하나(768 이상 PC, 767 이하 모바일), `max-width` 미디어쿼리. Figma Dimension 변수의 Mobile 모드 값은 767 이하에서 같은 이름의 CSS 변수 값만 바꾼다
 - 점검 폭: 360 · 767 · 768 · 1024 · 1280 · 1920 · 1920 초과 (1280은 점검 폭이며 전환 기준이 아님)
 - 접근성: **KWCAG 2.2** (33개 검사항목, 검사기준)
-- 지원 브라우저: Chrome·Edge 최신은 직접 확인, Firefox·WebKit은 자동 검사만 (D-01). WBS 4.3 전까지 검증은 Chromium 기준임을 보고에 표시
-- 실행 (`02.publishing/`에서): `npm ci` 설치, `npm run dev` → http://localhost:5173/, `npm run build`(먼저 `clean`), `npm run preview`. 검사: `npm run check`(ESLint·Stylelint·html-validate·Prettier), `npm run test:a11y`(Playwright + axe, 점검 폭 7개, Chromium). 리뷰 증거: `npm run review:collect -- <주소>`. Node 24.15.0 이상. 상세·문제 해결은 환경구성가이드
+- 지원 브라우저: Chrome·Edge 최신. 자동 검사는 Chromium으로만 하고 Firefox·Safari는 검사하지 않음 (D-01). 보고에 Chromium 기준임을 표시
+- 실행 (`02.publishing/`에서): `npm ci` 설치, `npm run dev` → http://localhost:5173/, `npm run build`(먼저 `clean`), `npm run preview`. 검사: `npm run check`(ESLint·Stylelint·html-validate·Prettier), 수정 중에는 고친 화면만 `npx playwright test <파일 이름>`, 작업을 마칠 때 `npm run test:a11y`(업무 화면), 단계 완료·전달 전에 `npm run test:full`(가이드와 점검 폭 7개 모두). Playwright + axe, Chromium. 리뷰 증거: `npm run review:collect -- <주소>`. Node 24.15.0 이상. 상세·문제 해결은 환경구성가이드
 - 패키지: npm, 정확한 버전 고정(`.npmrc`), react-router, `sass` 1.x(2.x는 Vite 지원 범위 밖). 경로에 한글이 있을 수 있어 Vite `emptyOutDir`는 끄고 `clean` 스크립트를 쓴다. 줄바꿈은 `.gitattributes`로 LF 고정
 
 ## Figma

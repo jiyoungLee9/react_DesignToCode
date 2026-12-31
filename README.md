@@ -5,7 +5,7 @@ Figma 디자인을 React 코드로 옮기는 **AI 작업방식(Design to Code)**
 
 > **가상 은행입니다.** "데모은행"은 실제 금융 서비스가 아니며, 은행명·로고·고객명·계좌번호·금액은 모두 가상 데이터입니다.
 
-> 현재 단계: 업무 화면 구현. CSS 변수·공통 layout·리뷰 Agent와 기초·동작·입력·알림·데이터·화면 공통(메뉴·바닥글 등) 컴포넌트, 컴포넌트 가이드 화면(`/guide`)을 만들었고, 업무 화면 3개와 인쇄용 스타일을 마쳤습니다. 다음은 전체 리뷰입니다.
+> 현재 단계: 검수. CSS 변수·공통 layout·리뷰 Agent와 기초·동작·입력·알림·데이터·화면 공통(메뉴·바닥글 등) 컴포넌트, 컴포넌트 가이드 화면(`/guide`)을 만들었고, 업무 화면 3개와 인쇄용 스타일을 마쳤습니다. 전체 리뷰도 마쳤으며 다음은 지원 브라우저 검증입니다.
 
 ## 대상 화면
 
@@ -122,7 +122,8 @@ npx playwright install chromium # 검사용 브라우저 (처음 한 번)
 npm run dev                     # 개발 서버 http://localhost:5173/
 npm run build                   # 빌드
 npm run check                   # ESLint·Stylelint·html-validate·Prettier
-npm run test:a11y               # Playwright + axe, 점검 폭 7개 (Chromium)
+npm run test:a11y               # Playwright + axe, 업무 화면 (Chromium)
+npm run test:full               # 가이드와 점검 폭 7개까지 전체 검사
 ```
 
 ## 문서 구성
