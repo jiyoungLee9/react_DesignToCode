@@ -267,7 +267,7 @@ test('창을 열어도 화면이 옆으로 밀리지 않음 — 스크롤바가 
     [300, true],
   ]) {
     const page = await browser.newPage({ viewport: { width: 1280, height }, baseURL });
-    await page.goto('/transfer');
+    await page.goto('/privacy');
     const logo = page.locator('.gnb__home');
     await expect(logo).toBeVisible();
     const root = page.locator('html');

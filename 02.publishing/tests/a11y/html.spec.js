@@ -36,6 +36,7 @@ const paths = [
   '/products',
   '/products/302',
   '/transfer',
+  '/privacy',
   '/none',
   '/guide',
   '/guide/tokens',
@@ -97,5 +98,23 @@ test('창, 입력 오류, 결과 없음 상태의 HTML 유효성', async ({ page
   await sheet.getByLabel('시작일').fill('');
   await sheet.getByRole('button', { name: '조회', exact: true }).click();
   await expect(sheet.getByText('시작일을 연·월·일까지')).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+});
+
+test('이체 오류, 확인 창, 완료 상태의 HTML 유효성', async ({ page }) => {
+  const field = (name) => page.getByLabel(name, { exact: true });
+  await page.goto('/transfer');
+  await page.getByRole('button', { name: '이체하기' }).click();
+  await expect(page.getByText('은행을 선택해 주세요.')).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+
+  await page.getByRole('button', { name: '김가상' }).click();
+  await field('금액(원)').fill('50000');
+  await page.getByRole('button', { name: '이체하기' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+
+  await page.getByRole('dialog').getByRole('button', { name: '이체', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: '이체 완료' })).toBeVisible();
   expect(await problems(page)).toEqual([]);
 });

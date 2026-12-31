@@ -19,10 +19,10 @@ import './TransactionHistory.scss';
 // 내 계좌와 같은 값과 이름을 쓴다. 정기예금처럼 둘 다 아니면 버튼이 없다
 function AccountAction({ account }) {
   const { showUnavailable } = useOutletContext();
-  const { name, transferable, payable } = account;
+  const { id, name, transferable, payable } = account;
   if (transferable) {
     return (
-      <Button to="/transfer" aria-label={`${name} 이체`}>
+      <Button to={`/transfer?from=${id}`} aria-label={`${name} 이체`}>
         이체
       </Button>
     );

@@ -8,6 +8,7 @@ import NotFound from './pages/NotFound/NotFound.jsx';
 import ProductDetail from './pages/ProductDetail/ProductDetail.jsx';
 import ProductFinder from './pages/ProductFinder/ProductFinder.jsx';
 import TransactionHistory from './pages/TransactionHistory/TransactionHistory.jsx';
+import Transfer from './pages/Transfer/Transfer.jsx';
 import ActionGuide from './pages/guide/ActionGuide/ActionGuide.jsx';
 import DataGuide from './pages/guide/DataGuide/DataGuide.jsx';
 import FeedbackGuide from './pages/guide/FeedbackGuide/FeedbackGuide.jsx';
@@ -26,10 +27,10 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/accounts" element={<MyAccounts />} />
           <Route path="/transactions" element={<TransactionHistory />} />
+          <Route path="/transfer" element={<Transfer />} />
           <Route path="/products" element={<ProductFinder />} />
           <Route path="/products/:id" element={<ProductDetail />} />
           {/* 화면이 없는 메뉴와 링크. 화면을 만들면 element만 바꾼다 */}
-          <Route path="/transfer" element={<Preparing title="이체" />} />
           <Route path="/support" element={<Preparing title="고객지원" />} />
           <Route path="/privacy" element={<Preparing title="개인정보처리방침" />} />
           <Route path="/terms" element={<Preparing title="이용약관" />} />

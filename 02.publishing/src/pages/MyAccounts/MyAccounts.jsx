@@ -17,9 +17,9 @@ export default function MyAccounts() {
   const { showUnavailable } = useOutletContext();
 
   // 버튼이 없으면 null을 주어 목록에서 조회 버튼을 보여 준다
-  const transferButton = ({ name, transferable }, props) =>
+  const transferButton = ({ id, name, transferable }, props) =>
     transferable ? (
-      <Button {...props} to="/transfer" aria-label={`${name} 이체`}>
+      <Button {...props} to={`/transfer?from=${id}`} aria-label={`${name} 이체`}>
         이체
       </Button>
     ) : null;

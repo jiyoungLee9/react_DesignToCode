@@ -133,7 +133,8 @@ export default function FeedbackGuide() {
         name="Dialog"
         description="진행하기 전에 확인을 받거나 꼭 알려야 할 내용을 보여 주는 대화상자입니다."
         code={`<Button onClick={() => setOpen(true)}>이체</Button>
-<Dialog open={open} title="이체하시겠어요?" onConfirm={transfer} onClose={() => setOpen(false)}>
+<Dialog open={open} title="이체하시겠어요?" details={[{ label: '받는 분', value: '김가상' }]}
+  onConfirm={transfer} onClose={() => setOpen(false)}>
   이체 후에는 취소할 수 없습니다.
 </Dialog>`}
         props={[
@@ -141,6 +142,12 @@ export default function FeedbackGuide() {
           ['type', 'confirm · alert', 'confirm', '취소와 확인 · 확인만'],
           ['title', '글자', '필수', '제목이자 대화상자의 이름'],
           ['children', '글자·요소', '필수', '본문'],
+          [
+            'details',
+            '{ label, value } 배열',
+            '없음',
+            '본문 아래에 보여 줄 목록. 받는 분과 금액처럼 대조할 값에 씁니다.',
+          ],
           ['confirmLabel', '글자', '확인', '확인 버튼 글자'],
           ['cancelLabel', '글자', '취소', '취소 버튼 글자'],
           [
@@ -173,10 +180,14 @@ export default function FeedbackGuide() {
           open={openType === 'confirm'}
           title="이체하시겠어요?"
           confirmLabel="이체"
+          details={[
+            { label: '받는 분', value: '김가상' },
+            { label: '이체 금액', value: '50,000원' },
+          ]}
           onConfirm={transfer}
           onClose={close}
         >
-          데모 생활비 통장에서 50,000원을 이체합니다. 이체 후에는 취소할 수 없습니다.
+          이체 후에는 취소할 수 없습니다.
         </Dialog>
         <Dialog
           open={openType === 'alert'}

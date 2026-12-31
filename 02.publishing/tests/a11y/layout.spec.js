@@ -23,8 +23,9 @@ const pages = [
   { path: '/guide/feedback', name: '알림·상태 컴포넌트 예제' },
   { path: '/guide/data', name: '데이터 컴포넌트 예제' },
   { path: '/guide/layout', name: '화면 공통 컴포넌트 예제' },
-  // 준비 중 화면. /support·/privacy·/terms·/accessibility도 같은 컴포넌트라 하나만 본다
   { path: '/transfer', name: '이체' },
+  // 준비 중 화면. /support·/terms·/accessibility도 같은 컴포넌트라 하나만 본다
+  { path: '/privacy', name: '개인정보처리방침' },
   { path: '/none', name: '없는 페이지' },
   { path: '/products/302', name: '데모 신규고객 적금' },
 ];

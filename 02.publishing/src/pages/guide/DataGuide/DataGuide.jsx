@@ -304,10 +304,19 @@ export default function DataGuide() {
         code={`<KeyValue columns={2} items={[{ label: '계좌명', value: '데모 생활비 통장' }]} />`}
         props={[
           ['items', '{ label, value } 배열', '필수', '이름과 값. label은 겹치지 않게 씁니다.'],
-          ['columns', '1 · 2', '1', '한 줄에 놓을 짝의 수. 767px 이하에서는 항상 1입니다.'],
+          ['variant', 'table · list', 'table', '표 모양 · 값을 오른쪽에 맞춘 상자 모양'],
+          [
+            'columns',
+            '1 · 2',
+            '1',
+            '한 줄에 놓을 짝의 수. table에만 쓰고 767px 이하에서는 항상 1입니다.',
+          ],
           ['그 밖', 'dl 속성', '없음', 'id 등을 그대로 전달합니다.'],
         ]}
-        notes={['행과 열로 비교하는 데이터에는 Table을 씁니다.']}
+        notes={[
+          '행과 열로 비교하는 데이터에는 Table을 씁니다.',
+          'list는 확인 창처럼 좁은 곳에 씁니다. Dialog의 details도 이 모양입니다.',
+        ]}
       >
         <KeyValue
           columns={2}
@@ -318,6 +327,13 @@ export default function DataGuide() {
           ]}
         />
         <KeyValue items={[{ label: '입금합계(건수)', value: '2,100,000원 (2건)' }]} />
+        <KeyValue
+          variant="list"
+          items={[
+            { label: '받는 분', value: '김가상' },
+            { label: '이체 금액', value: '50,000원' },
+          ]}
+        />
       </ComponentDoc>
 
       <ComponentDoc
