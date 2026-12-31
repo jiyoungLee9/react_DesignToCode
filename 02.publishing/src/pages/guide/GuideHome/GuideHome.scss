@@ -13,12 +13,17 @@
   &__list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+
+    // 모든 줄의 높이를 가장 높은 카드에 맞춤
+    grid-auto-rows: 1fr;
     gap: var(--spacing-16);
   }
 
   &__link {
     display: grid;
     gap: var(--spacing-4);
+    align-content: start;
+    height: 100%;
     padding: var(--spacing-16);
     border: var(--border-width-thin) solid var(--color-border-strong);
     border-radius: var(--radius-md);

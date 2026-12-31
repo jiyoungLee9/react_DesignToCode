@@ -5,11 +5,11 @@ Figma 디자인을 React 코드로 옮기는 **AI 작업방식(Design to Code)**
 
 > **가상 은행입니다.** "데모은행"은 실제 금융 서비스가 아니며, 은행명·로고·고객명·계좌번호·금액은 모두 가상 데이터입니다.
 
-| 바로 보기 | 내용 |
-| --- | --- |
-| [데모은행 화면](https://jylee9-demobank-d2c.netlify.app/) | 업무 화면 5개와 통합검색 |
-| [UI 가이드](https://jylee9-demobank-d2c.netlify.app/guide) | 컴포넌트 예제, 사용 코드, props, 디자인 값 |
-| [Figma 디자인](https://www.figma.com/design/7p2vidoeEYnWVp7t9ZNubU/DEMO-design-public-?node-id=0-1) | 디자인 변수, 컴포넌트, PC·모바일 화면 (보기 전용) |
+| 바로 보기 | 주소 | 내용 |
+| --- | --- | --- |
+| [데모은행 화면](https://jylee9-demobank-d2c.netlify.app/) | <https://jylee9-demobank-d2c.netlify.app/> | 업무 화면 5개와 통합검색 |
+| [UI 가이드](https://jylee9-demobank-d2c.netlify.app/guide) | <https://jylee9-demobank-d2c.netlify.app/guide> | 컴포넌트 예제, 사용 코드, props, 디자인 값 |
+| [Figma 디자인](https://www.figma.com/design/7p2vidoeEYnWVp7t9ZNubU/DEMO-design-public-?node-id=0-1) | <https://www.figma.com/design/7p2vidoeEYnWVp7t9ZNubU/DEMO-design-public-?node-id=0-1> | 디자인 변수, 컴포넌트, PC·모바일 화면 (보기 전용) |
 
 - 담당자(퍼블리셔)가 설계·승인·결과 확인을 맡고, AI(Claude Code)가 제안·구현·검증·기록을 맡았습니다.
 - 업무 화면 5개와 통합검색, 인쇄용 스타일, 컴포넌트 가이드 화면(`/guide`)을 만들었습니다.
